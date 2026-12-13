@@ -1,8 +1,48 @@
 # backgrounds
 
-Knowledge and decision-making skills for agents. Each folder is one **background**: the durable decisions, principles, rules, system knowledge, standards and critique criteria an agent needs to do a discipline well, instead of falling back on generic defaults.
+Backgrounds for AI agents. A **background** is to an agent what education and years of experience are to a human professional: the knowledge base of a discipline, plus the principles, rules, standards and judgement that were taught or learned the hard way. An agent started with a background should work like an experienced practitioner of that discipline, not fall back on generic defaults.
 
-Owner: izmno. Private.
+Licensed under CC BY-NC-SA 4.0 (content) and AGPL-3.0 (code); see [License](#license).
+
+## Vision
+
+A background is not written once; it is trained, the way a person gets better through assignments and feedback:
+
+1. **Start** an agent with a background from this repo.
+2. **Assign** it a test assignment: a realistic task from the discipline, with a clear brief.
+3. **Observe and grade.** A separate critic agent watches the work (the output *and* the decisions and reasoning behind it) and grades it against the background's rubric.
+4. **Improve the background.** Every weakness the critic finds is traced back to a gap in the background (missing knowledge, a missing or wrong principle, an unclear rule) and fixed there, not just in that one output.
+5. **Repeat.** Re-run the assignments to show the grades go up and nothing regresses.
+
+Over time each background becomes a measurable, versioned body of expertise: its grades on a fixed assignment set say how good it is, and its git history shows what it learned and why.
+
+## Loop
+
+```
+            ┌────────────────────────────────────────────┐
+            ▼                                            │
+  background ──► agent ──► test assignment ──► work      │
+                                                │        │
+                                                ▼        │
+                                  critic: grade + findings
+                                                │        │
+                                                ▼        │
+                       human: approve/reject ──► background change
+```
+
+The human stays in the loop for taste and for approving changes to a background; the critic does the measuring and grading.
+
+## Milestones
+
+| # | Milestone | Done when | Status |
+|---|---|---|---|
+| M0 | Background structure | A shared folder structure exists and two backgrounds (`designer/`, `software-architect/`) have v0 foundations | Done |
+| M1 | Test assignments | Each background has a set of test assignments with brief, expected decisions and grading notes | Not started |
+| M2 | Agent runner | One command starts an agent with a background on an assignment and captures the work and transcript | Not started |
+| M3 | Critic grading | A critic agent grades a run against the rubric and writes a scorecard to the critique log | Not started |
+| M4 | Improvement loop | Critic findings become proposed background changes (PRs) that the human approves or rejects | Not started |
+| M5 | Measured improvement | Grades per background are tracked across versions, and an agent with a background beats the same agent without one | Not started |
+| M6 | More backgrounds | New disciplines are added using the same structure and loop | Not started |
 
 ## Backgrounds
 
@@ -13,7 +53,7 @@ Owner: izmno. Private.
 
 ## Structure
 
-Every background uses the same structure, proposed by Cornelius for a designer agent (the "design brain"), generalised so it fits any discipline:
+Every background uses the same structure. It started as a "design brain" for a designer agent and was generalised so it fits any discipline:
 
 ```
 <background>/
@@ -27,6 +67,7 @@ Every background uses the same structure, proposed by Cornelius for a designer a
   product/                  who the work is for, their jobs, the domain model and vocabulary
   standards/                external standards and platform rules followed or deliberately broken
   briefs/                   per-task intent brief (template)
+  assignments/              test assignments used to train and grade the background (planned, M1)
   critique/
     rubric.md               criteria, weights, pass bars, calibration examples
     checks/                 automatable hard checks
@@ -40,3 +81,19 @@ Core ideas behind the structure:
 3. **Split roles.** Strategist (frames), builder (produces), critic (judges in a separate context), human (chooses and rejects with reasons).
 4. **The critic measures, then judges, then asks.** Hard checks first, rubric and anti-patterns second, escalation to the human after a few rounds.
 5. **Every rejection becomes a rule** in `principles/anti-patterns.md`, with its reason.
+6. **Fix the background, not only the output.** A finding from a test assignment is only closed when the background changes so the next agent will not make the same mistake.
+
+## What may go in this repo
+
+This repo is public. Test assignments, briefs, run transcripts and critique logs contain only synthetic or public material: no client or employer work, no private code or documents, no personal data, no secrets. Third-party standards and books are summarised and linked, never copied in full.
+
+## License
+
+| What | License |
+|---|---|
+| Code: `*.mjs`, `*.js`, `*.ts` and other scripts, including checks, runners and harnesses | [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) |
+| Everything else: backgrounds, assignments, rubrics, logs, docs, token JSON | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) |
+
+You may use, adapt and share the backgrounds for non-commercial purposes with attribution, under the same license. Commercial use of the content, or use of the code under terms other than the AGPL, needs a separate commercial license: open an issue or contact the maintainer ([@izmno](https://github.com/izmno)). See [LICENSE.md](LICENSE.md).
+
+Outside contributions are not accepted yet: they will need a contributor licence agreement so they can be included in commercial licenses. Until then, please open an issue.

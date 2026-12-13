@@ -1,0 +1,13 @@
+# Local agent/editor settings
+.claude/settings.local.json
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/

@@ -13,7 +13,7 @@ Load just in time, not everything at once:
 | Strategist | `product/`, `brand/`, `principles/`, `references/` | The brief in `briefs/`: job, flow, IA, states, real content | Touch the canvas |
 | Builder | The brief, `system/`, `references/examples/`, `principles/anti-patterns.md` | Frames for every state, plus a decision note per screen | Use raw values or invent components |
 | Critic | The brief, `critique/rubric.md`, `principles/`, `standards/`, renders, check output | Check failures, scores with evidence, at most 5 fixes | Edit the design or invent rules |
-| Human (izmno) | Critic summaries and divergent directions | Choices, rejections with reasons, new rules | Fix pixels the builder should fix |
+| Human (maintainer) | Critic summaries and divergent directions | Choices, rejections with reasons, new rules | Fix pixels the builder should fix |
 
 ## Which file wins in a conflict
 

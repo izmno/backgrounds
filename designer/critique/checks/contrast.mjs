@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // WCAG 2.x contrast ratio between two hex colours.
 // Usage: node contrast.mjs "#1C1C22" "#FFFFFF"
 function luminance(hex) {

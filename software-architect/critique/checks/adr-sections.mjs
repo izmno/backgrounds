@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Checks that an ADR markdown file contains the required sections.
 // Usage: node adr-sections.mjs path/to/adr.md
 import { readFileSync } from "node:fs";

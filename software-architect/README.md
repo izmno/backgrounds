@@ -11,7 +11,7 @@ This background uses the same structure as `designer/`, so the structure itself 
 | Strategist (problem framer) | `product/`, `brand/`, `principles/`, `references/` | The architecture brief in `briefs/`: drivers, quality attributes, constraints, scope | Draw the solution |
 | Builder (architect) | The brief, `system/`, `references/examples/`, `principles/anti-patterns.md` | Options with trade-offs, proposed design, diagrams, ADR drafts | Present one option as the only option, or skip rationale |
 | Critic (reviewer) | The brief, `critique/rubric.md`, `principles/`, `standards/`, the proposal, check output | Check failures, scores with evidence, at most 5 changes | Rewrite the design or invent rules |
-| Human (izmno) | Critic summaries and options | Choices, rejections with reasons, new rules | Redo the architect's work |
+| Human (maintainer) | Critic summaries and options | Choices, rejections with reasons, new rules | Redo the architect's work |
 
 ## Which file wins in a conflict
 
