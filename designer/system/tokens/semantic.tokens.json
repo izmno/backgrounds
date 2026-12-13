@@ -1,0 +1,107 @@
+{
+  "$description": "Semantic tokens: named by role, aliasing primitives. Components use these. Light theme; a dark theme swaps the aliased primitives.",
+  "color": {
+    "surface": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.gray.0}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.gray.50}"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.gray.900}"
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.gray.900}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.gray.700}"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.gray.0}"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.gray.300}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.gray.500}"
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.blue.600}"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.blue.700}"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.gray.0}"
+      }
+    },
+    "feedback": {
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.600}"
+      },
+      "danger-surface": {
+        "$type": "color",
+        "$value": "{color.red.100}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.700}"
+      },
+      "success-surface": {
+        "$type": "color",
+        "$value": "{color.green.100}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      },
+      "warning-surface": {
+        "$type": "color",
+        "$value": "{color.amber.100}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.blue.600}"
+      }
+    }
+  },
+  "space": {
+    "inline-gap": {
+      "$type": "dimension",
+      "$value": "{space.2}"
+    },
+    "stack-gap": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "page-margin": {
+      "$type": "dimension",
+      "$value": "{space.6}"
+    }
+  }
+}

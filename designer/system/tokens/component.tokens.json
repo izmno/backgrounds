@@ -1,0 +1,53 @@
+{
+  "$description": "Component tokens: alias semantic tokens. Starter set for button and input.",
+  "button": {
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.action.primary}"
+      },
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.action.primary-hover}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.action.on-primary}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.2}"
+    }
+  },
+  "input": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.surface.default}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.feedback.danger}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    }
+  }
+}
