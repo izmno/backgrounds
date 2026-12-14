@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assemble · Board</title>
+<style>
+  * { box-sizing: border-box; }
+  *:focus { outline: none; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f1f3f4; color: #202124; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #dadce0; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sub { color: #9aa0a6; font-size: 13px; }
+  .board { display: flex; gap: 12px; padding: 16px; overflow-x: auto; }
+  .col { width: 260px; flex: none; background: #e8eaed; border-radius: 8px; padding: 8px; min-height: 420px; }
+  .col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin: 4px 4px 10px; display: flex; justify-content: space-between; }
+  .col.over h2 { color: #d93025; }
+  .card { background: #fff; border-radius: 6px; padding: 10px; margin-bottom: 8px; cursor: grab; position: relative; }
+  .card .title { font-size: 14px; font-weight: 600; margin: 0 0 6px; padding-right: 20px; }
+  .card .meta { font-size: 12px; color: #9aa0a6; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.ok { background: #1e8e3e; } .dot.warn { background: #f9ab00; } .dot.bad { background: #d93025; }
+  .avatar { width: 18px; height: 18px; border-radius: 50%; background: #c6dafc; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; color: #174ea6; }
+  .menu { position: absolute; top: 8px; right: 6px; width: 16px; height: 16px; border: 0; background: none; font-size: 12px; cursor: pointer; padding: 0; }
+  .refresh { margin-left: auto; border: 0; background: none; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Board</h1>
+  <span class="sub">Line: Platform team · 5 stations</span>
+  <button class="refresh">↻</button>
+</header>
+
+<main class="board" id="board">
+  <section class="col" data-station="spec" data-limit="4">
+    <h2><span>Spec</span><span>3</span></h2>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Export line metrics as CSV</p><div class="meta"><span class="dot ok"></span><span class="avatar">PN</span>2h</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">SSO group to role mapping</p><div class="meta"><span class="dot warn"></span><span class="avatar">MR</span>1d</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Archive finished items after 90 days</p><div class="meta"><span class="dot ok"></span><span class="avatar">B7</span>5h</div></div>
+  </section>
+
+  <section class="col over" data-station="build" data-limit="5">
+    <h2><span>Build</span><span>6</span></h2>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Rate-limit the public items API</p><div class="meta"><span class="dot bad"></span><span class="avatar">B7</span>2d</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Webhook retries with backoff</p><div class="meta"><span class="dot ok"></span><span class="avatar">B3</span>3h</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Dark mode for the dashboard</p><div class="meta"><span class="dot warn"></span><span class="avatar">AL</span>4d</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Paginate the send-backs endpoint</p><div class="meta"><span class="dot ok"></span><span class="avatar">B3</span>1h</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Station config import/export</p><div class="meta"><span class="dot bad"></span><span class="avatar">B9</span>6d</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Audit log retention setting</p><div class="meta"><span class="dot ok"></span><span class="avatar">B7</span>20m</div></div>
+  </section>
+
+  <section class="col" data-station="inspect" data-limit="4">
+    <h2><span>Inspect</span><span>2</span></h2>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">MCP session list in settings</p><div class="meta"><span class="dot ok"></span><span class="avatar">I2</span>15m</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Helm chart: split mode values</p><div class="meta"><span class="dot warn"></span><span class="avatar">I2</span>2h</div></div>
+  </section>
+
+  <section class="col" data-station="review" data-limit="3">
+    <h2><span>Review</span><span>3</span></h2>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">API key last-used timestamp</p><div class="meta"><span class="dot ok"></span><span class="avatar">MR</span>1h</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Live events reconnect</p><div class="meta"><span class="dot bad"></span><span class="avatar">PN</span>3d</div></div>
+    <div class="card" draggable="true"><button class="menu">⋯</button><p class="title">Item search by title</p><div class="meta"><span class="dot ok"></span><span class="avatar">MR</span>40m</div></div>
+  </section>
+
+  <section class="col" data-station="done" data-limit="0">
+    <h2><span>Done</span><span>0</span></h2>
+  </section>
+</main>
+
+<script>
+  // Drag and drop between stations. Dropping on a full station is ignored.
+  let dragged = null;
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('dragstart', () => { dragged = c; }));
+  document.querySelectorAll('.col').forEach(col => {
+    col.addEventListener('dragover', e => e.preventDefault());
+    col.addEventListener('drop', () => {
+      const limit = Number(col.dataset.limit);
+      const count = col.querySelectorAll('.card').length;
+      if (limit && count >= limit) return;
+      col.appendChild(dragged);
+      col.querySelector('h2 span:last-child').textContent = col.querySelectorAll('.card').length;
+    });
+  });
+
+  // Live updates: new items from agents appear at the top of Spec as they arrive.
+  const incoming = ['Retry failed artifact uploads', 'Show lease time left', 'Bulk send-back', 'Line summary chart'];
+  let i = 0;
+  setInterval(() => {
+    if (i >= incoming.length) return;
+    const col = document.querySelector('[data-station="spec"]');
+    const card = document.createElement('div');
+    card.className = 'card'; card.draggable = true;
+    card.innerHTML = '<button class="menu">⋯</button><p class="title">' + incoming[i++] + '</p><div class="meta"><span class="dot ok"></span><span class="avatar">B3</span>now</div>';
+    col.insertBefore(card, col.querySelector('.card'));
+    col.querySelector('h2 span:last-child').textContent = col.querySelectorAll('.card').length;
+  }, 4000);
+</script>
+</body>
+</html>

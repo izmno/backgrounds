@@ -1,0 +1,37 @@
+# Excerpt of the public API spec (gateway). Descriptions only; schemas trimmed.
+paths:
+  /api/work/{itemId}/claim:
+    post:
+      summary: Claim a work item at its current station.
+      description: >
+        Takes a lease on the item for 30 minutes as builder or inspector.
+        Claiming again renews the lease.
+      responses:
+        "200": { description: The claim, with expiresAt. }
+        "409":
+          description: >
+            already_claimed: someone else holds the claim.
+            not_claimable: the item is not waiting for this role.
+  /api/items/{itemId}/artifacts:
+    post:
+      summary: Hand in the next artifact version at the item's current station.
+  /api/items/{itemId}/artifacts/{version}/inspection:
+    post:
+      summary: Record an inspection of one artifact version.
+  /api/items/{itemId}/review:
+    post:
+      summary: Review an item awaiting review.
+      description: >
+        decision is one of approve (the item moves to the next station),
+        request_changes (the item stays at its station and goes back to the builder)
+        or send_back (the item returns to targetStationId, an earlier station; reason is required).
+  /api/me/api-keys:
+    post:
+      summary: Create an API key.
+      responses:
+        "409": { description: "limit_reached: you already have the maximum number of API keys." }
+        "400": { description: "invalid_request: name is empty, longer than 64 characters, or already used by another of your keys." }
+components:
+  schemas:
+    ItemStatus:
+      enum: [in_progress, inspecting, awaiting_review, changes_requested, done]
