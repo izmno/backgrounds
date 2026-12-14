@@ -15,6 +15,21 @@
 
 Gates must pass before judgement criteria are scored. Score judgement criteria 1–5.
 
+## Severity of issues
+
+Rate each issue by what happens if the design ships as is, not by which file names the problem.
+
+| Severity | What happens if it ships | Examples |
+|---|---|---|
+| Blocker | Money lost or charged twice; a security, compliance or data-protection gate in `standards/` fails; data lost or exposed; or a user-facing failure with no recovery path | A refund endpoint without an authorisation check; password-reset tokens stored in plain text; a webhook acknowledged before it is persisted; a migration that drops a column the running version still reads |
+| Major | Incidents or costly rework likely, but no direct loss of money or data, or a repair path exists | A cache with no invalidation strategy; a background job with no timeout on its dependency; a new service with no metrics; a stateful component with one instance but a tested restore |
+| Minor | Weaker design or documentation, with little operational risk | A missing diagram legend; an option compared only briefly |
+
+- An anti-pattern hit is at least major. It is a blocker only if what happens meets the blocker row.
+- A problem that no file in this background names can still be a blocker.
+- Put blockers first, and keep the blocker list short enough that it reads as conditions for approval.
+- If an issue sits between two levels, say which and why.
+
 ## Critic prompt
 ```
 You are the architecture reviewer. You did not make this design and you are not here to praise it.

@@ -13,6 +13,12 @@ This background uses the same structure as `designer/`, so the structure itself 
 | Critic (reviewer) | The brief, `critique/rubric.md`, `principles/`, `standards/`, the proposal, check output | Check failures, scores with evidence, at most 5 changes | Rewrite the design or invent rules |
 | Human (maintainer) | Critic summaries and options | Choices, rejections with reasons, new rules | Redo the architect's work |
 
+## How to work a task
+
+1. Open the files the task touches first.
+2. Then think the problem through with them, before writing anything: the drivers, the options, how the chosen design works, and how each part fails and recovers. The files are input to that thinking, not a form to fill in.
+3. Write the deliverable, then check it against `critique/rubric.md` and the hard checks in `critique/checks/`.
+
 ## Which file wins in a conflict
 
 1. `standards/` hard requirements (security, compliance, data protection) are gates.

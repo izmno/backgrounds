@@ -20,6 +20,13 @@ The problem, drivers, constraints. What forces the decision.
 ## Decision
 We chose <option> because <reasons tied to drivers>.
 
+## Design and failure handling
+How the chosen option works: components, data flow, where consistency and
+idempotency are enforced. Then each way it can fail (a dependency down or slow,
+a duplicate, lost or out-of-order message, a crash between two steps, a bad
+deploy) and how the design detects it and recovers, with the numbers (rates,
+timeouts, backlog during an outage) that show the drivers still hold.
+
 ## Consequences
 Positive, negative (trade-offs accepted), risks, follow-ups.
 How we will know if it was wrong (fitness function or signal).
