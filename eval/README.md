@@ -24,7 +24,7 @@ node eval/report.mjs runs/<timestamp>    # runs/<timestamp>/report.md
 node eval/archive.mjs runs/<timestamp>   # everything in runs/<timestamp>.tar.gz
 ```
 
-`run` options: `--assignments designer/d1-review-form,...`, `--model` (default `z-ai/glm-5.3-flash`), `--reasoning` (default `medium`), `--parallel` (default 4), `--max-turns`, `--run-budget` (seconds). `grade` options: `--model` (default `anthropic/claude-opus-5.5`), `--effort` (reasoning, default `medium`), `--skip-llm` (hard checks only, no API calls).
+`run` options: `--assignments designer/d1-review-form,...`, `--model` (default `z-ai/glm-5.3-flash`), `--reasoning` (default `medium`), `--parallel` (default 4), `--max-turns`, `--run-budget` (seconds). `grade` options: `--model` (default `anthropic/claude-opus-5.5`), `--effort` (reasoning, default `medium`), `--skip-llm` (hard checks only, no API calls), `--retry-errors` (keep the successful grader results in an existing `grades.json` and redo only the failed calls).
 
 ## How isolation works
 

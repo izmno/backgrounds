@@ -1,0 +1,479 @@
+{
+  "config": {
+    "model": "z-ai/glm-5.3-flash",
+    "reasoning": "medium",
+    "maxTurns": 60,
+    "runBudget": 900,
+    "repeats": 3
+  },
+  "results": [
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "baseline",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 32,
+      "background": null,
+      "assignmentGit": {
+        "tree": "80e9393c1eea992bd2eba68f29a8c90abe179ad2",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "baseline",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 32,
+      "background": null,
+      "assignmentGit": {
+        "tree": "80e9393c1eea992bd2eba68f29a8c90abe179ad2",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "background",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 37,
+      "background": {
+        "name": "designer",
+        "tree": "d0dce0375b67702237f3ae47bea7dc62d8341289",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "80e9393c1eea992bd2eba68f29a8c90abe179ad2",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "baseline",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 53,
+      "background": null,
+      "assignmentGit": {
+        "tree": "80e9393c1eea992bd2eba68f29a8c90abe179ad2",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "background",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 36,
+      "background": {
+        "name": "designer",
+        "tree": "d0dce0375b67702237f3ae47bea7dc62d8341289",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "80e9393c1eea992bd2eba68f29a8c90abe179ad2",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "background",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 39,
+      "background": {
+        "name": "designer",
+        "tree": "d0dce0375b67702237f3ae47bea7dc62d8341289",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "80e9393c1eea992bd2eba68f29a8c90abe179ad2",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "baseline",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 82,
+      "background": null,
+      "assignmentGit": {
+        "tree": "4bc7d89d1c71257ecb47a7e6dd4a3f2424392204",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "background",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 88,
+      "background": {
+        "name": "designer",
+        "tree": "d0dce0375b67702237f3ae47bea7dc62d8341289",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "4bc7d89d1c71257ecb47a7e6dd4a3f2424392204",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "baseline",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 207,
+      "background": null,
+      "assignmentGit": {
+        "tree": "4bc7d89d1c71257ecb47a7e6dd4a3f2424392204",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "baseline",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 191,
+      "background": null,
+      "assignmentGit": {
+        "tree": "4bc7d89d1c71257ecb47a7e6dd4a3f2424392204",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "background",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 180,
+      "background": {
+        "name": "designer",
+        "tree": "d0dce0375b67702237f3ae47bea7dc62d8341289",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "4bc7d89d1c71257ecb47a7e6dd4a3f2424392204",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "baseline",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 34,
+      "background": null,
+      "assignmentGit": {
+        "tree": "5ea93bfc5135a40de46e9fff5d57742305a073b7",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "baseline",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 29,
+      "background": null,
+      "assignmentGit": {
+        "tree": "5ea93bfc5135a40de46e9fff5d57742305a073b7",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "baseline",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 36,
+      "background": null,
+      "assignmentGit": {
+        "tree": "5ea93bfc5135a40de46e9fff5d57742305a073b7",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "background",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 30,
+      "background": {
+        "name": "software-architect",
+        "tree": "005ecdf089c6b0bc12775114d463596708396d05",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "5ea93bfc5135a40de46e9fff5d57742305a073b7",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "background",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 36,
+      "background": {
+        "name": "software-architect",
+        "tree": "005ecdf089c6b0bc12775114d463596708396d05",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "5ea93bfc5135a40de46e9fff5d57742305a073b7",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "background",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 36,
+      "background": {
+        "name": "software-architect",
+        "tree": "005ecdf089c6b0bc12775114d463596708396d05",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "5ea93bfc5135a40de46e9fff5d57742305a073b7",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "baseline",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 70,
+      "background": null,
+      "assignmentGit": {
+        "tree": "ea8783f652e086cd8a0645f6ff8ce6a48d00af89",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "baseline",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 87,
+      "background": null,
+      "assignmentGit": {
+        "tree": "ea8783f652e086cd8a0645f6ff8ce6a48d00af89",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "baseline",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 85,
+      "background": null,
+      "assignmentGit": {
+        "tree": "ea8783f652e086cd8a0645f6ff8ce6a48d00af89",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "background",
+      "rep": 1,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 49,
+      "background": {
+        "name": "software-architect",
+        "tree": "005ecdf089c6b0bc12775114d463596708396d05",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "ea8783f652e086cd8a0645f6ff8ce6a48d00af89",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "background",
+      "rep": 2,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 44,
+      "background": {
+        "name": "software-architect",
+        "tree": "005ecdf089c6b0bc12775114d463596708396d05",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "ea8783f652e086cd8a0645f6ff8ce6a48d00af89",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "background",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 237,
+      "background": {
+        "name": "designer",
+        "tree": "d0dce0375b67702237f3ae47bea7dc62d8341289",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "4bc7d89d1c71257ecb47a7e6dd4a3f2424392204",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "background",
+      "rep": 3,
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "medium",
+      "exitCode": 0,
+      "durationSec": 79,
+      "background": {
+        "name": "software-architect",
+        "tree": "005ecdf089c6b0bc12775114d463596708396d05",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "assignmentGit": {
+        "tree": "ea8783f652e086cd8a0645f6ff8ce6a48d00af89",
+        "dirty": false,
+        "commit": "8b59f5be835b981abcea8f5cba0367cd86126e56"
+      },
+      "hermesImage": "sha256:434c658375e5be9afdde433fd602bd42e8f0569964b47c61b7576c8a3cba3c07"
+    }
+  ]
+}

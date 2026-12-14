@@ -3,7 +3,10 @@
 // Grades a batch from eval/run.mjs, blind to which arm produced what.
 //
 //   node eval/grade.mjs runs/<timestamp> [--model anthropic/claude-opus-5.5]
-//                       [--effort medium] [--parallel 4] [--skip-llm]
+//                       [--effort medium] [--parallel 4] [--skip-llm] [--retry-errors]
+//
+// --retry-errors keeps every grader result in an existing grades.json that
+// succeeded with the same model and effort, and redoes only the failed calls.
 //
 // Per run:  hard checks (deliverables, contrast, network, ADR sections),
 //           transcript stats (background files opened, tokens), and an LLM
@@ -47,6 +50,7 @@ const MODEL = flag("model", "anthropic/claude-opus-5.5");
 const EFFORT = flag("effort", "medium");
 const PARALLEL = Number(flag("parallel", 4));
 const SKIP_LLM = flag("skip-llm", false) === true;
+const RETRY_ERRORS = flag("retry-errors", false) === true;
 if (!SKIP_LLM && !process.env.OPENROUTER_API_KEY) {
   console.error("OPENROUTER_API_KEY is not set (environment or .env). Use --skip-llm for hard checks only.");
   process.exit(2);
@@ -259,8 +263,13 @@ async function openrouter(body) {
     });
     const text = await res.text();
     if (res.ok) return JSON.parse(text);
-    if (attempt < 4 && (res.status === 429 || res.status >= 500)) {
-      await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
+    // 402 in_flight_budget_exhausted: too much in flight for the credit balance; it clears as calls finish.
+    const inFlight = res.status === 402 && text.includes("in_flight_budget_exhausted");
+    if (attempt < 6 && (res.status === 429 || res.status >= 500 || inFlight)) {
+      const after = Number(res.headers.get("retry-after") ?? text.match(/"Retry-After":"(\d+)"/)?.[1]);
+      const wait = Math.min(Number.isFinite(after) && after > 0 ? after * 1000 : 2000 * 2 ** attempt, 180000);
+      console.error(`HTTP ${res.status}${inFlight ? " (in-flight budget)" : ""}: retrying in ${Math.round(wait / 1000)}s`);
+      await new Promise((r) => setTimeout(r, wait));
       continue;
     }
     throw new Error(`HTTP ${res.status}: ${text.slice(0, 500)}`);
@@ -326,6 +335,12 @@ for (const id of new Set(runs.map((r) => r.assignment))) {
 
 console.log(`Grading ${runs.length} runs in ${runDir}${SKIP_LLM ? " (hard checks only)" : ` with ${MODEL} (effort ${EFFORT})`}`);
 
+// With --retry-errors, successful grader results from the last grading are kept.
+const previous = RETRY_ERRORS && existsSync(join(runDir, "grades.json")) ? JSON.parse(read(join(runDir, "grades.json"))) : null;
+const sameGrader = previous?.grader?.model === MODEL && previous?.grader?.effort === EFFORT;
+const keep = (res) => (sameGrader && res && !res.error ? res : null);
+if (RETRY_ERRORS && !sameGrader) console.log("--retry-errors: no earlier grading with this model and effort; grading everything.");
+
 const graded = await pool(runs, PARALLEL, async (r) => {
   const a = assignments[r.assignment];
   const work = join(r.path, "work");
@@ -337,7 +352,9 @@ const graded = await pool(runs, PARALLEL, async (r) => {
     transcript: transcriptStats(r.path, r.arm === "background" ? a.background : null),
     redactions,
   };
-  if (!SKIP_LLM) out.assessment = await callGrader(assessPrompt(a, text), AssessSchema, `${r.assignment} ${r.arm} r${r.rep}`,
+  const kept = keep(previous?.runs.find((x) => x.assignment === r.assignment && x.arm === r.arm && x.rep === r.rep)?.assessment);
+  if (kept) out.assessment = kept;
+  else if (!SKIP_LLM) out.assessment = await callGrader(assessPrompt(a, text), AssessSchema, `${r.assignment} ${r.arm} r${r.rep}`,
     `assess__${r.assignment.replace("/", "__")}__${r.arm}__r${r.rep}`);
   console.log(`assessed ${r.assignment} ${r.arm} r${r.rep}`);
   return { ...out, _text: text };
@@ -354,9 +371,11 @@ for (const id of Object.keys(assignments)) {
 
 const pairResults = SKIP_LLM ? [] : await pool(pairs, PARALLEL, async (p) => {
   const a = assignments[p.assignment];
-  const order1 = await callGrader(pairPrompt(a, p.base._text, p.bg._text), PairSchema, `${p.assignment} r${p.rep} base-first`,
+  const prevPair = previous?.pairs.find((x) => x.assignment === p.assignment && x.rep === p.rep);
+  const prevJ = (order) => { const j = keep(prevPair?.judgements.find((x) => x.order === order)); if (!j) return null; const { order: _o, winnerArm: _w, ...rest } = j; return rest; };
+  const order1 = prevJ("baseline=A") ?? await callGrader(pairPrompt(a, p.base._text, p.bg._text), PairSchema, `${p.assignment} r${p.rep} base-first`,
     `pair__${p.assignment.replace("/", "__")}__r${p.rep}__baseline-is-A`);
-  const order2 = await callGrader(pairPrompt(a, p.bg._text, p.base._text), PairSchema, `${p.assignment} r${p.rep} bg-first`,
+  const order2 = prevJ("background=A") ?? await callGrader(pairPrompt(a, p.bg._text, p.base._text), PairSchema, `${p.assignment} r${p.rep} bg-first`,
     `pair__${p.assignment.replace("/", "__")}__r${p.rep}__background-is-A`);
   const toArm = (res, aArm, bArm) => (res.error ? "error" : res.winner === "A" ? aArm : res.winner === "B" ? bArm : "tie");
   const w1 = toArm(order1, "baseline", "background");

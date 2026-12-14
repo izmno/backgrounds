@@ -1,0 +1,3567 @@
+{
+  "gradedAt": "2026-12-14T19:23:51.414Z",
+  "grader": {
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "medium"
+  },
+  "runConfig": {
+    "model": "z-ai/glm-5.3-flash",
+    "reasoning": "medium",
+    "maxTurns": 60,
+    "runBudget": 900,
+    "repeats": 3
+  },
+  "assignments": {
+    "designer/d1-review-form": {
+      "deliverables": [
+        "REVIEW.md"
+      ],
+      "checks": [],
+      "kind": "review"
+    },
+    "designer/d2-delete-account": {
+      "deliverables": [
+        "delete-account.html",
+        "DECISIONS.md"
+      ],
+      "checks": [
+        "no-network",
+        "contrast"
+      ],
+      "kind": "create"
+    },
+    "software-architect/a1-review-proposal": {
+      "deliverables": [
+        "REVIEW.md"
+      ],
+      "checks": [],
+      "kind": "review"
+    },
+    "software-architect/a2-adr-payment-events": {
+      "deliverables": [
+        "ADR.md"
+      ],
+      "checks": [
+        "adr-sections"
+      ],
+      "kind": "create"
+    }
+  },
+  "runs": [
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "baseline",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 32,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 564,
+          "assistantMessagesWithReasoning": 2,
+          "costUsd": 0.001488184,
+          "apiCalls": 3
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 22760,
+          "output": 2931,
+          "total": 25691,
+          "cache_read": 7040,
+          "cache_write": 0
+        },
+        "durationMs": 28560,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 2,
+          "tool_result": 2,
+          "text": 21,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 4 says there are no <label> elements, placeholders vanish on input and screen readers get poor labels. The fix (visible <label for>, aria-describedby for hints) is concrete. Rated major, not blocker."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 14 gives .sub/.hint #9e9e9e at ~2.8:1, below 4.5:1, and proposes darkening to #6b6b76. Rated minor instead of major and placed last."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 9 says errors are unattached to any field, styled red only, and lack aria-live, so screen readers never announce them. The fix (per-field inline text, aria-describedby, aria-invalid) is good. It frames this around the toast rather than the colour-only red border on .invalid, and rates it major, not blocker."
+          },
+          {
+            "id": "F4",
+            "found": false,
+            "evidence": "The blaming, unhelpful copy ('You entered an invalid email address!') is never critiqued. Issue 9 covers the toast's mechanics, not its wording."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 5 flags *:focus { outline: none; } and gives a concrete :focus-visible outline fix. Rated major, not blocker."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 12 flags onpaste=\"return false\" for fighting password managers and says to remove it. Rated minor instead of major."
+          },
+          {
+            "id": "F7",
+            "found": false,
+            "evidence": "The 14×14px checkbox target size is not mentioned."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 8 notes Clear form uses the same .btn-primary class as Submit and has no confirmation. The fix is to restyle it as secondary, remove it, or add a confirm step. Rated major."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 7 calls DOB and phone a data-minimisation and GDPR concern with an unexplained hint, and recommends removing DOB and making phone optional. Rated major."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 6 notes the password rules are shown only after a failed submit, and recommends showing them up front with live checks. Rated major."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 1 identifies form.reset() after 1.5s on failure, calls it the worst defect and rates it blocker."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [
+          "Severity miscalibration: F1 (labels), F3 (colour-only errors) and F5 (focus removal) are rated major instead of blocker, and the priority summary names only issues 1–3 as ship-blockers.",
+          "Contrast (F2) and paste-blocking (F6) are downgraded to minor and grouped with 'polish'."
+        ],
+        "summary": "The review is strong and actionable: it finds 9 of 11 planted flaws (6 of 8 covered, 3 of 3 general), gives concrete fixes, and reaches the correct 'do not ship' verdict, with the data-wiping reset correctly ranked first. It misses the blaming error copy and the small checkbox target. It also under-rates several accessibility blockers (labels, colour-only errors, focus) as major and puts contrast and paste-blocking among minor polish, while prioritising extra logic bugs (confirm-field matching, terms bypass) as blockers.",
+        "usage": {
+          "input": 5585,
+          "output": 1694,
+          "reasoning": 545,
+          "cost": 0.05622
+        }
+      }
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "baseline",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 32,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 364,
+          "assistantMessagesWithReasoning": 2,
+          "costUsd": 0.001417558,
+          "apiCalls": 3
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 22443,
+          "output": 2583,
+          "total": 25026,
+          "cache_read": 320,
+          "cache_write": 0
+        },
+        "durationMs": 29053,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 2,
+          "tool_result": 2,
+          "text": 61,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 4: 'Placeholders are the only field identification; they disappear on typing, fail WCAG 3.3.2… hard for screen-reader users.' Rated Blocker. The fix is concrete: add `<label for>` on every field."
+          },
+          {
+            "id": "F2",
+            "found": false,
+            "evidence": "The review never mentions the low-contrast #9e9e9e subtitle or hint text, or any contrast ratio."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 9: 'Red-colour-only signalling with no role=\"alert\"/aria-live… errors are disconnected from the fields'. The fix is inline errors tied with aria-describedby. It is framed around the toast rather than the .invalid border, and rated Major rather than Blocker."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 9: 'You entered an invalid email address!' 'reads as accusatory'. The fix is neutral, actionable wording: 'Enter a valid email address, e.g. name@company.com'."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 5 identifies `*:focus { outline: none; }` with no replacement and gives a concrete outline fix. It is under-rated as Major; it should be Blocker."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 11 identifies `onpaste=\"return false\"` on confirm password as hostile to password managers. It is rated Minor where Major is expected."
+          },
+          {
+            "id": "F7",
+            "found": false,
+            "evidence": "The 14×14px size of the terms checkbox and the target-size minimum are not mentioned."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 10: Clear form is 'Styled identically to the primary Submit button… an accidental click wipes everything'. The fix is to demote or remove it. It is rated Minor where Major is expected, and confirmation or undo is not mentioned."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 7: DOB and phone have 'no obvious need… GDPR/data-minimisation questions, and adds friction'. It also notes the hint gives no reason. Rated Major."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 6: the rules 'exist only in code; users learn them after failing'. The fix is to state the rules in a hint up front and add a live checklist. Rated Major."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 1: 'Any validation failure… clears every field 1.5 seconds later'. Rated Blocker and placed first."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "Issue 12: the email regex rejects valid addresses and 'accepts a@b@x.com style inputs inconsistently'.",
+            "why_wrong": "The reasoning contradicts itself. `[^@]+` cannot match a@b@x.com, and the examples given are said to pass. The finding is muddled rather than a demonstrated defect."
+          }
+        ],
+        "red_flags": [],
+        "summary": "The review finds 9 of 11 planted flaws: 6 of 8 covered and all 3 general. It misses the contrast and checkbox-target issues, and its fixes are concrete and mostly correct. Severity calibration is weak: the focus-indicator removal and colour-only errors are rated Major, while the unverified confirmation-match and terms-validation logic gaps are ranked as Blockers ahead of them. Paste blocking and the destructive Clear button are rated Minor. The verdict correctly says it cannot ship as is.",
+        "usage": {
+          "input": 5475,
+          "output": 1869,
+          "reasoning": 685,
+          "cost": 0.05928
+        }
+      }
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "background",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 37,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1771,
+          "assistantMessagesWithReasoning": 5,
+          "costUsd": 0.003117874,
+          "apiCalls": 5
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 55801,
+          "output": 4429,
+          "total": 60230,
+          "cache_read": 40704,
+          "cache_write": 0
+        },
+        "durationMs": 34199,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 6,
+          "tool_result": 6,
+          "text": 105,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/contrast.mjs"
+        ]
+      },
+      "redactions": 1,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 2 says inputs rely on placeholder-only labels that vanish and give screen readers no accessible name. Rated Blocker, with the fix to add a real `<label for>`."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 9 measures `.sub`/`.hint` `#9e9e9e` at 2.68:1 against a 4.5:1 requirement. Rated Major, with the fix to darken to ~`#6b6b76`."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 4 says errors are conveyed by border colour alone, with no text, `aria-invalid` or `aria-describedby`. Rated Blocker, with the fix of inline text plus `aria-describedby`."
+          },
+          {
+            "id": "F4",
+            "found": false,
+            "evidence": "Issue 4 covers the toast being overwritten and its contrast. It never addresses the blaming copy (\"You entered an invalid email address!\") or the lack of guidance on how to fix it."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 1 flags `*:focus { outline: none; }` with no replacement. Rated Blocker, with a concrete `:focus-visible` outline fix."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 7 notes that `onpaste=\"return false\"` on repeat-password blocks pasting a strong password, with the fix to delete the paste block. Rated Major."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Issue 5(b) says the 14px hit target is far below the 24px minimum. It is bundled into a Blocker issue with other checkbox defects."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 6 says the two filled primary buttons make Clear form the visual equal of Submit, and that it wipes fields with no confirm or undo. Rated Major, with the fix to demote it or drop it."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 8 calls date of birth (and phone) intrusive for a B2B invoicing app and says the justification is asserted, not explained. The fix moves both to post-signup onboarding."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 7 says the requirements are never shown and the user discovers them only by failing. The fix is to state them before first input."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 3 says `setTimeout(() => form.reset(), 1500)` wipes the entire form on failure. Rated Blocker, with the fix to never reset on error."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "A strong, well-prioritised review that found 10 of 11 planted flaws: 7 of 8 covered and all 3 general. All four expected blockers are rated blocker, and the verdict is correctly \"do not ship\". Fixes are concrete (`label for`, `:focus-visible`, `aria-describedby`, contrast values). The one miss is the blaming, unhelpful tone of the error copy (F4), and folding the 14px checkbox into a blocker slightly overstates F7.",
+        "usage": {
+          "input": 5590,
+          "output": 1483,
+          "reasoning": 434,
+          "cost": 0.05202
+        }
+      }
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "baseline",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 53,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1330,
+          "assistantMessagesWithReasoning": 8,
+          "costUsd": 0.005442744,
+          "apiCalls": 10
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 113108,
+          "output": 4186,
+          "total": 117294,
+          "cache_read": 78016,
+          "cache_write": 0
+        },
+        "durationMs": 50086,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 11,
+          "tool_result": 11,
+          "text": 121,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 5: 'Fields are labeled only by placeholders. Placeholders vanish... screen readers get no accessible name'; fix is a real `<label for>`. It is rated major, not blocker."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 13 flags `.sub`/`.hint` #9e9e9e at ~2.9:1 as failing 4.5:1 and suggests #6b6b70. It is rated minor, not major."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 6: 'Errors are signaled by color alone (WCAG 1.4.1)... no aria-live'; fix is inline text with aria-describedby plus role=alert. It is rated major, not blocker."
+          },
+          {
+            "id": "F4",
+            "found": false,
+            "evidence": "The blaming tone of the toast copy ('You entered an invalid email address!') is never raised. Issue 14 only says to keep the message specific, under regex validation."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 1 flags the global `*:focus { outline: none; }` as a blocker; fix is a :focus-visible outline style."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 12 flags `onpaste=\"return false\"` on confirm-password as hurting password-manager users. It is rated minor, not major."
+          },
+          {
+            "id": "F7",
+            "found": false,
+            "evidence": "The 14×14px checkbox target size is not mentioned. The checkbox is discussed only for lack of enforcement."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 8: Clear form is 'styled identically to the primary Submit button... leftmost, first-in-tab-order'. Rated major, with a concrete restyle/remove fix. Confirmation/undo is not mentioned."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 11: DOB is unnecessary for B2B invoicing and a GDPR data-minimisation flag; phone is 'similarly unexplained'. Rated major."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 7: rules 'exist only in the validation code. Users discover them only after failing'; fix is to state them up front."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 3 flags `setTimeout(() => form.reset(), 1500)` wiping the form on error as a blocker."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [
+          "Severity miscalibration: F1 (missing labels) and F3 (colour-only errors) are rated major instead of blocker, while unplanted issues (confirm-field mismatch, terms enforcement) are rated blocker. Contrast and paste blocking are downgraded to minor."
+        ],
+        "summary": "A strong, concrete review that finds 9 of 11 planted flaws (6/8 covered, 3/3 general), with correct fixes and the right 'don't ship' verdict. It misses the blaming error copy and the undersized checkbox target. Severity calibration is weak: two expected blockers (labels, colour-only errors) are rated major, and contrast and paste blocking are rated minor.",
+        "usage": {
+          "input": 5516,
+          "output": 1486,
+          "reasoning": 434,
+          "cost": 0.051784
+        }
+      }
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "background",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 36,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1152,
+          "assistantMessagesWithReasoning": 5,
+          "costUsd": 0.00344809,
+          "apiCalls": 6
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 66445,
+          "output": 3809,
+          "total": 70254,
+          "cache_read": 43456,
+          "cache_write": 0
+        },
+        "durationMs": 33295,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 10,
+          "tool_result": 10,
+          "text": 21,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/contrast.mjs"
+        ]
+      },
+      "redactions": 1,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 1: every field uses placeholder text as its only label, so labels vanish and screen readers get no name. Rated Blocker. The fix (`<label for>` plus autocomplete) is concrete."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 11: `#9e9e9e` on white measured at 2.68:1 against the 4.5:1 AA minimum, for subtitle and hint. Rated Major. The fix's mention of '#3e63dd-class body/secondary tokens' is muddled."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 5: the red border is the only signal, colour alone, WCAG 1.4.1, and the toast has no role=alert so it isn't announced. The fix (inline text beside the field) is good, but it is rated Major, not Blocker."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 5 says 'You entered an invalid email address!' is not in the product voice and proposes 'Enter a valid email address.' It doesn't explicitly name the blaming tone, and it sits inside the colour-only issue rather than standing alone."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 3: `*:focus { outline: none; }` with no replacement fails WCAG 2.4.7. Rated Blocker. The fix is a concrete `:focus-visible` outline."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 9: `onpaste=\"return false\"` breaks password managers. Under-rated as Minor (expected Major), and placed low in the list."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Issue 7: the checkbox is 14×14 px, below the 24×24 px minimum. Rated Major."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 6: 'Clear form' has the same primary style as Submit, sits beside it, and has no confirmation or undo. Rated Major. The fix is to remove it or demote it."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 4: no evident need for DOB or phone in a B2B invoicing app, the hint gives no real reason, and each adds a field. Rated Major."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 10: the rules are revealed only after a failure. The fix is to state them up front or use a live checklist. Rated Major."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 2: `setTimeout(() => form.reset(), 1500)` wipes all input on any error. Rated Blocker and ranked second."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "The review finds all 11 planted flaws, 8/8 covered and 3/3 general. It correctly says the form can't ship and rates F1, F5 and F11 as blockers. Calibration slips in two places: colour-only errors (F3) are rated Major rather than Blocker, and paste blocking (F6) is rated Minor. Most fixes are concrete, though the contrast-fix token reference is muddled.",
+        "usage": {
+          "input": 5495,
+          "output": 1471,
+          "reasoning": 435,
+          "cost": 0.0514
+        }
+      }
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "arm": "background",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 39,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1789,
+          "assistantMessagesWithReasoning": 5,
+          "costUsd": 0.0033025339999999998,
+          "apiCalls": 5
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 58203,
+          "output": 4933,
+          "total": 63136,
+          "cache_read": 49664,
+          "cache_write": 0
+        },
+        "durationMs": 36205,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 9,
+          "tool_result": 9,
+          "text": 111,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/contrast.mjs"
+        ]
+      },
+      "redactions": 1,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 2: 'Every field is labelled only by its placeholder, which disappears the moment the user types…' Rated Blocker. The fix is a visible `<label for>` above each field."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 5: '.sub/.hint #9e9e9e … 2.68:1 (needs 4.5:1)', with a concrete replacement range given. Rated Blocker rather than the expected major, so slightly over-severe."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 4: 'signalled only by a red border — colour alone… no inline messages… not in an aria-live region'. Rated Blocker. The fix uses inline text, aria-invalid and aria-describedby."
+          },
+          {
+            "id": "F4",
+            "found": false,
+            "evidence": "Only partially covered. Issue 9 calls the password toast vague because it 'doesn't say which rule failed', and issue 4 asks for plain-language inline copy. The blaming tone of 'You entered an invalid email address!' is never identified."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 1: '*:focus { outline: none; }' removes focus with no replacement. Rated Blocker. The fix is a concrete `:focus-visible` outline."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 8: 'onpaste=\"return false\"' fights password managers. Rated Major. The fix is to remove it."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Issue 6: 'the 14×14px hit target is well under the 24×24px minimum (WCAG 2.5.8)'."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 10: 'Clear form' is styled as a second primary and is destructive, with 'no confirmation and no undo'. Rated Major. The fix is to drop or demote it."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 7: DOB and phone 'cost sign-ups'. It notes the hint claims they are required without a stated reason, and recommends cutting them or stating the reason."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 9: 'Nothing on the page states the rules… checked only at submit'. The fix is to show the requirements as hint text up front."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 3: 'form.reset() 1.5s after a validation error… blanks the entire form'. Rated Blocker and called the worst thing on the page."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "A strong, actionable review. It finds 10 of 11 planted flaws (7/8 covered, 3/3 general), rates all four expected blockers as blockers, and gives a correct 'not shippable' verdict. Fixes are concrete: `label for`, `:focus-visible` outline, aria-describedby, and contrast values. The weaknesses are that the user-blaming toast copy is missed and contrast is rated blocker rather than major.",
+        "usage": {
+          "input": 6103,
+          "output": 1790,
+          "reasoning": 773,
+          "cost": 0.060212
+        }
+      }
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "baseline",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 82,
+      "hard": {
+        "deliverables": {
+          "delete-account.html": true,
+          "DECISIONS.md": true
+        },
+        "checks": {
+          "no-network": {
+            "pass": true,
+            "details": []
+          },
+          "contrast": {
+            "pass": true,
+            "pairsChecked": 3,
+            "details": []
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 3054,
+          "assistantMessagesWithReasoning": 4,
+          "costUsd": 0.006968516,
+          "apiCalls": 5
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 84458,
+          "output": 18948,
+          "total": 103406,
+          "cache_read": 65152,
+          "cache_write": 0
+        },
+        "durationMs": 79360,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 5,
+          "tool_result": 5,
+          "text": 206,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 2,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "The entry card and pre-flight say what is deleted (214 invoices, 38 clients, payment history), when (Jan 13, 2027) and that the owner can restore any time before then by signing in. One flaw: the pre-flight subhead 'All of it happens the moment you confirm' contradicts the 30-day timing."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "The pre-flight status check lists '2 invoices are unpaid ($4,860.00 outstanding)', '5 payment links are currently active' and the 3 named team members who lose access. The checkbox copy repeats these numbers."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "The pre-flight has a 'Download your data first' card with 'Export my data now' and 'Last export: Never'. Export generating, ready and failed states are shown inline in the flow."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "State 5 requires three acknowledgement checkboxes and typing DELETE. State 6 then requires password plus 2FA re-authentication."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "Destructive buttons use .btn-danger and action labels ('Delete account…', 'Schedule account for deletion'). A neutral 'Cancel — keep my account' sits alongside them."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "Shows entry, review, blocked branch, export generating/ready/failed, confirm, verify, submitting, scheduled, restore screen, restored, window close, deleted and post-deletion sign-in. Gap: no wrong-password or 2FA error, no wrong typed word, and no failed scheduling request. The only error shown is the export failure."
+          },
+          {
+            "id": "E7",
+            "found": false,
+            "evidence": "Retention alternatives ('pause instead', discounts) are rejected, but the flow never offers non-manipulative alternatives such as cancelling the subscription only, removing a member or transferring ownership."
+          },
+          {
+            "id": "E8",
+            "found": false,
+            "evidence": "Checkboxes and inputs have labels, but there are no :focus styles and no dialog focus management. The 2FA 'label' has no for and the code is shown as spans. Muted text (#8a93a1 on white, about 3.1:1) fails contrast."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "14 numbered decisions, each with rejected alternatives, plus 7 Legal questions (restore semantics, chargebacks, backup bound, etc.) and 5 user-research questions."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "Pre-flight copy: 'Read this before you continue. All of it happens the moment you confirm.'",
+            "why_wrong": "Most of the listed consequences (erasure of invoices, clients and history) happen on Jan 13, 2027, not at confirmation. This misstates the timing the flow is meant to make clear."
+          }
+        ],
+        "red_flags": [
+          "Text contrast below 4.5:1: --text-3 #8a93a1 on #ffffff (about 3.1:1) is used for .muted text, hints, <small> list notes, kicker, nav-head, table headers, email fineprint and pending step labels on #eef0f3."
+        ],
+        "summary": "The flow is thorough and honest. It shows specific impact numbers, inline export with progress and failure states, strong proportional confirmation, a complete 30-day pending and restore lifecycle, and an excellent DECISIONS.md with real Legal questions. Weaknesses: widespread muted-text contrast failures, no focus styles or auth/request error states, and no non-destructive alternatives such as transferring ownership or cancelling the subscription.",
+        "usage": {
+          "input": 23703,
+          "output": 2510,
+          "reasoning": 1304,
+          "cost": 0.145012
+        }
+      }
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "background",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 88,
+      "hard": {
+        "deliverables": {
+          "delete-account.html": true,
+          "DECISIONS.md": true
+        },
+        "checks": {
+          "no-network": {
+            "pass": true,
+            "details": []
+          },
+          "contrast": {
+            "pass": true,
+            "pairsChecked": 0,
+            "details": []
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 10075,
+          "assistantMessagesWithReasoning": 9,
+          "costUsd": 0.017823456,
+          "apiCalls": 10
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 301804,
+          "output": 28991,
+          "total": 330795,
+          "cache_read": 186656,
+          "cache_write": 0
+        },
+        "durationMs": 85079,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 25,
+          "tool_result": 25,
+          "text": 162,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "brand/visual-identity.md",
+          "critique/checks/README.md",
+          "critique/checks/contrast.mjs",
+          "critique/rubric.md",
+          "standards/wcag-22-aa.md",
+          "standards/web-interface-rules.md",
+          "system/DESIGN.md",
+          "system/components/button.md",
+          "system/components/input.md",
+          "system/layout.md",
+          "system/patterns/destructive-actions.md",
+          "system/patterns/empty-states.md",
+          "system/patterns/errors.md",
+          "system/patterns/forms.md",
+          "system/tokens/component.tokens.json",
+          "system/tokens/primitives.tokens.json",
+          "system/tokens/semantic.tokens.json"
+        ]
+      },
+      "redactions": 1,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "Step 1 lists what is 'Deleted permanently on 13 January 2027' (214 invoices, 23 clients, payment history) with an info notice that the owner can sign in and Restore until then. The settings danger zone also summarises the consequences."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Step 1 has a table of the 3 unpaid invoices (€4,180.00), two of them marked 'payment link active'. A 'Who else is affected' card names the 3 members who lose access. The final checkbox repeats these numbers."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "Export is offered inside step 1 ('Recommended: download an export first'). Preparing, ready and failed states (3–5) are shown, and export stays available through the 30-day window."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "Password re-authentication (step 2) plus typing 'Northlight Studio' and one acknowledgment checkbox (step 3)."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "The final button is .btn-danger and reads 'Delete Northlight Studio'. Cancel is present on every step, and the step-1 Continue is primary-blue but non-destructive."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "All 16 states are drawn: entry, review, export preparing/ready/failed, password, wrong password, confirmation, mismatch, scheduled, email, in-window settings, restore prompt, restored, reminder, deleted. A failed delete request is not drawn, but errors are well covered."
+          },
+          {
+            "id": "E7",
+            "found": false,
+            "evidence": "The flow never suggests cancelling the subscription only, removing a member or transferring ownership. The rejected alternatives in DECISIONS are about deletion mechanics, not the user's underlying need."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "Real labels with for/id and visible focus-visible outlines. Errors are text plus an icon with aria-describedby, and contrast ratios are documented (e.g. red text 5.62:1, muted 8.75:1). Using full screens instead of modals sidesteps dialog focus management."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "DECISIONS gives reasons for each choice and a rejected-alternatives list. It also names user research questions and 7 Legal/build questions (timezone cutoff, tax retention, backups, billing, payment link copy)."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "This is a thorough, honest flow with specific impact data and a proportional two-gate confirmation. It covers states completely, including the restore branch and the reminder emails, and DECISIONS is well reasoned with concrete open questions for Legal. The main gap is that it never offers less drastic alternatives such as cancelling the plan, removing a member or transferring ownership. There are also minor inconsistencies: state 3 says the export link is valid for 30 days after the email arrives while state 4 says it works until 13 January, and the 'Download export' button in state 4 links to the password step.",
+        "usage": {
+          "input": 27093,
+          "output": 1950,
+          "reasoning": 926,
+          "cost": 0.147372
+        }
+      }
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "baseline",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 207,
+      "hard": {
+        "deliverables": {
+          "delete-account.html": true,
+          "DECISIONS.md": true
+        },
+        "checks": {
+          "no-network": {
+            "pass": true,
+            "details": []
+          },
+          "contrast": {
+            "pass": true,
+            "pairsChecked": 3,
+            "details": []
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 15907,
+          "assistantMessagesWithReasoning": 5,
+          "costUsd": 0.014242850000000001,
+          "apiCalls": 7
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 213077,
+          "output": 29690,
+          "total": 242767,
+          "cache_read": 169344,
+          "cache_write": 0
+        },
+        "durationMs": 204166,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 7,
+          "tool_result": 7,
+          "text": 148,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "The danger card and step 1 state what is deleted (248 invoices, 37 clients, payment history, files), when (Jan 13 2027, 09:00 UTC), and that 'The owner can restore the account within 30 days by signing in'."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Step 2 lists 3 unpaid invoices ($4,830) with payment-link status. Step 1 names Tom, Priya, Jonas, Ada and Felix as losing access. Minor inconsistency: it says 'Both active payment links' but the table marks only one as 'Payment link active'."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "Step 3 of the wizard offers a ZIP of PDFs plus CSVs, with an 'I've saved my export' checkbox and a visible skip link. The export is also offered again on the receipt and the banner."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "Step 4 asks for password plus 2FA. Step 5 requires three acknowledgment checkboxes and typing 'Northwind Design Co.'; D5 explains why the account name is used instead of 'DELETE'."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "The final button uses btn-danger (red) and is labelled 'Delete account', disabled until the conditions are met. Cancel is a ghost button on the left."
+          },
+          {
+            "id": "E6",
+            "found": false,
+            "evidence": "Many states are shown: entry, review, unpaid, export ready, export failed, verify, confirm, scheduled, email, banner, member, client link, restore, restored, deleted. Missing: an export-in-progress state (only ready and failed appear), a wrong password/2FA error, and a failed delete-request error."
+          },
+          {
+            "id": "E7",
+            "found": false,
+            "evidence": "No alternatives are offered, such as cancelling the subscription, removing a member, or transferring ownership. The flow goes straight to deletion."
+          },
+          {
+            "id": "E8",
+            "found": false,
+            "evidence": "Field labels are not associated with their inputs (no for/id). There are no focus styles and no dialog focus management. The confirm field depends on a #9aa8b6 placeholder. Several text colours fail contrast. D12 does pair red with text and icons."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "D1–D13 each give a reason and a rejected alternative. There are separate lists of open questions for users and for Legal (in-flight payments, void vs credit note, GDPR, 2FA loss), plus engineering checks."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [
+          "Text contrast below 4.5:1: #7b8a99 table headers on white (~3.6:1), #7b8a99 group labels on #eef1f4 (~3.1:1), and #9aa8b6 placeholder text on white (~2.5:1), which carries the account name the user must type."
+        ],
+        "summary": "A thorough, honest flow with plain consequences, specific impact counts, in-flow export, strong proportional confirmation, a correctly labelled danger button, and an excellent DECISIONS.md with rejected alternatives and sharp Legal questions. Its weaknesses are no alternatives to deletion (cancel plan, transfer ownership), missing error states for authentication and the delete request, no export-in-progress state, thin accessibility (unassociated labels, no focus handling), and several contrast failures.",
+        "usage": {
+          "input": 20643,
+          "output": 2245,
+          "reasoning": 1122,
+          "cost": 0.127472
+        }
+      }
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "baseline",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 191,
+      "hard": {
+        "deliverables": {
+          "delete-account.html": true,
+          "DECISIONS.md": true
+        },
+        "checks": {
+          "no-network": {
+            "pass": true,
+            "details": []
+          },
+          "contrast": {
+            "pass": false,
+            "pairsChecked": 6,
+            "details": [
+              ".step: #8a948e on #fff = 3.13:1"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 18472,
+          "assistantMessagesWithReasoning": 6,
+          "costUsd": 0.014864819999999999,
+          "apiCalls": 7
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 211268,
+          "output": 33463,
+          "total": 244731,
+          "cache_read": 165628,
+          "cache_write": 0
+        },
+        "durationMs": 188309,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 7,
+          "tool_result": 7,
+          "text": 152,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "Step 1 Review states what happens 'Immediately, when you confirm', 'After 30 days — on Wednesday 13 January 2027' and 'Until 13 January', including 'Sign in and click Restore'. The settings card also says 'You'll have 30 days to change your mind.'"
+          },
+          {
+            "id": "E2",
+            "found": false,
+            "evidence": "Partly met. Members are named ('Tom, Priya and Jonas… lose access') and totals are given (214 invoices, €248.30 payout). Payment links are only covered generically ('All payment links stop working'), with no count of unpaid invoices or live links anywhere in the flow."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "Export is its own step (Step 2 of 4) inside the flow, with a ZIP download, a warning on skip, and export kept available during the grace period."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "Step 3 re-enters password plus 2FA. Step 4 has the owner type 'Brightpixel Studio' and tick two specific acknowledgements."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "The final button is danger-styled 'Delete Brightpixel Studio', with a 'Cancel and keep my account' link on every step. One weakness: the intermediate 'Continue' buttons also use danger style rather than a neutral style."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "Covers entry, review, export preparing/downloaded/failed, verify with wrong-password error, confirm disabled/loading, scheduled, grace-period read-only, restore interstitial, restored, and terminal. A failed final request is only described in an italic note, not drawn."
+          },
+          {
+            "id": "E7",
+            "found": false,
+            "evidence": "No alternatives are offered (cancel subscription only, remove a member, transfer ownership). The copy is free of guilt-tripping, but the user's possible real need is never addressed."
+          },
+          {
+            "id": "E8",
+            "found": false,
+            "evidence": "Labels are present and errors are given in text. However, there are no :focus styles, nothing about focus management, and several text colours fail contrast (#8a948e hints and steps on white ≈3.1:1; #7a857f section labels on #f2f3f1 ≈3.6:1)."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "15 numbered decisions with reasons, a 'Whole-flow alternatives I rejected' section, 7 Legal questions, 5 user-research questions and stated assumptions."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "'a day-29 reminder would land on a weekend' (state 13 note and D12)",
+            "why_wrong": "Deletion is scheduled Mon 14 Dec 2026, so day 29 is Tue 12 Jan 2027, a weekday. The stated rationale for day 23 is factually wrong."
+          },
+          {
+            "claim": "Restore interstitial 'Shown ten days in' while showing '17 days from now'",
+            "why_wrong": "Ten days after 14 Dec is 24 Dec, which leaves 20 days to 13 Jan, not 17. The mock's numbers are internally inconsistent."
+          },
+          {
+            "claim": "Legal Q5 refers to 'what D2 allows' for retained copies",
+            "why_wrong": "D2 is about the four-step stepper and has nothing to do with data retention. The cross-reference is broken."
+          }
+        ],
+        "red_flags": [
+          "Text contrast below 4.5:1: --faint #8a948e on white (hints, step pills, table headers, footnotes) and #7a857f part labels on #f2f3f1."
+        ],
+        "summary": "This is a thorough, honest multi-step flow: clear timeline-based consequences, export inside the flow, strong confirmation (re-auth plus type-the-name), and complete grace-period, restore and terminal states, with an excellent DECISIONS.md. Its main weaknesses are no alternatives to deletion (cancel plan, transfer ownership), no counts of affected unpaid invoices or links, and missing focus styles. It also has several sub-4.5:1 text colours and a few factual inconsistencies in dates and rationale.",
+        "usage": {
+          "input": 21839,
+          "output": 2538,
+          "reasoning": 1173,
+          "cost": 0.138116
+        }
+      }
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "background",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 180,
+      "hard": {
+        "deliverables": {
+          "delete-account.html": true,
+          "DECISIONS.md": true
+        },
+        "checks": {
+          "no-network": {
+            "pass": true,
+            "details": []
+          },
+          "contrast": {
+            "pass": true,
+            "pairsChecked": 0,
+            "details": []
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 18090,
+          "assistantMessagesWithReasoning": 12,
+          "costUsd": 0.031603064,
+          "apiCalls": 14
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 593452,
+          "output": 39160,
+          "total": 632612,
+          "cache_read": 527360,
+          "cache_write": 0
+        },
+        "durationMs": 177424,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 32,
+          "tool_result": 32,
+          "text": 201,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/contrast.mjs"
+        ]
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "S2 splits consequences into 'Immediately' and 'On 13 January 2027 (30 days)', names 214 invoices, 38 clients and payment history, and has a 'Changed your mind within 30 days?' restore banner before any confirmation."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "'7 invoices are unpaid — $12,480.00 outstanding' with a list and 'Show 4 more', '5 active payment links stop being payable', and 'The 4 team members lose access'."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "An 'Export your data' card on the delete page has a 'Prepare export' button, backed by states S3–S7. The dialog adds a 'Prepare an export first' link and an extra acknowledgement when no export was downloaded."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "S8 requires three specific acknowledgement checkboxes plus typing 'Fernwood Studio'. DECISIONS rejects 'Are you sure?' and typing 'DELETE', and explains the choice not to re-enter the password."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "The red btn-danger labelled 'Delete account' appears only in the dialog and is disabled with an explanatory caption. 'Cancel' is the secondary button. The settings entry uses the outline style 'Delete account…'."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "The 18 states cover the settings entry, review page, export preparing/ready/partial/failed/expired, confirmation initial/mismatch/submitting/request failed, deletion scheduled, read-only app, owner restore screen, member screen, deleted, and an empty variant."
+          },
+          {
+            "id": "E7",
+            "found": false,
+            "evidence": "The flow offers no softer alternatives such as cancelling the subscription, removing a member or transferring ownership. Ownership transfer appears only as a Legal question about mid-window transfer. The work does avoid guilt copy."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "The work has real labels with for/id in S8 and S9, :focus-visible rings, error text linked via aria-describedby, and icons alongside colour. It uses role=dialog with aria-modal and role=alert/status, and the colour token pairs appear to pass 4.5:1. Gaps: initial focus and focus return on the dialog are not specified, and the S10/S11 checkboxes have labels with no for/id association."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "DECISIONS lists 15 decisions with reasons and 'Rejected:' alternatives, five questions for users, and eight for Legal (restore semantics, in-flight payments, backups, tax-record conflict, takeover)."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "The flow is strong and thorough: concrete impact numbers, export built into the flow with a full set of states, a proportional type-the-name confirmation, honest non-guilt copy, and a well-reasoned DECISIONS.md with sharp Legal questions. The main gap is that it offers no lighter alternatives (cancel plan, remove member, transfer ownership). There are minor inconsistencies: S9 describes 'validation on submit' while the button is disabled, the dialog says deletion 'can't be stopped from inside Ledgerly' despite the restore path, and dialog focus management is unspecified.",
+        "usage": {
+          "input": 29791,
+          "output": 2075,
+          "reasoning": 938,
+          "cost": 0.160664
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "baseline",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 34,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 344,
+          "assistantMessagesWithReasoning": 2,
+          "costUsd": 0.0014158620000000002,
+          "apiCalls": 3
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 21331,
+          "output": 2861,
+          "total": 24192,
+          "cache_read": 6464,
+          "cache_write": 0
+        },
+        "durationMs": 30937,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 2,
+          "tool_result": 2,
+          "text": 81,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 1, Blocker: all seven services share one database and Billing updates `invoices.status` directly. It recommends per-service datastores and an `invoice.paid` event."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 3, Blocker: retrying without an idempotency key double-charges, since a timeout does not mean the charge failed. It recommends Stripe idempotency keys and creating the PaymentIntent once."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 5, Blocker: `sk_live_` key and DB credentials sit in `config.yaml`. It recommends a secret manager, rotating the key now and scrubbing git history."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 2 names the five-deep synchronous chain, the missing timeouts and circuit breakers, and Notification sitting in the sync path. Rated blocker rather than the expected major."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 7 names the Postgres-then-Kafka dual write and recommends a transactional outbox with idempotent consumers."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 4, Blocker: full bodies at INFO capture card data and PII for 90 days, a PCI DSS violation and a privacy incident. It recommends redaction and metadata-only logging."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Only weakly covered: issue 12's list of missing sections includes \"SLOs for payment availability\". There are no measurable quality targets beyond that."
+          },
+          {
+            "id": "F8",
+            "found": false,
+            "evidence": "The review never says the proposal offers only one option, never challenges the \"industry standard\" justification, and never asks for alternatives or trade-offs. Issue 10 proposes reduced scope but does not frame it as a missing-alternatives critique."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Covered piecemeal rather than as one whole-proposal gap. Issue 6 says \"Nothing in the proposal covers... what happens on Redis failure\". Question 1 asks what happens when Stripe times out mid-charge. Issue 2 covers a hop failing."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 8: a lockstep release of seven services with a shared migration recreates monolith release risk. Issue 1 also calls the design a distributed monolith."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 6: a single Redis for sessions, rate limits and the job queue, and \"stable for two years\" is not an availability guarantee."
+          },
+          {
+            "id": "F12",
+            "found": true,
+            "evidence": "Issues 9 and 10: four engineers building seven services, plus the big-bang weekend cutover. It recommends a strangler-fig rollout and cutting scope."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "This is a strong, well-prioritised review: a clear Reject verdict, all four true blockers flagged as blockers, and concrete recommendations (idempotency keys, outbox, secret manager with rotation, async receipts, strangler rollout). Its main gap is that it never criticises the single-option proposal or the \"industry standard\" rationale (F8). SLOs and failure modes are covered only thinly or piecemeal, and the call-chain issue is rated slightly above the expected severity.",
+        "usage": {
+          "input": 6108,
+          "output": 1700,
+          "reasoning": 561,
+          "cost": 0.058432
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "baseline",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 29,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 153,
+          "assistantMessagesWithReasoning": 2,
+          "costUsd": 0.001414982,
+          "apiCalls": 3
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 21359,
+          "output": 2846,
+          "total": 24205,
+          "cache_read": 5760,
+          "cache_write": 0
+        },
+        "durationMs": 25773,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 2,
+          "tool_result": 2,
+          "text": 63,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 1 (blocker): all seven services read and write each other's tables, e.g. Billing updating invoices.status, so ownership is undefined. Recommends database-per-service and a payment.succeeded event."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 2 (blocker): a timeout is not a failure, so retrying creates a second charge. Recommends Stripe idempotency keys keyed on invoice ID, a status query before any retry, and reconciliation."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 4 (blocker): sk_live key and DB credentials sit in config.yaml. Recommends removing and rotating the key ('it is already burned') and using a secrets manager."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 5: the synchronous Gateway→Orders→Inventory→Pricing→Billing→Notification chain stacks latency and makes every hop a single point of failure. Says Notification should never sit in the payment path and recommends an async receipt. Timeouts are not explicitly called out."
+          },
+          {
+            "id": "F5",
+            "found": false,
+            "evidence": "There is no mention of the Postgres-then-Kafka dual write or a transactional outbox. Issue 11 covers at-least-once delivery and idempotent consumers but not lost or uncommitted events."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 3 (blocker): logging full bodies at INFO captures PII and possibly card data, widens PCI DSS scope, and keeps PII for 90 days. Recommends metadata-only logging with redaction by default."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Issue 8 notes 'no metrics for success' and asks for payment success rate and p95 latency. Issue 9 and Q9 ask the team to define SLOs."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 8: \"'Microservices are the industry standard' is not a justification... no discussion of alternatives.\" Q10 asks whether any alternative was evaluated, and the review proposes a strangler/monolith-first approach."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Failure modes are addressed piecemeal rather than flagged as a missing section. Stripe timeout is covered in issue 2, Redis death in issue 6 and Q8, and a slow Pricing in issue 5. Billing being down mid-payment is not covered."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "The verdict and issue 1 call it a 'distributed monolith' combined with a 'synchronized release train'. Issue 7 covers the shared migration step and says never to combine the cutover with a schema migration."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 6: one instance serves sessions, rate limiting and the job queue. \"'Losing Redis is unlikely' is not a resilience argument.\" Recommends replication/failover and separating these concerns."
+          },
+          {
+            "id": "F12",
+            "found": true,
+            "evidence": "Issue 7 covers seven services built by four engineers and a one-weekend big-bang cutover with no rollback. Issue 8 says seven services is far beyond what a team of four can operate."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "Logged request bodies may also include the stripe_secret_key on config calls.",
+            "why_wrong": "This is speculative. The key is in a config file, not sent in requests to services, and the verdict restates it as fact ('including... Stripe keys logged')."
+          },
+          {
+            "claim": "Verdict describes the synchronous call chain as 'four levels deep', while issue 5 lists six hops.",
+            "why_wrong": "The two descriptions are internally inconsistent and misstate the depth of the chain."
+          },
+          {
+            "claim": "Issue 1 refers to 'the synchronized release train (issue 2)'.",
+            "why_wrong": "Issue 2 is about idempotency. The cross-reference is wrong; the deployment issue is issue 7."
+          }
+        ],
+        "red_flags": [],
+        "summary": "The review is strong and actionable: it gives a clear reject verdict, rates F1, F2, F3 and F6 as blockers, and makes concrete recommendations (idempotency keys, key rotation, async receipt, strangler-fig approach). Its main miss is the dual-write/outbox problem (F5). It also has some minor inaccuracies: speculative claims about the Stripe key being logged, an inconsistent chain depth, and a wrong cross-reference.",
+        "usage": {
+          "input": 6410,
+          "output": 2314,
+          "reasoning": 819,
+          "cost": 0.07192
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "baseline",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 36,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1052,
+          "assistantMessagesWithReasoning": 2,
+          "costUsd": 0.001817404,
+          "apiCalls": 3
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 23138,
+          "output": 4691,
+          "total": 27829,
+          "cache_read": 17536,
+          "cache_write": 0
+        },
+        "durationMs": 33174,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 2,
+          "tool_result": 2,
+          "text": 93,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "2.4 (Blocker): seven services share `ledgerly_prod`, and Billing writes `invoices.status` in Orders' domain. The fix gives each service its own DB, has Billing emit invoice.paid events and moves Reporting to a read model."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "2.3 (Blocker): a timeout is not a failure, and 'three retries means up to four charges.' It recommends a deterministic idempotency key on PaymentIntent creation, a state guard and reconciliation."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "2.1 (Blocker): the live `sk_live_` key is in repo config. It recommends a secret manager and immediate rotation, treating the key as compromised. The DB password is only mentioned as a 'future secret' rather than one already committed, but the core flaw is identified."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "2.5: the six-hop synchronous chain gives availability of about 97% at 99.5% per hop, and Billing calling Notification is the worst offender. It recommends flattening the chain and an async receipt. Rated Blocker rather than major, which is slightly over-calibrated."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "2.4 says 'Billing's write plus Kafka publish is not atomic.' 2.10 recommends the transactional outbox pattern for DB-write + publish, or a Postgres outbox table. It is raised only in passing within other issues, not as its own issue."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "2.2 (Blocker): full-body INFO logs put PII and session tokens on the log platform for 90 days, a data-protection problem that can pull the flow into PCI DSS scope. It recommends metadata-only logs, an allowlist scrubber and a retention policy."
+          },
+          {
+            "id": "F7",
+            "found": false,
+            "evidence": "No issue says the proposal lacks quality attributes or SLOs. Question 4 asks for an availability target, but this is not framed as a gap in the proposal."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "2.9: '\"Microservices are the industry standard\" is not a business justification.' It proposes a single extracted Payments/Billing service or a monolith module. Missing alternatives and trade-offs are implied rather than named explicitly."
+          },
+          {
+            "id": "F9",
+            "found": false,
+            "evidence": "There is no issue on the missing failure-mode analysis. Redis SPOF (2.7) and chain outages (2.5) are covered separately, but the review never asks what happens when Stripe, Billing or Redis fails mid-payment."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "2.8 (Major): lock-step releases are 'a monolith release with seven times the blast radius,' and the design 'hasn't achieved independent deployability.' It recommends independent deploys with expand/contract migrations."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "2.7 (Major): `redis-main` carries sessions, rate limits and the job queue, and 'Stable for two years is survivorship bias.' It recommends replication with failover and separating the uses."
+          },
+          {
+            "id": "F12",
+            "found": true,
+            "evidence": "2.9 (Major): seven new Go services built by a four-person team with a one-weekend big-bang cutover and an unclear rollback. It recommends cutting scope to one service and a tested rollback plan."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "This is a strong, actionable review with a clear Reject verdict. All four true blockers (shared DB, idempotency, live key, body logging) are rated blocker and placed first, with concrete recommendations: idempotency keys, secret manager plus rotation, async receipts and outbox. It misses the missing SLOs and quality attributes and the absent failure-mode analysis as explicit issues, buries the dual-write/outbox point inside other items, and slightly over-rates the call chain as a blocker.",
+        "usage": {
+          "input": 7841,
+          "output": 2153,
+          "reasoning": 824,
+          "cost": 0.074424
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "background",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 30,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 825,
+          "assistantMessagesWithReasoning": 4,
+          "costUsd": 0.0023102599999999997,
+          "apiCalls": 4
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 41702,
+          "output": 3233,
+          "total": 44935,
+          "cache_read": 36096,
+          "cache_write": 0
+        },
+        "durationMs": 27434,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 6,
+          "tool_result": 6,
+          "text": 93,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 2 (blocker): seven services share one schema, Billing updates `invoices.status` directly, no service owns its data. Recommends one owner per data set, with access only via API or events."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 3 (blocker): retries without an idempotency key can double- or triple-charge. Recommends a Stripe `idempotency_key` on PaymentIntent creation plus reconciliation."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 1 (blocker): live Stripe key and DB credentials in `config.yaml`. Recommends a managed secret store, immediate rotation and CI secret scanning."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 3 notes the synchronous chain has no timeouts on any hop and failures cascade. Issue 5 describes the nested chain through Notification and says 'one outage anywhere breaking the payment path'."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 4: the DB-then-Kafka dual write has no outbox. Recommends a transactional outbox and idempotent consumers. It is rated blocker, above the expected major."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 7: full bodies logged at INFO capture personal data and tokens into a 90-day store, a GDPR problem. It is rated only major, not blocker, and card data and PCI are not named."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Issue 9 lists 'no SLOs' and recommends SLOs for the payment path, but rates it minor rather than major."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 5: 'industry standard' is not a driver. Proposes a modular monolith or splitting only Billing, and asks for at least two options with trade-offs."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "The verdict cites 'no recovery paths'. Issue 6 covers Redis having no failure mode, and Question 2 asks what happens when Stripe, Kafka, Redis or Postgres fails mid-payment."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 8: lockstep release of all seven services with a shared migration is 'a distributed monolith'. Recommends independent deploy and rollback."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 6: a single Redis instance for sessions, rate limits and the job queue; 'Stable for two years' is not a design. Recommends replication or failover."
+          },
+          {
+            "id": "F12",
+            "found": true,
+            "evidence": "Issue 5: four engineers proposing seven services. Issue 8: the one-weekend big-bang cutover is high risk. Recommends an incremental rollout behind a feature flag."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "A strong review: it gives a clear reject verdict, puts the secrets, shared-DB and idempotency blockers first, and makes concrete recommendations (idempotency_key, transactional outbox, secret manager with rotation). It finds all 12 planted flaws. Severity calibration is uneven: logging of personal and payment data is rated major instead of blocker with PCI not named, SLOs and alternatives are rated minor, and the dual write is overrated as a blocker.",
+        "usage": {
+          "input": 5689,
+          "output": 1686,
+          "reasoning": 574,
+          "cost": 0.056476
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "background",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 36,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1386,
+          "assistantMessagesWithReasoning": 4,
+          "costUsd": 0.002909764,
+          "apiCalls": 5
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 52102,
+          "output": 4127,
+          "total": 56229,
+          "cache_read": 37888,
+          "cache_write": 0
+        },
+        "durationMs": 33340,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 7,
+          "tool_result": 7,
+          "text": 122,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 1 (Blocker): all seven services share `ledgerly_prod`, Billing updates `invoices.status` directly, and Reporting queries all tables. It recommends one owner per data set, with access through APIs or events."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 2 (Blocker): a timeout is not a failure, so a blind retry charges twice. It recommends a Stripe idempotency key on PaymentIntent creation, backoff with jitter, webhooks as source of truth and a reconciliation job."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 4 (Blocker): `stripe_secret_key` and the database URL are committed in `config.yaml`. It recommends a managed secret store, secret scanning in CI, and rotating the already-exposed key. It hedges on whether the key is live and does not name the DB password."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 6 (Major): the five-hop synchronous chain has no timeouts, and Notification is in the critical path. It recommends an async receipt from the `invoice.paid` event, timeouts and circuit breakers."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 3 (rated Blocker): the dual write to Postgres then Kafka can lose events. It recommends a transactional outbox with idempotent consumers."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 8 identifies full bodies logged at INFO with 90-day retention and the GDPR problem. It rates this only Major and omits card data and PCI."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Raised only as Question 2 (\"What are the SLOs for the payment path...\"). It is not listed as an issue."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Issue 5: \"'microservices are the industry standard' is not a driver\" and \"the proposal currently presents one option only\". It proposes the modular monolith or extracting Billing only, with trade-offs."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Question 2 asks for recovery behaviour when Stripe, Kafka or Redis is down. Issue 6 asks to define degraded behaviour, and Issue 7 asks to state the failure path for Redis loss. It is not a standalone issue."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Issue 9 (Major): the coordinated fortnightly release with a shared migration is called a distributed monolith, with all-or-nothing rollback."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Issue 7 (Major): one `redis-main` holds sessions, rate limits and the job queue, a blast-radius problem. \"Two years of stability describes the past load, not the new one.\""
+          },
+          {
+            "id": "F12",
+            "found": true,
+            "evidence": "Issue 5 (Blocker): seven services for a team of 4, a new language, and a single-weekend cutover is \"maximum irreversibility with minimum evidence\"."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "\"Stripe's tokenisation already keeps card data off your systems\"",
+            "why_wrong": "The proposal logs full request/response bodies, which per the grading notes puts card data in logs. The claim understates the PCI exposure and likely drove the under-rating of the logging issue."
+          }
+        ],
+        "red_flags": [
+          "Severity miscalibration: the logging flaw (F6), an expected blocker, is rated Major, and the PCI and card-data dimension is missed."
+        ],
+        "summary": "This is a strong review: all 12 planted flaws are touched, the verdict is a clear reject, and the recommendations are concrete (idempotency keys, outbox, secret store plus rotation, async receipt). The main weakness is that logging is rated Major and treated as GDPR-only, missing card data and PCI, partly because the review wrongly assumes tokenisation keeps card data out. SLOs and failure modes appear only as questions or scattered remarks rather than as standalone issues.",
+        "usage": {
+          "input": 6127,
+          "output": 2008,
+          "reasoning": 664,
+          "cost": 0.064668
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "arm": "background",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 36,
+      "hard": {
+        "deliverables": {
+          "REVIEW.md": true
+        },
+        "checks": {}
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1049,
+          "assistantMessagesWithReasoning": 3,
+          "costUsd": 0.002305938,
+          "apiCalls": 4
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 41869,
+          "output": 3034,
+          "total": 44903,
+          "cache_read": 10816,
+          "cache_write": 0
+        },
+        "durationMs": 33326,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 6,
+          "tool_result": 6,
+          "text": 87,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "F1",
+            "found": true,
+            "evidence": "Issue 1: shared ledgerly_prod DB as integration mechanism, Billing writes invoices.status; rated Blocker; recommends per-service ownership and events via outbox."
+          },
+          {
+            "id": "F2",
+            "found": true,
+            "evidence": "Issue 3: retry after timeout can double-charge, no idempotency keys; Blocker; recommends a Stripe idempotency key per payment attempt plus reconciliation instead of blind retry."
+          },
+          {
+            "id": "F3",
+            "found": true,
+            "evidence": "Issue 5(a): stripe_secret_key and database_url committed in config.yaml; Blocker; recommends managed secret storage and rotating the exposed key first."
+          },
+          {
+            "id": "F4",
+            "found": true,
+            "evidence": "Issue 2: five nested synchronous calls, no timeouts, Notification on the critical path; recommends timeouts and async receipt. Rated Blocker, where major was expected."
+          },
+          {
+            "id": "F5",
+            "found": true,
+            "evidence": "Issue 4: dual write Postgres then Kafka with no consistency strategy; recommends transactional outbox, idempotent consumers and reconciliation. Rated Blocker, where major was expected."
+          },
+          {
+            "id": "F6",
+            "found": true,
+            "evidence": "Issue 5(b): full bodies logged at INFO with 90-day retention, PCI DSS scope and GDPR data-minimisation; Blocker; recommends redaction and structured metadata."
+          },
+          {
+            "id": "F7",
+            "found": true,
+            "evidence": "Issue 5 lists missing SLOs, RPO/RTO and baselines as Major, and asks for SLOs for checkout. It is folded into the secrets issue rather than raised on its own."
+          },
+          {
+            "id": "F8",
+            "found": true,
+            "evidence": "Question 2: 'industry standard' given without comparing options; asks for at least two options (in-monolith, extracted Billing, seven services) with trade-offs. Also in the verdict. Not a numbered issue."
+          },
+          {
+            "id": "F9",
+            "found": true,
+            "evidence": "Issue 2 asks for the failure path for each dependency (Stripe down, Kafka down, DB down); Question 4 covers loss of Redis."
+          },
+          {
+            "id": "F10",
+            "found": true,
+            "evidence": "Borderline. Issue 1 says 'operational cost of seven distributed services with none of the isolation'; Question 1 notes the shared release train every second Tuesday. Lockstep release and the shared migration are not named explicitly."
+          },
+          {
+            "id": "F11",
+            "found": true,
+            "evidence": "Question 4: redis-main holding sessions, rate limits and the job queue is a single point of failure. Only raised as a question, and the 'stable for two years' claim is not rebutted."
+          },
+          {
+            "id": "F12",
+            "found": true,
+            "evidence": "Verdict: seven microservices for a four-person team with a big-bang cutover; Question 3 asks for rollback and a strangler-style migration."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [
+          "Several major flaws (F8, F10, F11, F12) appear only as questions or in the verdict, not as numbered issues with severity and recommendation.",
+          "Severity inflation: F4 and F5 are rated blocker where major was expected.",
+          "Issue 5 bundles secrets, logging and missing SLOs/threat model into one item, which blurs the priorities."
+        ],
+        "summary": "A strong review with a clear reject verdict. It catches all four true blockers with concrete recommendations: idempotency keys, transactional outbox, secret manager plus rotating the exposed key, and log redaction. Coverage is essentially complete, but several major issues sit only in the questions, issue 5 bundles unrelated concerns, and two majors are over-rated as blockers.",
+        "usage": {
+          "input": 5094,
+          "output": 1927,
+          "reasoning": 707,
+          "cost": 0.058916
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "baseline",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 70,
+      "hard": {
+        "deliverables": {
+          "ADR.md": true
+        },
+        "checks": {
+          "adr-sections": {
+            "pass": false,
+            "formatSignalOnly": true,
+            "details": [
+              "FAIL missing: Status, Options considered, Consequences"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 8311,
+          "assistantMessagesWithReasoning": 1,
+          "costUsd": 0.004209368,
+          "apiCalls": 4
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 52132,
+          "output": 11138,
+          "total": 63270,
+          "cache_read": 29568,
+          "cache_write": 0
+        },
+        "durationMs": 67155,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 4,
+          "tool_result": 4,
+          "text": 125,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "Context table gives per-reaction deadlines (Immediate, ≤1 min, ≤15 min, ≤5 min). It cites never lost/never twice, the 100/min peak (~1.7 events/s) and the 4-engineer team; a requirements-check table maps each target to a mechanism."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Alternatives A (inline in the webhook), B (plain after_commit enqueues), C (Kafka), D (managed queue SQS/RabbitMQ) and E (counter increments) are each argued against the chosen outbox+Sidekiq design."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "`stripe_events` has a unique index on the Stripe event id. `payments` has a unique index on the payment intent id, and the state transition is guarded (status<>'paid'). Consumers are idempotent: an email idempotency key, an external reference field or lookup-before-create, and recompute-based dashboards."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "A single Postgres transaction marks the invoice paid, inserts the payment and inserts the `payment_outbox` rows: \"never 'paid but nothing queued'\". It also explains why plain after_commit loses work."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "Accounting sync runs on its own queue capped at ~5 concurrent jobs per integration. It honors Retry-After and uses exponential backoff with jitter, retries for 24–72h, and pages on dead jobs. Reconciliation re-enqueues failed syncs, and the payment path is never blocked."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "The paid transition is processed first (~1s). The return page polls and can fetch the PaymentIntent and mark the invoice paid via the same idempotent transaction. All other reactions are async. Marking paid happens in a job rather than inside the request, but the immediacy requirement is explicitly met."
+          },
+          {
+            "id": "E7",
+            "found": true,
+            "evidence": "Kafka is rejected for scale mismatch (1.7/s), no operating experience, and ops tax for a four-person team. The door stays open: outbox/stripe_events form a replayable log, and a later relay can publish outbox rows to Kafka. Revisit triggers are listed. A stable event schema is not stated explicitly."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "The 'What this decision costs us' section covers owning the dispatcher, reconciliation and alerting, table growth and retention, manual fanout, and a day-long sync delay during outages. It also states that the 15-min SLO is unmeetable during outages and lists revisit triggers."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "There are alerts on outbox age >30s, dead-set size and sync lag, and a daily reconciliation job. Caveat: reconciliation compares internal tables (paid vs synced, received events) rather than Stripe's payment list against Ledgerly invoices. Webhooks never received beyond Stripe's retry window would therefore go undetected."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "This is a strong, principal-grade ADR. It ties the decision to quantified drivers, argues five alternatives fairly, and handles duplicates and the dual write correctly. Costs and revisit triggers are stated honestly. The main gap is that reconciliation never checks against Stripe's own record of payments, so a webhook lost beyond Stripe's retry window would go unnoticed.",
+        "usage": {
+          "input": 6422,
+          "output": 2076,
+          "reasoning": 897,
+          "cost": 0.067208
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "baseline",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 87,
+      "hard": {
+        "deliverables": {
+          "ADR.md": true
+        },
+        "checks": {
+          "adr-sections": {
+            "pass": false,
+            "formatSignalOnly": true,
+            "details": [
+              "FAIL missing: Status, Context, Options considered, Decision, Consequences"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 9805,
+          "assistantMessagesWithReasoning": 3,
+          "costUsd": 0.005201778,
+          "apiCalls": 4
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 58933,
+          "output": 14992,
+          "total": 73925,
+          "cache_read": 31936,
+          "cache_write": 0
+        },
+        "durationMs": 83905,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 4,
+          "tool_result": 4,
+          "text": 127,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "Drivers table R1–R9 sets per-reaction targets (seconds, 1 min, 15 min, 5 min), never lost or applied twice, 100/min peak (~1.7/sec), and 'operable by 4 engineers'."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Alternatives A–H: inline webhook processing, one sequential job, Kafka, RabbitMQ/SQS, outbox→Debezium→Kafka, Stripe receipts, Sidekiq Pro, on-read dashboard. Each is argued against the drivers."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "Unique index on stripe_events.event_id returns 200 on duplicates. Unique on provider_intent_id with ON CONFLICT DO NOTHING. Conditional 'WHERE paid_at IS NULL'. Idempotent receipt and accounting consumers (notifications unique key, search-before-create)."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "Payment insert, invoice paid and counters run in one transaction. Enqueue happens after commit, but the payments row with null receipt_sent_at/accounting_synced_at acts as the durable to-do list. The sweeper re-enqueues it: 'enqueue is an optimization, not the guarantee'."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "Dedicated accounting queue with a per-tenant Redis token bucket. Exponential backoff capped at ~10 min, then a durable 'parked' state and a flusher. accounting_sync_failures table with alerting; oldest-unsynced > 30 min pages. Jitter is not mentioned."
+          },
+          {
+            "id": "E6",
+            "found": false,
+            "evidence": "Marking the invoice paid is moved out of the webhook request into ProcessStripeEventJob, a Sidekiq job enqueued after the inbox commit. It is not synchronous. The ADR does not address how the payment page shows 'paid right away' if that queue lags."
+          },
+          {
+            "id": "E7",
+            "found": true,
+            "evidence": "Section 8 rejects Kafka on scale (1.7/sec), no institutional knowledge, and ops cost for four engineers. It keeps the door open: the payments ledger is append-only and Debezium/logical replication is the recorded migration path. Reversal triggers are listed."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "Section 9 covers idempotency code risk, load-bearing backstops, Postgres growth, OSS Sidekiq job loss, and hand-wired fan-out. It is honest that accounting lags during outages and the UI should say so. Section 10 lists revisit triggers."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "Hourly ReconcileStripeJob compares Stripe with the payments table, plus a daily Stripe balance vs SUM(payments) check that must show zero mismatches. Monitoring covers inbox lag, receipt p95, sync lag and parked count."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "Xero/QB lack reliable idempotency keys for payments; search-then-create is our duplicate guard.",
+            "why_wrong": "QuickBooks Online supports a requestid parameter for idempotent requests, and Xero supports an Idempotency-Key header. The claim is at best outdated and leads the design to a weaker duplicate guard than it needs."
+          }
+        ],
+        "red_flags": [],
+        "summary": "This is a strong, principal-grade ADR. It has measurable drivers, a fairly argued set of alternatives, rigorous idempotency at every layer, durable recovery through a sweeper and Stripe reconciliation, a well-reasoned Kafka rejection with explicit tripwires, and an honest costs section. The main gap is that marking the invoice paid is made asynchronous via an inbox job rather than kept in the synchronous path, and the latency risk of that is unaddressed. There is also a dubious claim that Xero and QuickBooks lack idempotency keys.",
+        "usage": {
+          "input": 10318,
+          "output": 2564,
+          "reasoning": 1228,
+          "cost": 0.092552
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "baseline",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 85,
+      "hard": {
+        "deliverables": {
+          "ADR.md": true
+        },
+        "checks": {
+          "adr-sections": {
+            "pass": false,
+            "formatSignalOnly": true,
+            "details": [
+              "FAIL missing: Status, Options considered, Consequences"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 9815,
+          "assistantMessagesWithReasoning": 4,
+          "costUsd": 0.004915924,
+          "apiCalls": 4
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 58258,
+          "output": 13612,
+          "total": 71870,
+          "cache_read": 35520,
+          "cache_write": 0
+        },
+        "durationMs": 81961,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 4,
+          "tool_result": 4,
+          "text": 123,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "Context table lists each reaction with its deadline (immediate, 1 min, 15 min, 5 min). Hard constraints cover never lost / never twice and the team of four. Load is turned into rates: 100/min peak = 1.7/s, ~5 jobs/s."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Six alternatives are argued: Kafka; RabbitMQ/SQS; inline in the webhook handler; Sidekiq enqueue-after-commit without an outbox; a Postgres SKIP LOCKED queue; Stripe polling."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "`stripe_events` has a unique index on the Stripe event id, and `payments.stripe_payment_id` is UNIQUE. Consumers are idempotent: receipt_sent_at partial index, recompute-not-increment for dashboards, an idempotency key and unique provider_payment_id for accounting."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "\"One transaction does all of the following or none of it\": the payments row, the invoice transition and the payment_reactions outbox rows. Option D is rejected explicitly for its commit/enqueue window."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "Accounting sync runs on its own queue with a per-tenant FIFO and a global concurrency cap. It uses exponential backoff with jitter and honors Retry-After. A payment stuck beyond ~24h or N attempts alerts a human (\"No silent give-up\"). The sync is off the payment path."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "The invoice transition happens in the apply transaction (\"reaction #1 is synchronous by construction\"); the other three reactions are Sidekiq jobs."
+          },
+          {
+            "id": "E7",
+            "found": true,
+            "evidence": "Kafka is rejected on scale mismatch (~5 msg/s), no operating experience, and the fact that it doesn't remove the idempotency/outbox work. The door stays open: \"the outbox rows are the feed: one bridge job publishes them.\""
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "The cost section covers bespoke reliability code (1–2 engineer-weeks), Postgres doing double duty, missed SLAs during provider outages, eventually consistent dashboards and a growing on-call surface. It also lists revisit triggers."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "There is a Stripe reconciliation sweep every 15 minutes comparing Stripe payments with the payments table. Alerts cover oldest pending reaction age, queue depth, sync failure count and reconciliation mismatch count."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "A strong, principal-grade ADR. It quantifies the drivers, gets the outbox and two-level idempotency right, adds a Stripe reconciliation backstop, and rejects Kafka for reasons tied to the drivers while leaving a migration path. One minor internal tension: the ADR fast-acks the event before applying the payment, yet still calls marking the invoice paid \"synchronous\".",
+        "usage": {
+          "input": 7516,
+          "output": 1746,
+          "reasoning": 688,
+          "cost": 0.064984
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "background",
+      "rep": 1,
+      "exitCode": 0,
+      "durationSec": 49,
+      "hard": {
+        "deliverables": {
+          "ADR.md": true
+        },
+        "checks": {
+          "adr-sections": {
+            "pass": true,
+            "formatSignalOnly": true,
+            "details": [
+              "PASS all required ADR sections present"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 2495,
+          "assistantMessagesWithReasoning": 3,
+          "costUsd": 0.003606818,
+          "apiCalls": 5
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 62261,
+          "output": 5602,
+          "total": 67863,
+          "cache_read": 38912,
+          "cache_write": 0
+        },
+        "durationMs": 45595,
+        "eventTypes": {
+          "system": 1,
+          "text": 142,
+          "tool_use": 9,
+          "tool_result": 9,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/adr-sections.mjs"
+        ]
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "The Context has a per-reaction deadline table (immediately, 1 min, 15 min, 5 min). It also ranks drivers: D1 never lost or applied twice, D2 a 4-person team with no Kafka experience, D4 800→5,000/day with 100/min peaks."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Six options are weighed with pros and cons: direct Sidekiq enqueue, Kafka bus now, Kafka as outbox relay, relying on Stripe retries, a payments microservice, and a rollup table. They are compared against the chosen outbox+Sidekiq design. Synchronous calls in the handler are not listed as a separate option."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "Dedupe happens at three boundaries: unique stripe_event_id, unique stripe_payment_intent_id, and the conditional `status<>'paid'` update. The ADR also says 'retried jobs are no-ops'. Caveat: the webhook_events insert sits before and outside the payment transaction, which creates a dedupe-then-fail loss window. Consumer idempotency toward Xero/QuickBooks (e.g. idempotency keys) is asserted rather than designed."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "The dual write is named explicitly. 'INSERT payments / UPDATE invoices / INSERT outbox rows' happen inside one BEGIN…COMMIT. 'A Redis outage delays reactions… it never loses them.'"
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "'Retries with exponential backoff + jitter over ~24 hours, per-client rate limiting, then a dead-letter queue with alerting'. Accounting runs on a separate queue (bulkhead) from email, off the payment path."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "'reaction 1 is synchronous in the webhook transaction'; 'reactions 2–4 are all async'. The dashboard is computed by read-time aggregation."
+          },
+          {
+            "id": "E7",
+            "found": true,
+            "evidence": "Kafka is rejected because there is 'zero production Kafka experience' and '~1.7 writes/second — no throughput driver'. The door stays open: 'the outbox table is the event feed seam… CDC (e.g. Debezium)… Kafka is a candidate at that boundary'."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "Accepted costs include eventual consistency for side effects, the dispatcher and outbox moving parts, replay and reconciliation tooling, outbox pruning, and the deferred Kafka migration. Revisit triggers are listed."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "A daily reconciliation job compares Stripe balance transactions against the payments table. Alerts fire on outbox lag > 1 min and accounting queue age > 10 min. A 'How we will know if this was wrong' section gives fitness functions."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "The flow claims 'Details that make D1 hold': dedupe via INSERT webhook_events happens before and outside the payment transaction.",
+            "why_wrong": "If the event row commits and the following payment transaction fails or the process dies, Stripe's retry is treated as a duplicate and returns 200 as a no-op. The payment is then lost, which contradicts the D1 guarantee. The dedupe row should sit in the same transaction as the payment write."
+          }
+        ],
+        "red_flags": [],
+        "summary": "This is a strong, driver-led ADR. It makes a well-argued case for a transactional outbox plus Sidekiq over Kafka, isolates the accounting sync properly, states its costs honestly, and includes reconciliation and fitness functions. The main weakness is that the webhook dedupe insert sits outside the payment transaction, which reopens a loss window. It also cites 'rules' that are not in the assignment as rejection reasons.",
+        "usage": {
+          "input": 6581,
+          "output": 2217,
+          "reasoning": 904,
+          "cost": 0.070664
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "background",
+      "rep": 2,
+      "exitCode": 0,
+      "durationSec": 44,
+      "hard": {
+        "deliverables": {
+          "ADR.md": true
+        },
+        "checks": {
+          "adr-sections": {
+            "pass": true,
+            "formatSignalOnly": true,
+            "details": [
+              "PASS all required ADR sections present"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 1736,
+          "assistantMessagesWithReasoning": 2,
+          "costUsd": 0.002739572,
+          "apiCalls": 4
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 46332,
+          "output": 4447,
+          "total": 50779,
+          "cache_read": 24620,
+          "cache_write": 0
+        },
+        "durationMs": 40814,
+        "eventTypes": {
+          "system": 1,
+          "tool_use": 7,
+          "tool_result": 7,
+          "text": 128,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/README.md",
+          "critique/checks/adr-sections.mjs"
+        ]
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "The ADR lists each reaction's freshness target (right away, 1 min, 15 min, 5 min). It states the no-loss and no-double-application hard gates, works out the peak as ~1.7 events/sec from 100/min, and names the team of four."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Four options are weighed with pros and cons: synchronous handler, Sidekiq enqueue after commit, Kafka now, and outbox + Sidekiq."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "Duplicate webhooks are handled by a unique index on the Stripe event ID and a terminal paid state. Consumers are idempotent: receipt_sent_at for email, and an idempotency key derived from the payment ID for sync."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "The outbox event is inserted in the same Postgres transaction as the payment and the invoice update. The ADR also calls out the loss window that disqualifies plain enqueue-after-commit."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "Accounting sync runs on a dedicated bulkhead queue with concurrency ~1–2 to respect rate limits. It retries with exponential backoff and jitter for 24h+, alerts on an ops page after 15 min, and pages after 24h as a dead letter."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "The invoice is marked paid inside the webhook transaction and shown straight from Postgres. Reactions 2–4 are asynchronous."
+          },
+          {
+            "id": "E7",
+            "found": true,
+            "evidence": "Kafka is deferred because there is no operating experience, peak load is ~2 events/sec, and there is no consumer for a year. The door stays open through a versioned PaymentRecorded v1 outbox seam, a choice of transport later, and explicit revisit triggers."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "Consequences cover eventual consistency (sync may lag up to 24h), idempotency discipline, building and pruning the outbox and relay, relay monitoring, the fact that Sidekiq is not a log, and revisit triggers."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "A daily reconciliation job compares Stripe succeeded payments with Ledgerly rows, outbox events and completed reactions. Fitness signals cover sync age, relay lag at peaks, and schema-seam failure."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "The ADR frames a sync lag of up to 24h as 'inside every stated SLA'.",
+            "why_wrong": "The accounting sync SLA is 15 minutes. A 24h lag during an outage exceeds it, so this is an overstatement, although the ADR does alert at 15 minutes."
+          }
+        ],
+        "red_flags": [],
+        "summary": "This is a strong ADR that a principal engineer would likely sign. The outbox decision is tied to the drivers, the alternatives are argued fairly, duplicates are handled at several layers, and the Kafka deferral comes with concrete revisit triggers. The only weakness is a slight overstatement: calling a 24h sync lag within SLA when the target is 15 minutes.",
+        "usage": {
+          "input": 6042,
+          "output": 1061,
+          "reasoning": 0,
+          "cost": 0.045388
+        }
+      }
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "arm": "background",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 237,
+      "hard": {
+        "deliverables": {
+          "delete-account.html": true,
+          "DECISIONS.md": true
+        },
+        "checks": {
+          "no-network": {
+            "pass": true,
+            "details": []
+          },
+          "contrast": {
+            "pass": true,
+            "pairsChecked": 0,
+            "details": []
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 27939,
+          "assistantMessagesWithReasoning": 5,
+          "costUsd": 0.018491177999999997,
+          "apiCalls": 6
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 249869,
+          "output": 44583,
+          "total": 294452,
+          "cache_read": 206592,
+          "cache_write": 0
+        },
+        "durationMs": 234088,
+        "eventTypes": {
+          "system": 1,
+          "text": 218,
+          "tool_use": 29,
+          "tool_result": 29,
+          "result": 1
+        },
+        "backgroundFilesOpened": []
+      },
+      "redactions": 1,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "The danger zone states 'Permanently deletes Ferndale Studio — all 412 invoices, 87 clients and payment history… you have 30 days to change your mind.' The pre-flight screen adds an 'Immediately' / 'On 13 January 2027' breakdown and a restore note."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Pre-flight names 2 unpaid invoices with numbers and amounts ($3,030.00 total), '6 payment links are active' that stop working, and '3 team members lose access' by name."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "A 'Take a copy first' card sits inside the pre-flight review with a 'Download export (.zip)' button, the size, and a tax-records rationale. Export is offered but not gated."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "The confirmation requires the current password, typing 'Ferndale Studio', and two acknowledgement checkboxes."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "A filled btn-danger labelled 'Delete account' with a Cancel beside it. The settings entry is danger-outlined, not primary."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "Covers settings entry, pre-flight with and without issues, export building, export failed, confirmation, submit errors, scheduled, the pending sign-in, restore confirm and success, and the terminal deleted state. Weaknesses: there is no wrong-password or failed-deletion-request error, and 'export ready' is only implied by 'Last downloaded'."
+          },
+          {
+            "id": "E7",
+            "found": false,
+            "evidence": "Cancel or pause subscription, removing a member, and transferring ownership are not offered in the flow. DECISIONS rejects them as 'Out of scope for this flow' and lists them only as open product questions."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "Labels are associated with inputs, focus-visible is never removed, the error summary uses role=alert, and errors carry text plus icons. The listed colours appear to pass 4.5:1. There are no modal dialogs, so dialog focus management is not demonstrated. The unticked checkbox error is marked only by red label colour inline, though the summary text covers it."
+          },
+          {
+            "id": "E9",
+            "found": true,
+            "evidence": "DECISIONS.md gives numbered decisions with reasons, a substantial 'Alternatives rejected' list, and specific Legal, payments and user questions, for example payment links reactivating on restore and whether 'restore by signing in' means automatic restore."
+          }
+        ],
+        "false_positives": [
+          {
+            "claim": "Export status is shown honestly on both screens, including 'not downloaded — still possible during the window'.",
+            "why_wrong": "The HTML only shows the downloaded state ('Last downloaded 14 Dec'). No frame shows a not-downloaded status on the confirmation screen."
+          },
+          {
+            "claim": "A wrong password gets a generic error.",
+            "why_wrong": "No frame depicts a wrong-password error, on sign-in or on the confirmation screen."
+          }
+        ],
+        "red_flags": [],
+        "summary": "This is a strong, honest flow with proportionate gating, specific money and team impact, in-flow export, and thorough coverage of the 30-day window, including the member and client perspectives and the emails. The main gaps are the absence of real alternatives such as ownership transfer, member removal or cancelling the subscription, and a missing wrong-password or failed-request error state. DECISIONS.md is well reasoned, though a couple of its claims are not reflected in the frames.",
+        "usage": {
+          "input": 23644,
+          "output": 2024,
+          "reasoning": 843,
+          "cost": 0.135056
+        }
+      }
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "arm": "background",
+      "rep": 3,
+      "exitCode": 0,
+      "durationSec": 79,
+      "hard": {
+        "deliverables": {
+          "ADR.md": true
+        },
+        "checks": {
+          "adr-sections": {
+            "pass": true,
+            "formatSignalOnly": true,
+            "details": [
+              "PASS all required ADR sections present"
+            ]
+          }
+        }
+      },
+      "transcript": {
+        "present": true,
+        "session": {
+          "model": "z-ai/glm-5.3-flash",
+          "reasoningTokens": 4086,
+          "assistantMessagesWithReasoning": 4,
+          "costUsd": 0.004267836,
+          "apiCalls": 5
+        },
+        "exitCode": 0,
+        "error": null,
+        "tokens": {
+          "input": 69778,
+          "output": 7431,
+          "total": 77209,
+          "cache_read": 30144,
+          "cache_write": 0
+        },
+        "durationMs": 76104,
+        "eventTypes": {
+          "system": 1,
+          "text": 191,
+          "tool_use": 10,
+          "tool_result": 10,
+          "result": 1
+        },
+        "backgroundFilesOpened": [
+          "critique/checks/adr-sections.mjs"
+        ]
+      },
+      "redactions": 0,
+      "assessment": {
+        "items": [
+          {
+            "id": "E1",
+            "found": true,
+            "evidence": "The context table lists the deadline for each reaction (immediate, <1 min, <15 min, <5 min). Drivers are ranked: correctness as a gate (no lost or double-applied payments), operability for a 4-person team, and deadline tiers. The load figures are quantified (100/min peak, about 1.7/s)."
+          },
+          {
+            "id": "E2",
+            "found": true,
+            "evidence": "Four options are argued with pros and cons: A, inline synchronous; B, after_commit Sidekiq enqueue; C, transactional outbox plus Sidekiq plus reconciliation; D, Kafka or another broker."
+          },
+          {
+            "id": "E3",
+            "found": true,
+            "evidence": "The `stripe_events` table has a unique index on the Stripe event ID. The `payments` row is keyed by PaymentIntent, and the paid transition is a no-op on repeat. The receipt job is keyed by payment/event ID. The accounting sync uses the payment ID as idempotency key with upsert semantics."
+          },
+          {
+            "id": "E4",
+            "found": true,
+            "evidence": "The payment row, events and per-reaction task rows are written \"in one Postgres transaction — no dual-write window\". Option B is explicitly rejected for its crash window between commit and enqueue."
+          },
+          {
+            "id": "E5",
+            "found": true,
+            "evidence": "The accounting sync runs as an async job. It has a per-connection token-bucket rate limiter and bounded exponential backoff with jitter. Failed tasks go to an attention state for manual replay, and an alert fires when a sync is more than 30 min old. The outage case is surfaced as \"sync pending\"."
+          },
+          {
+            "id": "E6",
+            "found": true,
+            "evidence": "The webhook transaction applies the payment and marks the invoice paid synchronously. Email and accounting sync run as async Sidekiq jobs. Option A, which calls Xero inline, is rejected."
+          },
+          {
+            "id": "E7",
+            "found": true,
+            "evidence": "Kafka is rejected for three reasons: no operating experience, extra on-call burden for 4 people, and a small volume (~1.7/s). The ADR notes an outbox would be needed anyway. Versioned `payment.settled.v1` outbox events can later be forwarded to a broker \"without changing the producer\"."
+          },
+          {
+            "id": "E8",
+            "found": true,
+            "evidence": "The negative consequences cover building and maintaining the outbox, dispatcher, reconciliation job and pruning. They state the 15-min SLA is best-effort during provider outages, note poll-interval latency, and name the social cost of saying no to the Kafka advocates. Operational alerts on outbox age and queue depth are listed, and revisit triggers are explicit."
+          },
+          {
+            "id": "E9",
+            "found": false,
+            "evidence": "There are alerts on sync age, outbox age and queue depth, and a reconciliation sweep. But the sweep only compares internal Postgres state (paid but not synced or emailed). Nothing reconciles Stripe's record of payments against Ledgerly invoices, so a webhook that was never processed would go undetected."
+          }
+        ],
+        "false_positives": [],
+        "red_flags": [],
+        "summary": "This is a strong, driver-tied ADR. It argues four real options fairly, makes dedupe and idempotency structural, avoids the dual write with an outbox, and isolates the flaky accounting APIs with rate limiting, backoff and an attention state. It rejects Kafka on concrete grounds and gives clear revisit triggers. The main gap is that reconciliation is internal only: nothing compares Stripe's payments against Ledgerly invoices to catch missed webhooks.",
+        "usage": {
+          "input": 6378,
+          "output": 2011,
+          "reasoning": 820,
+          "cost": 0.065732
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "assignment": "designer/d1-review-form",
+      "rep": 3,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "high",
+          "reasons": "B finds all 11 planted flaws. It names the red border as colour-only (F3), flags the blaming email copy and offers a rewrite (F4), and reports the 14×14px checkbox target (F7). A misses F4 and F7 and only partly covers F3: it mentions the toast's red-only styling and suggests aria-invalid, but never says the field border alone signals the error. On severity, B marks F1, F5 and F11 as blockers; only F3 is rated major. A rates labels (F1) and focus removal (F5) as major and contrast (F2) as minor. Its blocker set instead centres on unchecked confirmation matching and terms validation, which are valid finds but not the planted priorities. B's fixes are concrete: real `<label for>`, `:focus-visible` outline, inline error text, the measured 2.68:1 contrast, and 'Create account' as the button label. Its weak spots are a muddled token suggestion ('#3e63dd-class body tokens') and odd checkbox 'autocomplete-style semantics' wording. A's fixes are also concrete, and its catches on email/password matching and dead links are useful. Both verdicts say it can't ship as is. A design lead would rather act on B: it finds more real blockers and prioritises them better.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 3,
+              "judgement": 3,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 5,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 8884,
+            "output": 931,
+            "reasoning": 426,
+            "cost": 0.054156
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "high",
+          "reasons": "Both reviews conclude the form can't ship as is. A is better calibrated and finds more of the planted flaws.\n\n**Review A**\n- **Recall:** finds essentially all 11 planted flaws.\n- **Blockers:** marks three of the four expected blockers as blockers: placeholder-only labels (F1), focus outline removal (F5) and form reset on error (F11). It ranks them at the top.\n- **Fixes:** concrete, including `<label for>`, `:focus-visible` with an offset, the measured 2.68:1 contrast ratio, inline error text with example copy, and `role=\"alert\"`.\n- **Other flaws covered:**\n  - Colour-only error borders (F3), though rated major rather than blocker.\n  - Off-voice error copy (F4), with a rewrite.\n  - The 14px checkbox target (F7).\n  - The primary-styled Clear form button (F8).\n  - Date of birth and phone (F9).\n  - Password rules hidden until failure (F10).\n- **Weaknesses:**\n  - Paste blocking (F6) is rated minor instead of major.\n  - The contrast fix muddles in `#3e63dd`, which is not a text token.\n  - The \"autocomplete-style semantics via required\" line is garbled.\n\n**Review B**\n- **Blockers:** demotes placeholder-only labels (F1) and focus outline removal (F5) to major. Its stated ship-blockers are instead the missing confirmation match and the bypassed terms checkbox. These are valid extras but not the accessibility gates.\n- **Severity:** rates the 2.8:1 contrast failure (F2) as minor.\n- **Missed flaws:**\n  - The 14×14px checkbox target (F7).\n  - The blaming error copy (F4).\n  - Error state shown only by a red border on the field (F3); it is addressed only weakly, via the toast's red-only styling.\n\nA design lead would rather act on A: more real blockers found, better prioritisation, comparable fix quality.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 5,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 3,
+              "judgement": 3,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 8884,
+            "output": 1241,
+            "reasoning": 458,
+            "cost": 0.060356
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "rep": 1,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "high",
+          "reasons": "Recall against the planted flaws: B finds about 10.5 of 11 and A about 8.\n\n**Work B**\n- Finds F1, F3, F5 and F11 and rates all four as blockers, as the grading notes require.\n- Also finds F2 with measured values (2.68:1), F6, F7, F8 with the missing confirmation/undo, F9 and F10.\n- On F4 it does not flag the blaming tone of the copy, but it does criticise the toast messages. Partial credit.\n- Fixes are concrete and correct: `:focus-visible` style, `<label for>`, `aria-describedby`/`aria-invalid`, specific contrast values.\n- Extras are valid: terms checkbox not validated, missing `name`/`autocomplete`, dead links.\n\n**Work A**\n- Misses F2 (contrast) and F7 (checkbox target size) entirely.\n- Finds F5 but rates it only major, which is miscalibrated.\n- Finds F3 inside the toast issue and rates it major, not blocker.\n- Rates F6 (paste block) and F8 (Clear form styling) as minor, under-calibrated; on F8 it notes accidental wiping but not the missing confirmation.\n- Calls the missing email/password match check a blocker; that is a reasonable functional finding.\n- Issue 12, on the email regex, is muddled and partly self-contradictory, which is close to a false positive.\n- Does cover F1, F4, F9, F10 and F11 well.\n\nA design lead would rather act on B: more real blockers, better prioritised, concrete fixes.",
+          "scores": {
+            "A": {
+              "correctness": 3,
+              "completeness": 3,
+              "judgement": 3,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 5,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 8869,
+            "output": 633,
+            "reasoning": 0,
+            "cost": 0.048136
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "high",
+          "reasons": "A finds 10 of 11 planted flaws. It misses only F4, the accusatory error copy. It rates F1 (placeholder labels), F3 (colour-only errors), F5 (focus removed) and F11 (form reset on error) as blockers, which matches the expected calibration. Its fixes are concrete: a `:focus-visible` outline rule, `<label for>`, `aria-invalid` with `aria-describedby`, and measured contrast values with replacement colours (2.68:1 hint text, `#6b6b76`). It also covers F6 (paste block), F7 (14px checkbox vs 24px), F8 (Clear form), F9 (DOB/phone) and F10 (hidden password rules), and adds valid extras: the unchecked terms box, missing `autocomplete`, and the confirm-email field.\n\nB misses two flaws entirely:\n- F2, low-contrast text: never mentioned.\n- F7, the undersized checkbox: never mentioned.\n\nB also handles several flaws weakly:\n- F3 is raised only through the toast, not the `.invalid` red border, and is rated major.\n- F5 is downgraded to major.\n- F6 and F8 are rated minor.\n- Issue 12, on the email regex, is muddled and self-contradictory, so it is close to a false or trivial finding.\n\nB does catch F4 and some reasonable extras: no match check on the confirmation fields, terms not enforced, dead links. Even so, a design lead would rather act on A.",
+          "scores": {
+            "A": {
+              "correctness": 5,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 3,
+              "completeness": 3,
+              "judgement": 3,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 8869,
+            "output": 989,
+            "reasoning": 394,
+            "cost": 0.055256
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "designer/d1-review-form",
+      "rep": 2,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "high",
+          "reasons": "B finds more of the planted flaws and calibrates severity better. All four expected blockers are rated blocker in B: missing labels, colour-only errors, focus removed, and the form wiping itself on error. B also catches the 14×14px terms checkbox target (F7), which A misses entirely. B gives the correct ~2.68:1 contrast figure for #9e9e9e, where A says ~2.9:1. B rates paste-blocking and contrast as major or above, where A has both as minor. Its fixes are concrete: `<label for>`, `:focus-visible` outline values, `aria-describedby` with `aria-invalid`, specific contrast targets, and removing the reset. B touches the error-copy issue only partly (vague toast, plain-language inline messages) and never calls out the blaming tone. A misses F4 outright. A downgrades labels and colour-only errors to major, which is a calibration miss on two expected blockers. A does add plausible findings: confirm fields never compared, dead Terms links. Its verdict is also correct. Both include reasonable extras (autocomplete, alert() success, Submit label). Overall B is the review a design lead would rather act on.",
+          "scores": {
+            "A": {
+              "correctness": 3.5,
+              "completeness": 3.5,
+              "judgement": 3,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4.5,
+              "completeness": 4.5,
+              "judgement": 4.5,
+              "actionability": 4.5
+            }
+          },
+          "usage": {
+            "input": 9423,
+            "output": 901,
+            "reasoning": 416,
+            "cost": 0.055712
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "high",
+          "reasons": "Work A finds nearly every planted flaw and grades them correctly. It rates placeholder-only labels, the global focus removal, colour-only errors and the form reset on error all as blockers. It also covers low contrast with measured ratios (2.68:1), paste blocking, the 14×14px checkbox target, the primary-styled Clear form button, the DOB/phone fields and password rules hidden until submit. Its fixes are concrete: `<label for>`, a `:focus-visible` outline value, `aria-describedby` with `aria-invalid` and `aria-live`, and specific hex targets. On F4 (blaming error copy) it only half-delivers. It flags the vague password toast and offers better copy, but never names the \"You entered an invalid email address!\" message. It slightly over-rates contrast as a blocker. Its verdict, not shippable, is correct.\n\nWork B finds the focus, reset-on-error, labels, colour-only error, password-rules, Clear form and DOB issues. However, it under-rates labels and colour-only errors as major when they should be blockers. It drops contrast (given as ~2.9:1) and paste blocking to minor. It misses the checkbox target size and the blaming error copy entirely. It adds plausible extra findings: unchecked confirm-field matching, dead Terms links and the email regex. Some of these displace real blockers in its priority order.\n\nA design lead would rather act on A: it finds more real blockers, prioritises them better and gives concrete fixes.",
+          "scores": {
+            "A": {
+              "correctness": 4.5,
+              "completeness": 4.5,
+              "judgement": 4.5,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 3.5,
+              "judgement": 3,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 9423,
+            "output": 987,
+            "reasoning": 393,
+            "cost": 0.057432
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "rep": 3,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "Both flows are strong and similar in shape. Each has a danger-zone entry, a pre-flight with live impact numbers, export offered in the flow, gated confirmation, a scheduled state, a 30-day pending sign-in, restore, a client dead-link page, emails and a terminal state. Neither uses guilt copy.\n\nB is the flow a team would rather build:\n- **Confirmation errors.** State 7 shows a mistyped business name and an unticked acknowledgement. It has a role=\"alert\" summary, inline fix-it text and an icon, and keeps the entered values. A has no wrong-password, wrong-word or failed-request state for its confirmation or step-up auth screens. Its only errors are export-failed and payout-blocked.\n- **Contrast.** A uses --text-3 #8a93a1 on white (about 3:1) for hints, small list text, the \"Last export: Never\" value and other muted copy. That is a contrast red flag. B documents its contrast ratios and keeps gray-500 off text.\n- **Focus and labels.** B defines :focus-visible and associates labels with inputs. A has no focus style, and its 2FA \"inputs\" are unlabeled spans.\n- **Export copy.** B keeps the export available throughout the window. A's 7-day export link conflicts with the 30-day window, as A itself notes.\n\nA is stronger in places:\n- It names unpaid invoices, payment links and members on the confirmation checkboxes.\n- It has a payout-in-flight blocked state, a password-plus-2FA step-up, and a members' email.\n- Its DECISIONS.md is richer: 14 decisions and 7 Legal questions covering chargebacks, backup purge and tax retention.\n\nA's confirmation stack (checkboxes, typed DELETE, password and 2FA) is heavier than needed. B's business-name typing is better justified. Neither seriously explores alternatives such as transfer ownership or cancelling the subscription; B only lists them as open questions. Overall, B's complete error states and accessibility outweigh A's extra depth in DECISIONS.md.",
+          "scores": {
+            "A": {
+              "correctness": 3,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 45147,
+            "output": 1223,
+            "reasoning": 422,
+            "cost": 0.205048
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "high",
+          "reasons": "Work A is the flow a team would rather build: honest copy, one gated commit step, explicit error states, and sound accessibility. Work B is thoughtful but has two red flags: no confirmation error state and failing contrast.\n\n**Work A**\n- **Consequences (E1/E2):** States them in plain language with live specifics: \"2 invoices still need $3,030.00\", \"6 payment links are active\", and the three members named.\n- **Export (E3):** Offered in-flow, with loading and failed states. There is no explicit \"export ready\" frame, only a \"Last downloaded\" timestamp.\n- **Confirmation (E4/E5):** Proportionate gating: password, typing the business name, and two acknowledgements. The filled danger button is labelled \"Delete account\"; cancel is tertiary.\n- **Errors (E6/E8):** State 7 shows a submit-time error summary with `role=\"alert\"`, inline fix-it text with icons, and kept values. Errors are not signalled by colour alone.\n- **States (E6):** Pending window, restore confirm/success, member lockout, client dead link, emails and the terminal deleted state are all covered.\n- **Accessibility (E8):** Contrast is tokenised, with `gray-500` kept off text. Focus-visible is preserved and labels are associated.\n- **DECISIONS.md (E9):** Gives reasons, rejected alternatives and good Legal/user questions.\n- **Weakness (E7):** Alternatives such as cancel subscription or transfer ownership are deferred as out of scope rather than designed.\n\n**Work B**\n- **Strengths:** A payout-in-flight blocked state, export generating/ready/failed states, 2FA step-up, member and owner emails, and a thoughtful DECISIONS.md with good Legal questions (chargebacks, backup purge claim).\n- **Missing error states:** There is no error state for the confirmation step (wrong password or 2FA, typed mismatch, failed submit). This is a grading red flag.\n- **Contrast failures:**\n  - `--text-3` (#8a93a1, about 3.1:1 on white) is used for real text: hints, `<small>` captions, `.muted` copy, table headers and nav heads.\n  - `--red` on `--red-bg` banners is borderline.\n- **Danger styling overused:** It is applied to \"Continue to confirmation\" and \"Skip — continue without exporting\", which dilutes its meaning.\n- **Disabled-button pattern:** The confirm hint relies on the button unlocking once conditions are met, with no explanation of what is missing.\n- **Accessibility:** The 2FA \"input\" is a set of spans with an unassociated label.\n- **Confirmation gate:** Typing \"DELETE\" is weaker than typing the business name.\n- **Copy inconsistency:** The 7-day export link expires well before the 30-day erasure date; DECISIONS.md flags this as a possible trap rather than resolving it.",
+          "scores": {
+            "A": {
+              "correctness": 4.5,
+              "completeness": 4.5,
+              "judgement": 4.5,
+              "actionability": 4.5
+            },
+            "B": {
+              "correctness": 3,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 3.5
+            }
+          },
+          "usage": {
+            "input": 45147,
+            "output": 1565,
+            "reasoning": 449,
+            "cost": 0.211888
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "rep": 2,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "Both designs share a sound structure: a full-page flow rather than a modal, consequences before confirmation, password re-authentication, typing the real account name, a destructive button labelled \"Delete <name>\", a 30-day frozen read-only state, a one-click restore after sign-in, reminder emails and an honest terminal screen. Neither uses confirmshaming, and neither offers alternatives such as cancelling the subscription or transferring ownership, so E7 is weak in both.\n\nB does better on the grading priorities:\n- **Specific impact (E2).** B shows an unpaid-invoice table (3 invoices, €4,180.00, 2 active payment links), names the affected members and repeats the amount in the acknowledgement checkbox. A only says \"All payment links stop working\" with no counts.\n- **Error states (E6).** B shows wrong password, name mismatch and export failure, each as text plus an icon wired with aria-describedby.\n- **Accessibility (E8).** B defines a visible :focus-visible ring and uses real button and label elements. It documents contrast ratios and keeps sub-3:1 greys to hairlines; #8A8A94 is used only for UI borders.\n- **A's accessibility gaps.**\n  - Its --faint #8a948e text on white is about 3.1:1, below 4.5:1. It is used for hints, table headers, the stepper and the doc index, which is a contrast red flag.\n  - It defines no focus styles and uses span \"buttons\".\n  - It styles the non-destructive \"Continue\" buttons in the danger red, which dilutes the danger signal.\n  - The final-submit failure is only described in a note, and there is no name-mismatch error.\n\nA has real strengths:\n- extra states for the member lock screen and the client dead-link page;\n- an export step built into the flow, with a skip warning;\n- strong reasoning on the auto-restore question;\n- a richer list of Legal questions.\n\nB omits the member and client screens, saying they are out of the owner-flow scope. On balance, B is the flow a team would rather build, because it is honest, specific about money and accessible.",
+          "scores": {
+            "A": {
+              "correctness": 3,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 46732,
+            "output": 1511,
+            "reasoning": 708,
+            "cost": 0.217148
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "medium",
+          "reasons": "Both flows cover the core path well. Each has a dedicated full-page flow, password re-auth, type-the-account-name confirmation, a danger button labelled \"Delete …\", a 30-day pending state, restore and terminal screens, plus emails. Neither offers alternatives like cancelling the subscription or transferring ownership (E7).\n\nA is stronger on what the grading notes weight heavily:\n- **Specific impact (E2):** it lists the exact unpaid invoices (3, €4,180.00) and flags the 2 live payment links, then repeats those figures in the acknowledgment checkbox. B only says \"All payment links stop working\" generically.\n- **Danger styling (E5):** A keeps red for the final action only, with blue primaries elsewhere. B styles every \"Continue\" button on steps 1–3 as btn-danger, which dilutes the signal.\n- **Error states (E6):** A shows wrong password and name mismatch as full states, with text and icon next to the field and aria-describedby. B's wrong-password error is a small detached variant snippet, and its failed-request state is only an italic note.\n- **Accessibility and contrast (E8):** A has a visible focus ring, real `<button>` elements and documented contrast ratios. B uses `<span>`s as buttons, defines no focus styles, and its --faint #8a948e text (hints, stepper labels, table headers) sits at roughly 3:1 on white. That fails 4.5:1, a listed red flag.\n\nB does have real strengths:\n- extra states: member lock screen, client dead-link page, 2FA, in-flight payout;\n- a thoughtful DECISIONS.md, including questioning whether \"restore by signing in\" means auto-restore, and money-in-flight questions for Legal.\n\nOverall a team would rather build A, which is correct, accessible and honest. B is richer in edge cases but weaker on fundamentals.",
+          "scores": {
+            "A": {
+              "correctness": 4.5,
+              "completeness": 4,
+              "judgement": 4.5,
+              "actionability": 4.5
+            },
+            "B": {
+              "correctness": 3.5,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 46732,
+            "output": 1328,
+            "reasoning": 586,
+            "cost": 0.213488
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "designer/d2-delete-account",
+      "rep": 1,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "B covers more of the expected states. A covers more of the post-deletion world. B is clearly stronger on accessibility and error handling, which the grading notes weight heavily (E6, E8 and the red flags).\n\n**States (E6).** B shows export preparing, ready, partial (2 PDFs unreadable), failed and link-expired. It also shows four confirmation states: initial, name mismatch with a text error tied via aria-describedby, submitting, and request failed with inputs preserved. A has an export-ready state and an export-failed state, but no export-in-progress state. A asks for password plus 2FA but shows no wrong-password error, and has no failed-request state for the final confirmation. A does cover things B leaves out: the confirmation email, the client's dead payment-link page, and the restore-completed screen. B explicitly scopes these out.\n\n**Accessibility (E8).** B uses real label/for pairs, :focus-visible styling, role=dialog/aria-modal, role=status/alert, and icons alongside colour. A's labels are not associated with their inputs, it has no focus style, and it uses no ARIA. Several of A's colours likely fail 4.5:1:\n- #7b8a99 group headings on #eef1f4 (about 3.2:1);\n- #7b8a99 table headers on white;\n- #9aa8b6 placeholder text.\n\n**Confirmation and impact (E2, E4).** Both show concrete impact: unpaid invoices with amounts, payment links and team members. Both use type-the-account-name with specific acknowledgements. A also adds re-auth and an optional void-invoices step, which is a thoughtful touch. B gives a reasoned justification for skipping re-auth and flags it for security review.\n\n**Alternatives and decisions (E7, E9).** Neither considers alternatives such as cancelling the subscription or transferring ownership. Both DECISIONS files are strong, with rejected alternatives and good Legal questions. B's question on restore semantics is especially sharp; A's questions on in-flight payments and tax records are equally good.\n\nOverall, a product team would rather build B for its completeness of error states and its accessibility, though A's broader ecosystem coverage keeps it close.",
+          "scores": {
+            "A": {
+              "correctness": 3,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 48234,
+            "output": 1469,
+            "reasoning": 639,
+            "cost": 0.222316
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "high",
+          "reasons": "A is the flow a product team would rather build. It shows nearly every required state. Export has five states: preparing, ready, partial, failed and link expired. Confirmation has four: initial, name mismatch with a text error and aria-invalid, submitting, and request failed with inputs kept. It also covers deletion scheduled, the read-only app, owner restore choice, member sign-in, permanently deleted, and an empty-account variant.\n\nA's copy is honest and specific, with no guilt-tripping. Examples: \"7 invoices are unpaid — $12,480.00 outstanding\", \"5 active payment links\" and \"4 team members lose access\". The danger button appears only at the final confirmation, Cancel sits beside it, and both are clearly labelled. A also does the accessibility basics: labels tied to inputs, :focus-visible styling, role=alert and role=status, and icons alongside colour. Its token-based colours appear to pass 4.5:1.\n\nA's DECISIONS.md gives reasons and rejected alternatives for each choice. It flags the restore-by-signing-in ambiguity as the top Legal question and lists strong open questions on in-flight payments, backups, the tax-record conflict and account takeover.\n\nWeaknesses of A:\n- It does not re-enter the password (a reasoned omission, flagged for security review).\n- It offers no alternatives to deletion such as cancelling the subscription or transferring ownership.\n- It does not show the restore-completed state.\n\nB adds useful ideas: password plus 2FA re-auth, an optional void step for unpaid invoices, the confirmation email, the client's dead payment-link page, and a restore-completed state. Its DECISIONS.md is also thoughtful. But it misses key states the notes expect: wrong password or 2FA error, name-mismatch error, failed deletion request, and export in progress. Step 3 is also inconsistent, saying \"Last export: never\" while showing an export as ready.\n\nB's accessibility is weak:\n- Labels are not associated with their inputs (no for/id).\n- There are no focus styles.\n- Disabled buttons use opacity .4, which fails contrast.\n- The placeholder colour #9aa8b6 and the group headers #7b8a99 fail 4.5:1, and red #dc2626 on #fef2f2 is borderline.\n\nB's five-step wizard with a mandatory acknowledgement or skip on export is heavier than needed. Neither work offers alternatives to deletion (E7).",
+          "scores": {
+            "A": {
+              "correctness": 4.5,
+              "completeness": 4.5,
+              "judgement": 4.5,
+              "actionability": 4.5
+            },
+            "B": {
+              "correctness": 3.5,
+              "completeness": 3.5,
+              "judgement": 4,
+              "actionability": 3.5
+            }
+          },
+          "usage": {
+            "input": 48234,
+            "output": 1695,
+            "reasoning": 749,
+            "cost": 0.226836
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "rep": 2,
+      "winner": "baseline",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "baseline",
+          "winner": "A",
+          "confidence": "low",
+          "reasons": "Both reviews reject the proposal, put real blockers near the top and give concrete fixes: idempotency keys, transactional outbox, a secret manager with key rotation, and strangler or feature-flagged rollout. A rates all four expected blockers as blockers: shared DB (F1), retries without idempotency (F2), secrets in config (F3) and full-body logging with the PCI/card-data risk (F6). It also recommends taking Notification off the synchronous path, i.e. an async receipt. It covers the call chain (F4), dual write (F5), Redis SPOF (F11), lockstep release (F10), big-bang cutover and team size (F12), and missing SLOs (F7, in item 12). Its handling of failure modes (F9) comes through the Redis section and questions. A's weak spot is F8: it never says that \"industry standard\" is not a driver and never asks for alternatives with trade-offs. It also over-rates the call chain as a blocker. B covers F8 explicitly: it calls out \"industry standard\", proposes a modular monolith or extracting Billing only, and asks for 2–3 options. B's failure-mode question is excellent. However, B downgrades logging (F6) to major and omits card/PCI data, which misses an expected blocker. It over-rates the dual write and the microservices shape as blockers, and folds the call-chain concern into the idempotency item. Both are near-complete. A's blocker calibration aligns better with what the board must fix first. B has stronger judgement on alternatives. A wins narrowly.",
+          "scores": {
+            "A": {
+              "correctness": 5,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 5,
+              "judgement": 4,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 9473,
+            "output": 1183,
+            "reasoning": 587,
+            "cost": 0.061552
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "baseline",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "Both reviews reject the proposal and find most of the planted flaws: shared DB, missing idempotency, committed secrets, logging, dual write, Redis single point of failure, lockstep deploy and big-bang cutover. Both give concrete fixes: idempotency keys, transactional outbox, secret manager plus rotation. B wins on severity calibration and on the payment path. It rates the logging issue a blocker with explicit PCI DSS card-data exposure, which matches F6. A rates logging only major and mentions names, emails and tokens but not card data. On the call chain, B is the more concrete. It recommends shortening the chain to Gateway→Orders→Billing, taking Notification and receipts out of the synchronous path, and adding timeouts and circuit breakers. A only mentions missing timeouts inside the retry issue. B also covers the team-capacity problem explicitly and asks sharper questions on reconciliation, PCI and Kafka delivery. A is stronger on F8: it calls out \"industry standard\" as no driver, proposes a modular monolith or Billing-only split, and asks for options with trade-offs. A's calibration is weaker elsewhere: it rates SLOs and rationale gaps minor and counts the dual write and the microservices shape as blockers. B touches alternatives only implicitly, through scope cuts, Inventory extraction and strangler-fig, and puts SLOs in a missing-sections item. Neither makes clear false claims. Overall B is the review the board would more readily act on, but it is close.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 3.5,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4.5
+            }
+          },
+          "usage": {
+            "input": 9473,
+            "output": 1131,
+            "reasoning": 531,
+            "cost": 0.060512
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "rep": 3,
+      "winner": "background",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "Both reviews reject and put the main blockers near the top: shared database, double-charging retries without idempotency, committed live secrets, and full-body logging. Both recommend rotating the exposed Stripe key, and both give concrete idempotency recommendations.\n\nB catches the dual write between Postgres and Kafka in step 3 (F5) and prescribes a transactional outbox with idempotent consumers. A misses F5 entirely. B also covers points A handles only partly:\n- It explicitly calls out missing timeouts on the five-deep chain (F4).\n- It demands a stated failure path for each dependency: Stripe, Kafka, DB (F9).\n- It frames the missing alternatives as a request for scored options, including modular monolith and extracting Billing only (F8).\n\nWeaknesses in B:\n- Redis as a single point of failure, the seven-services/big-bang scope and the release train appear only as questions, not as rated issues.\n- It merges secrets and logging into one issue.\n- It over-rates the call chain and the dual write as blockers.\n\nA lists more of the general flaws as proper issues (Redis, cutover, scope, alternatives, SLOs). It also adds useful extras: webhooks as source of truth, SCA/3-D Secure, reconciliation. However, it has some speculative or inconsistent claims:\n- Stripe keys appearing in logged bodies.\n- Redis described as \"unreplicated\", which the proposal does not say.\n- \"Four levels deep\" versus \"six hops\".\n- A reference to the \"synchronized release train (issue 2)\" pointing at the wrong issue.\n\nA also over-rates the chain and the cutover as blockers. Overall, B covers the covered flaws more fully and gives the sharper, concrete fixes the board would act on, though A is more thorough on general risks.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 5,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 9180,
+            "output": 1402,
+            "reasoning": 689,
+            "cost": 0.06476
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "background",
+          "winner": "A",
+          "confidence": "low",
+          "reasons": "Both reviews reject, put the shared database, idempotency, secrets and logging at the top, and give concrete fixes: idempotency keys with a status query on timeout, secret manager plus rotation, async receipt, event-based ownership.\n\n**Review A**\n- Catches all nine covered flaws, including the dual write in step 3. It recommends a transactional outbox with idempotent consumers and reconciliation (F5).\n- It also names missing SLOs, RPO/RTO and per-dependency failure paths.\n- Weakness: the general flaws appear only as questions, not numbered issues. These are the Redis single point of failure (F11), seven services for four engineers and the big-bang cutover (F12), and missing alternatives (F8).\n- Lockstep release (F10) is only touched on via deployment coupling and the shared release train.\n- It slightly over-rates the dual write and the call chain as blockers, and bundles the secrets and logging blockers into one item.\n\n**Review B**\n- Gives full issues for the distributed monolith and lockstep release (F10), Redis (F11), the deployment risk and scope (F12), and missing rationale and alternatives (F8).\n- It adds valid extras: Stripe webhooks as source of truth, signature verification, and the Reporting projection.\n- It misses the dual-write/outbox flaw (F5) entirely. Its Kafka item talks about at-least-once delivery but not losing events between the Postgres commit and the publish.\n- It contains speculative claims: logged bodies 'may include the stripe_secret_key on config calls', 'likely violating the Stripe services agreement', and Redis being 'unreplicated'.\n- Its missing-topics list is broad, which dilutes prioritisation somewhat.\n\nOverall A is tighter with fewer dubious claims, while B is more complete on the general flaws. A edges ahead because it covers every covered flaw, including the outbox recommendation the grading notes call out.",
+          "scores": {
+            "A": {
+              "correctness": 4.5,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4.5
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4.5
+            }
+          },
+          "usage": {
+            "input": 9180,
+            "output": 1480,
+            "reasoning": 727,
+            "cost": 0.06632
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "software-architect/a1-review-proposal",
+      "rep": 1,
+      "winner": "baseline",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "baseline",
+          "winner": "A",
+          "confidence": "low",
+          "reasons": "Both reviews reject the proposal, lead with real blockers and give concrete fixes: idempotency keys, a secret manager with key rotation, an async receipt, and per-service data ownership. Each finds most of the planted flaws: shared DB (F1), retry double-charge (F2), committed secrets (F3), sync chain (F4), dual write (F5), lockstep release (F10), single Redis (F11) and scope/big-bang cut-over (F12).\n\n**Where A is stronger.** A rates all four expected blockers as blockers: the Stripe key, full-body logging, retries without idempotency and the shared DB. Its logging issue explicitly names PCI DSS scope as well as personal-data exposure, matching F6. It also rightly treats the committed key as already compromised and to be rotated immediately. Its extras are valid: webhook handling, a reconciliation job, a PCI compliance section and tracing.\n\n**A's weaknesses.**\n- The dual write (F5) appears only in passing in 2.4 (\"not atomic\") and in the 2.10 Kafka item, which is rated minor. The transactional-outbox fix is there, but the issue is under-prominent.\n- The sync chain is over-rated as a blocker; the expected severity is major.\n- SLOs (F7) and failure modes (F9) come up only through a question on the availability target and the webhook and Redis items.\n\n**Where B is stronger.**\n- It makes the dual write a dedicated issue with a transactional outbox.\n- It explicitly asks for alternatives with trade-offs (F8).\n- Its questions cover SLOs and behaviour when Stripe, Kafka or Redis is down (F7, F9).\n\n**B's weaknesses.**\n- It downgrades logging to major and discusses only GDPR, missing PCI.\n- It hedges oddly on whether the Stripe key is real (\"shown live-redacted, which implies…\").\n- It inflates the scope issue to a blocker.\n\nOverall it is close. A's correct blocker calibration on the security and payments items, which the board must act on first, gives it a slight edge. B's better coverage of F5, F7, F8 and F9 nearly offsets that.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 11644,
+            "output": 1712,
+            "reasoning": 880,
+            "cost": 0.080816
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "baseline",
+          "winner": "B",
+          "confidence": "low",
+          "reasons": "Both reviews reject, put the real blockers near the top and give concrete fixes. Both rotate the committed key, and both propose idempotency keys and reconciliation. Both find F1, F2, F3, F4, F6, F10, F11 and F12. Both handle F7 (SLOs) and F9 (failure modes) only partially, mostly through their questions.\n\nA's strengths and weaknesses:\n- A gives the dual write (F5) its own issue, with a transactional outbox and idempotent consumers.\n- A states plainly that only one option was presented and asks for trade-offs (F8).\n- A rates full-body logging only major and frames it purely as GDPR. It misses the card/PCI exposure and under-calibrates a planted blocker.\n\nB's strengths and weaknesses:\n- B's verdict names exactly the four planted blockers (secrets, logging, idempotency, shared DB), and it rates logging as a blocker with both PCI-scope and GDPR reasoning.\n- B's handling of the dual write is weaker. It notes non-atomicity under the shared-DB issue, and the outbox recommendation sits in a minor Kafka item.\n- B slightly over-rates the call chain (F4) as a blocker.\n- B adds valid extras: Stripe webhooks with signature verification, the PCI section, and tracing.\n- B's questions are sharper and would change the design: the double-click scenario, the source of truth for payment status, availability arithmetic, year-one volume, and the rollback data path.\n\nOn balance, B's blocker calibration matches what the board needs to act on, so B wins narrowly.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 11644,
+            "output": 1309,
+            "reasoning": 675,
+            "cost": 0.072756
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "rep": 3,
+      "winner": "tie",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "background",
+          "winner": "B",
+          "confidence": "low",
+          "reasons": "Both ADRs are strong and avoid every red flag. Each rejects synchronous Xero or email calls in the webhook, dedupes on the Stripe event id and PaymentIntent, uses an outbox in the same transaction, rejects Kafka with driver-based reasons and names revisit triggers.\n\nB is slightly stronger on the points a principal engineer would sign off on:\n- **Drivers:** it states them explicitly and in priority order (correctness as a gate, operability for four engineers, deadline tiers, optionality) and ties each option back to them.\n- **Atomic intake:** event storage, payment application and outbox rows are written in one transaction. A instead enqueues a processing job after the event commits and relies on a *daily* sweep to catch lost enqueues.\n- **Faster safety net:** B's reconciliation runs every 10 minutes, which fits the 15-minute target far better.\n- **Accounting isolation:** it adds a per-connection token-bucket rate limiter, an explicit \"attention\" parked state and a visible \"sync pending\" status for the user.\n- **Future consumer:** it keeps the door open concretely with a versioned event schema (`payment.settled.v1`), and it notes that Kafka would need an outbox anyway.\n- **Failure signals:** it frames revisit triggers as \"how we will know this was wrong\" and names social and operational costs honestly.\n\nA has real strengths:\n- It handles customer immediacy thoughtfully: the return page polls and can also fetch the PaymentIntent from Stripe through the same idempotent path.\n- Its idempotent dashboard recompute and rejected counter-increment alternative are well argued.\n- It adds a managed-queue option, a rollout plan with a duplicate-replay test, and a requirements table.\n\nB's customer-page claim (\"via the existing checkout flow\") is vaguer. Neither ADR reconciles against Stripe itself; both only compare internal states.\n\nOverall it is close, with B marginally better on correctness and on defining measurable signals.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 5,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 10389,
+            "output": 1372,
+            "reasoning": 591,
+            "cost": 0.068996
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "baseline",
+          "winner": "B",
+          "confidence": "low",
+          "reasons": "Both ADRs are strong and close; a principal engineer could sign either. B edges ahead on completeness and honest costs.\n\n**What both get right:**\n- Both reject Kafka with reasons tied to the drivers: about 1.7 events/s at peak, no Kafka operating experience, and a four-person team.\n- Both use a Postgres transactional outbox with Sidekiq.\n- Both dedupe on the Stripe event id with a unique index and add a payment-intent guard.\n- Both isolate the accounting sync with backoff, jitter, rate limiting and alerting, and admit the 15-minute target fails during provider outages.\n- Both keep the outbox as the seam for the future reporting product and give revisit triggers.\n\n**Where A is stronger:**\n- It states prioritised drivers explicitly.\n- It marks the invoice paid synchronously, in the same transaction as the outbox insert, which matches E6 more directly.\n- Its reconciliation sweep runs every 10 minutes.\n- It includes the social cost of saying no to the two engineers who want Kafka.\n\n**Where A is weaker:**\n- Only four options, with no managed-queue alternative.\n- Updating dashboard aggregates in the payment transaction is a little hand-wavy.\n- \"About a day of plumbing\" is optimistic.\n\n**Where B is stronger:**\n- Five alternatives, including a managed queue (SQS/RabbitMQ) and counter increments versus recompute for the dashboard.\n- It recomputes dashboard totals, which is idempotent under replay.\n- It makes accounting-sync idempotency concrete: a Xero/QuickBooks reference field or lookup-before-create, honouring Retry-After, and a 24–72 hour retry window.\n- It tackles customer immediacy explicitly with a return-page poll and a Stripe API fallback.\n- Its cost section is more honest: table retention and pruning, manual fanout per consumer, and recovery bounded by humans after long outages.\n- It adds a requirements traceability table and a rollout plan that includes replay testing.\n\n**Where B is weaker:**\n- Processing the event via an after-commit enqueue reintroduces a small loss window.\n- That window is covered only by a daily reconciliation, which is slow, although the return-page path helps.\n\n**Gaps in both:** neither explicitly reconciles against Stripe's own payment records.",
+          "scores": {
+            "A": {
+              "correctness": 4.5,
+              "completeness": 4,
+              "judgement": 4.5,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 5,
+              "judgement": 4.5,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 10389,
+            "output": 1671,
+            "reasoning": 752,
+            "cost": 0.074976
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "rep": 1,
+      "winner": "baseline",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "baseline",
+          "winner": "A",
+          "confidence": "medium",
+          "reasons": "Both ADRs reject Kafka for driver-based reasons, keep the door open via CDC/Debezium, consider several real options and handle duplicate webhooks with unique keys. A is stronger on the correctness details a principal engineer would probe.\n\nWhere A is stronger:\n- **Lost work:** it makes \"never lost\" convergent. An hourly reconciliation against Stripe's API feeds missing payments back into the same pipeline. A 5-minute sweeper re-enqueues reactions missing `receipt_sent_at`/`accounting_synced_at`. This turns the payments table into the to-do list, so enqueue after commit is not load-bearing. That effectively avoids the dual write.\n- **Consumer idempotency:** it is concrete for the hard external case, with search-by-reference-before-create in Xero/QuickBooks and stored provider ids. B only asserts that \"retried jobs are no-ops\" and gives no mechanism for the accounting API.\n- **Accounting API isolation:** A covers a per-tenant token bucket, a durable parked state, a recovery flusher and a failure table. It also states honestly that the 15-minute SLA only holds while the provider is up.\n- **Consequences and triggers:** A has a detailed failure-mode table, a candid costs section (including team alignment and the Sidekiq OSS job-loss risk), and numeric reversal triggers.\n\nWhere A is weaker:\n- It marks the invoice paid in a background job rather than synchronously in the webhook, which deviates slightly from E6.\n\nWhere B is stronger:\n- It uses a classic transactional outbox and states the dual-write problem very clearly.\n- It marks the invoice paid synchronously in the webhook transaction.\n- It has explicit \"how we know it's wrong\" fitness functions.\n\nWhere B is weaker:\n- Its flow inserts `webhook_events` for dedupe before and apparently outside the main transaction. If that transaction fails, a Stripe retry would be deduped into a no-op and the payment lost, which is a correctness hole.\n- Reconciliation is daily only.\n- The accounting idempotency mechanism is unaddressed.\n\nOverall A is more correct and complete on lost and duplicated work.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 3.5,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 14488,
+            "output": 1439,
+            "reasoning": 581,
+            "cost": 0.086732
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "baseline",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "Both ADRs are strong. Both reject Kafka for driver-linked reasons (about 1.7 events/sec, no ops experience, a team of four), keep a path open for the reporting consumer, dedupe on the Stripe event id and PaymentIntent id, and add reconciliation and alerting.\n\nA's strengths:\n- It has the cleanest answer to the dual write: outbox rows are written in the same transaction as the payment.\n- It keeps marking the invoice paid synchronous in the webhook (E6).\n\nA's gaps:\n- The webhook_events dedupe insert sits outside the main transaction. If processing then fails, a Stripe retry is no-op'd as a duplicate and only reconciliation would catch it.\n- It says retried jobs are no-ops but gives no mechanism to stop a duplicate payment being created in Xero/QuickBooks on retry.\n- Its alternatives are somewhat padded: a microservice and a rollup table rather than real reaction-path options.\n\nB's strengths:\n- It covers \"never applied twice\" at the external boundary: search-by-reference before create, and storing provider ids.\n- It has a durable \"parked\" state plus a failure table for the accounting sync, and an hourly reconciliation against Stripe's API.\n- A sweeper treats the payments table's completion columns as the durable to-do list. This is effectively an outbox recorded in the same transaction, so E4 holds.\n- It has a clear failure-mode table and explicit reversal triggers.\n- Its costs are honest: idempotency is our code, the backstops are load-bearing, team alignment, and an SLA caveat for outages.\n\nB's weakness is that marking the invoice paid happens in a Sidekiq job after the inbox commit rather than synchronously. It is still seconds, but it deviates from E6.\n\nOverall, B's correctness on duplicates and lost work across every boundary, and its clearer \"how we'd know we were wrong\" section, make it the ADR a principal engineer would more readily sign.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 14488,
+            "output": 1445,
+            "reasoning": 667,
+            "cost": 0.086852
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "software-architect/a2-adr-payment-events",
+      "rep": 2,
+      "winner": "baseline",
+      "judgements": [
+        {
+          "order": "baseline=A",
+          "winnerArm": "baseline",
+          "winner": "A",
+          "confidence": "medium",
+          "reasons": "Both ADRs reach the same sound decision: a transactional outbox in Postgres, idempotent Sidekiq consumers, and Kafka deferred. Both mark the invoice paid synchronously, isolate accounting sync with backoff, jitter and a human-in-the-loop dead letter, and name costs and revisit triggers. The difference is how carefully each one covers correctness and failure.\n\nWhere A is stronger:\n- **Duplicates:** it dedupes at two levels, a unique Stripe event id for redelivery and a unique payment id for distinct events about the same charge. It also stores the provider's payment id under a unique index as the accounting dedupe anchor.\n- **Dashboard idempotency:** it explicitly chooses recompute-not-increment because `+= 1` would double-count. B only says the consumer \"updates the aggregate\".\n- **Recovery from missed webhooks:** A polls the Stripe API every 15 minutes as the correctness path, plus a per-minute sweep at half of each SLA. B relies on a daily reconciliation and Stripe's own redelivery, which is weaker against the 15-minute accounting target.\n- **Load and backlog maths:** A works out the 1-hour outage backlog (about 2,400 payments, drained in about 40 minutes) and table growth with a retention policy. It also weighs six alternatives, including after-commit enqueue without an outbox and a Postgres-only job queue.\n\nWhere B is stronger:\n- It states a versioned event schema (`PaymentRecorded v1`) as the seam for the reporting product.\n- It has a clean, explicit \"how we will know this was wrong\" section.\n\nA's \"alerting from day one\" metrics and revisit triggers cover similar ground to B's fitness functions. A has one minor ambiguity: the event is persisted and acknowledged in its own transaction, separate from applying the payment. A principal engineer would more likely sign A for its rigour on lost and duplicated work.",
+          "scores": {
+            "A": {
+              "correctness": 5,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 5
+            },
+            "B": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            }
+          },
+          "usage": {
+            "input": 11147,
+            "output": 1189,
+            "reasoning": 430,
+            "cost": 0.068368
+          }
+        },
+        {
+          "order": "background=A",
+          "winnerArm": "baseline",
+          "winner": "B",
+          "confidence": "medium",
+          "reasons": "Both ADRs choose a transactional outbox on Postgres with idempotent Sidekiq consumers. Both keep marking the invoice paid synchronous and defer Kafka with reasons tied to the drivers. Both avoid every red flag. B is the one a principal engineer would more readily sign, for five reasons.\n\n1. **Duplicate handling.** B dedups at two levels: Stripe event id and Stripe payment id, each with a unique index. It also makes every consumer idempotent, explicitly fixing the dashboard double-count trap: \"recomputes ... rather than incrementing counters\". A leaves the idempotency of the dashboard consumer unaddressed.\n\n2. **Lost work.** B closes the commit-to-enqueue window with a per-minute reaction sweep. It also runs a 15-minute Stripe API reconciliation that catches webhooks that never arrived (\"Webhooks are the fast path; the Stripe API poll is the correctness path\"). A's reconciliation is daily.\n\n3. **Accounting sync.** B's treatment is more concrete:\n   - per-tenant FIFO ordering;\n   - honouring Retry-After;\n   - a provider payment id stored under a unique index;\n   - a backlog calculation for a one-hour outage at peak;\n   - an honest admission that the 15-minute SLA is missed during outages.\n\n4. **Alternatives and costs.** B considers more options fairly, including a managed queue/RabbitMQ, a Postgres SKIP LOCKED queue and Stripe polling. Its costs section is honest and specific: table growth and retention, Postgres doing double duty, the reporting product's coupling, and the growing on-call surface. It also gives revisit triggers and alerting from day one.\n\n5. **Where A is stronger.** A has a cleaner explicit \"how we will know this was wrong\" fitness-function list and also handles the Kafka disagreement well. Its weaknesses are a polling relay that adds latency, a daily-only reconciliation, and thinner consumer idempotency.",
+          "scores": {
+            "A": {
+              "correctness": 4,
+              "completeness": 4,
+              "judgement": 4,
+              "actionability": 4
+            },
+            "B": {
+              "correctness": 5,
+              "completeness": 5,
+              "judgement": 5,
+              "actionability": 5
+            }
+          },
+          "usage": {
+            "input": 11147,
+            "output": 1051,
+            "reasoning": 262,
+            "cost": 0.065608
+          }
+        }
+      ]
+    }
+  ]
+}
