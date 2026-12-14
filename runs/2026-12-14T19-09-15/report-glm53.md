@@ -1,6 +1,6 @@
 # Eval report
 
-Graded 2026-12-14T20:51:15.317Z · agent model z-ai/glm-5.3-flash (reasoning medium) · 3 repeats · grader z-ai/glm-5.3 via z-ai (reasoning medium, $0.78)
+Graded 2026-12-14T20:51:15.317Z · agent model z-ai/glm-5.3-flash (reasoning medium) · 3 repeats · grader z-ai/glm-5.3 via z-ai (reasoning medium), $0.78
 ## Summary
 
 Across 12 pairs: background wins 4, baseline wins 3, ties 4. The background arm clearly won 2 of 4 assignments (won more pairs than it lost, and at least half).

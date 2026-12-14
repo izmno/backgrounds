@@ -33,7 +33,13 @@ const lines = [];
 lines.push(`# Eval report`, "");
 const graderCost = [...g.runs.map((r) => r.assessment?.usage?.cost), ...(g.pairs ?? []).flatMap((p) => p.judgements.map((j) => j.usage?.cost))]
   .filter((x) => typeof x === "number").reduce((a, b) => a + b, 0);
-lines.push(`Graded ${g.gradedAt} · agent model ${g.runConfig?.model}${g.runConfig?.orProvider ? ` via ${g.runConfig.orProvider}` : ""} (reasoning ${g.runConfig?.reasoning ?? "default"}) · ${g.runConfig?.repeats} repeats · grader ${g.grader ? `${g.grader.model}${g.grader.provider ? ` via ${g.grader.provider}` : ""} (reasoning ${g.grader.effort}, $${graderCost.toFixed(2)})` : "none (hard checks only)"}`, "");
+const who = (x) => `${x.model}${x.provider ? ` via ${x.provider}` : ""} (reasoning ${x.effort})`;
+const pairGrader = g.grader?.pairs;
+const pairsDiffer = pairGrader && (pairGrader.model !== g.grader.model || pairGrader.provider !== g.grader.provider);
+const graderLine = !g.grader ? "grader none (hard checks only)"
+  : pairsDiffer ? `checklists graded by ${who(g.grader)}, pairs by ${who(pairGrader)}, $${graderCost.toFixed(2)}`
+  : `grader ${who(g.grader)}, $${graderCost.toFixed(2)}`;
+lines.push(`Graded ${g.gradedAt} · agent model ${g.runConfig?.model}${g.runConfig?.orProvider ? ` via ${g.runConfig.orProvider}` : ""} (reasoning ${g.runConfig?.reasoning ?? "default"}) · ${g.runConfig?.repeats} repeats · ${graderLine}`, "");
 
 const summary = [];
 for (const assignment of Object.keys(g.assignments)) {

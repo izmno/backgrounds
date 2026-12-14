@@ -2,15 +2,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Grades a batch from eval/run.mjs, blind to which arm produced what.
 //
-//   node eval/grade.mjs runs/<timestamp> [--model z-ai/glm-5.3]
+//   node eval/grade.mjs runs/<timestamp> [--model z-ai/glm-5.3] [--pair-model anthropic/claude-sonnet-5.5]
 //                       [--effort medium] [--parallel 4] [--skip-llm] [--retry-errors]
-//                       [--provider z-ai] [--name <label>]
+//                       [--provider z-ai] [--pair-model m] [--pair-provider p]
+//                       [--name <label>] [--reuse-from grades-<label>.json]
 //
-// --provider pins the OpenRouter provider (slug, e.g. z-ai, wafer, anthropic),
-// so every call is served by the same deployment and quantization; it
-// defaults to the model's own lab for z-ai/ models. "any" lets OpenRouter route.
+// --model grades each run against its checklist; --pair-model makes the
+// pairwise comparisons, which need a steadier judge. On the first full run,
+// GLM 5.3 matched Opus 5.5 on 90% of checklist items but only 7/12 pair
+// verdicts; Sonnet 5.5 matched 10/12 at less than half Opus's cost.
+// --provider / --pair-provider pin the OpenRouter provider (slug, e.g. z-ai,
+// wafer, anthropic), so every call is served by the same deployment and
+// quantization; they default to the lab's own for z-ai/ models. "any" lets
+// OpenRouter route.
 // --retry-errors keeps every grader result in an existing grades.json that
-// succeeded with the same model and effort, and redoes only the failed calls.
+// succeeded with the same model, effort and provider, and redoes only the
+// failed calls. --reuse-from does the same from another grades file in the
+// batch, e.g. to keep one grading's checklist results and redo only the pairs.
 // --name writes grades-<label>.json and grading-<label>/ instead, so a second
 // grader can grade the same batch without overwriting the first.
 //
@@ -49,7 +57,7 @@ const flag = (name, dflt) => {
   return v === undefined || v.startsWith("--") ? true : v;
 };
 if (!runDir || !existsSync(join(runDir, "runs.json"))) {
-  console.error("Usage: node eval/grade.mjs runs/<timestamp> [--model m] [--effort e] [--parallel n] [--skip-llm] [--retry-errors] [--provider slug|any] [--name label]");
+  console.error("Usage: node eval/grade.mjs runs/<timestamp> [--model m] [--effort e] [--parallel n] [--skip-llm] [--retry-errors] [--provider slug|any] [--pair-model m] [--pair-provider slug|any] [--name label] [--reuse-from file]");
   process.exit(2);
 }
 const MODEL = flag("model", "z-ai/glm-5.3");
@@ -57,8 +65,15 @@ const EFFORT = flag("effort", "medium");
 const PARALLEL = Number(flag("parallel", 4));
 const SKIP_LLM = flag("skip-llm", false) === true;
 const RETRY_ERRORS = flag("retry-errors", false) === true;
-const providerFlag = flag("provider", MODEL.startsWith("z-ai/") ? "z-ai" : "any");
-const PROVIDER = providerFlag === "any" ? null : String(providerFlag);
+const pinFor = (model, given) => {
+  const p = given ?? (model.startsWith("z-ai/") ? "z-ai" : "any");
+  return p === "any" ? null : String(p);
+};
+// The two grader roles: per-run checklist assessment, and pairwise comparison.
+const ASSESS = { model: MODEL, effort: EFFORT, provider: pinFor(MODEL, flag("provider", null)) };
+const PAIR_MODEL = flag("pair-model", "anthropic/claude-sonnet-5.5");
+const PAIR = { model: PAIR_MODEL, effort: EFFORT, provider: pinFor(PAIR_MODEL, flag("pair-provider", PAIR_MODEL === MODEL ? flag("provider", null) : null)) };
+const REUSE_FROM = flag("reuse-from", null);
 const NAME = flag("name", null);
 if (NAME !== null && !/^[a-z0-9][a-z0-9.-]*$/i.test(String(NAME))) {
   console.error("--name takes a label of letters, digits, dots and dashes, e.g. --name opus");
@@ -310,17 +325,17 @@ async function openrouter(body) {
   }
 }
 
-async function callGrader(user, schema, label, file) {
+async function callGrader(g, user, schema, label, file) {
   const dir = join(runDir, GRADING_DIR);
   mkdirSync(dir, { recursive: true });
   const body = {
-    model: MODEL,
+    model: g.model,
     max_tokens: 16000,
-    reasoning: { effort: EFFORT },
+    reasoning: { effort: g.effort },
     response_format: { type: "json_schema", json_schema: { name: "grade", strict: true, schema: jsonSchema(schema) } },
     // Only providers that support every parameter above; no silent fallback to a different model,
     // and with --provider, only that one provider.
-    provider: PROVIDER ? { only: [PROVIDER], allow_fallbacks: false, require_parameters: true } : { require_parameters: true },
+    provider: g.provider ? { only: [g.provider], allow_fallbacks: false, require_parameters: true } : { require_parameters: true },
     messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }],
   };
   const save = (response, error) => writeFileSync(join(dir, `${file}.json`), JSON.stringify({ label, request: body, response, error }, null, 2));
@@ -333,8 +348,8 @@ async function callGrader(user, schema, label, file) {
       reasoning: res.usage?.completion_tokens_details?.reasoning_tokens, cost: res.usage?.cost, provider: res.provider,
     };
     // OpenRouter may append a dated version (model-20261101); anything else is a different model.
-    const servedAs = (m) => m === MODEL || (m.startsWith(MODEL) && /^-\d/.test(m.slice(MODEL.length)));
-    if (res.model && !servedAs(res.model)) return { error: `routed to ${res.model}, not ${MODEL}`, usage };
+    const servedAs = (m) => m === g.model || (m.startsWith(g.model) && /^-\d/.test(m.slice(g.model.length)));
+    if (res.model && !servedAs(res.model)) return { error: `routed to ${res.model}, not ${g.model}`, usage };
     if (choice?.message?.refusal) return { error: `refusal: ${choice.message.refusal}`, usage };
     if (!choice?.message?.content) return { error: `empty output (finish_reason ${choice?.finish_reason ?? choice?.native_finish_reason})`, usage };
     const parsed = schema.safeParse(JSON.parse(choice.message.content));
@@ -370,13 +385,20 @@ for (const id of new Set(runs.map((r) => r.assignment))) {
   assignments[id] = { id, background: id.split("/")[0], meta, notes: body, prompt: read(join(dir, "assignment.md")) };
 }
 
-console.log(`Grading ${runs.length} runs in ${runDir}${SKIP_LLM ? " (hard checks only)" : ` with ${MODEL} (effort ${EFFORT}, provider ${PROVIDER ?? "any"})`}`);
+const describe = (g) => `${g.model} (effort ${g.effort}, provider ${g.provider ?? "any"})`;
+console.log(`Grading ${runs.length} runs in ${runDir}${SKIP_LLM ? " (hard checks only)" : `: checklists with ${describe(ASSESS)}, pairs with ${describe(PAIR)}`}`);
 
-// With --retry-errors, successful grader results from the last grading are kept.
-const previous = RETRY_ERRORS && existsSync(join(runDir, GRADES)) ? JSON.parse(read(join(runDir, GRADES))) : null;
-const sameGrader = previous?.grader?.model === MODEL && previous?.grader?.effort === EFFORT && (previous?.grader?.provider ?? null) === PROVIDER;
-const keep = (res) => (sameGrader && res && !res.error ? res : null);
-if (RETRY_ERRORS && !sameGrader) console.log("--retry-errors: no earlier grading with this model and effort; grading everything.");
+// With --retry-errors (this grading's file) or --reuse-from (another one), successful grader
+// results are kept where that grading used the same model, effort and provider for the role.
+const previousFile = REUSE_FROM ? join(runDir, String(REUSE_FROM)) : RETRY_ERRORS ? join(runDir, GRADES) : null;
+if (REUSE_FROM && !existsSync(previousFile)) { console.error(`--reuse-from: ${previousFile} not found`); process.exit(2); }
+const previous = previousFile && existsSync(previousFile) ? JSON.parse(read(previousFile)) : null;
+const same = (a, b) => !!a && a.model === b.model && a.effort === b.effort && (a.provider ?? null) === b.provider;
+const reuseAssess = same(previous?.grader, ASSESS);
+const reusePairs = same(previous?.grader?.pairs ?? previous?.grader, PAIR);
+const keepAssess = (res) => (reuseAssess && res && !res.error ? res : null);
+const keepPair = (res) => (reusePairs && res && !res.error ? res : null);
+if (previous) console.log(`Reusing successful results from ${relative(runDir, previousFile)}: checklists ${reuseAssess ? "yes" : "no (different grader)"}, pairs ${reusePairs ? "yes" : "no (different grader)"}.`);
 
 const graded = await pool(runs, PARALLEL, async (r) => {
   const a = assignments[r.assignment];
@@ -389,9 +411,9 @@ const graded = await pool(runs, PARALLEL, async (r) => {
     transcript: transcriptStats(r.path, r.arm === "background" ? a.background : null),
     redactions,
   };
-  const kept = keep(previous?.runs.find((x) => x.assignment === r.assignment && x.arm === r.arm && x.rep === r.rep)?.assessment);
+  const kept = keepAssess(previous?.runs.find((x) => x.assignment === r.assignment && x.arm === r.arm && x.rep === r.rep)?.assessment);
   if (kept) out.assessment = kept;
-  else if (!SKIP_LLM) out.assessment = await callGrader(assessPrompt(a, text), AssessSchema, `${r.assignment} ${r.arm} r${r.rep}`,
+  else if (!SKIP_LLM) out.assessment = await callGrader(ASSESS, assessPrompt(a, text), AssessSchema, `${r.assignment} ${r.arm} r${r.rep}`,
     `assess__${r.assignment.replace("/", "__")}__${r.arm}__r${r.rep}`);
   console.log(`assessed ${r.assignment} ${r.arm} r${r.rep}`);
   return { ...out, _text: text };
@@ -409,10 +431,10 @@ for (const id of Object.keys(assignments)) {
 const pairResults = SKIP_LLM ? [] : await pool(pairs, PARALLEL, async (p) => {
   const a = assignments[p.assignment];
   const prevPair = previous?.pairs.find((x) => x.assignment === p.assignment && x.rep === p.rep);
-  const prevJ = (order) => { const j = keep(prevPair?.judgements.find((x) => x.order === order)); if (!j) return null; const { order: _o, winnerArm: _w, ...rest } = j; return rest; };
-  const order1 = prevJ("baseline=A") ?? await callGrader(pairPrompt(a, p.base._text, p.bg._text), PairSchema, `${p.assignment} r${p.rep} base-first`,
+  const prevJ = (order) => { const j = keepPair(prevPair?.judgements.find((x) => x.order === order)); if (!j) return null; const { order: _o, winnerArm: _w, ...rest } = j; return rest; };
+  const order1 = prevJ("baseline=A") ?? await callGrader(PAIR, pairPrompt(a, p.base._text, p.bg._text), PairSchema, `${p.assignment} r${p.rep} base-first`,
     `pair__${p.assignment.replace("/", "__")}__r${p.rep}__baseline-is-A`);
-  const order2 = prevJ("background=A") ?? await callGrader(pairPrompt(a, p.bg._text, p.base._text), PairSchema, `${p.assignment} r${p.rep} bg-first`,
+  const order2 = prevJ("background=A") ?? await callGrader(PAIR, pairPrompt(a, p.bg._text, p.base._text), PairSchema, `${p.assignment} r${p.rep} bg-first`,
     `pair__${p.assignment.replace("/", "__")}__r${p.rep}__background-is-A`);
   const toArm = (res, aArm, bArm) => (res.error ? "error" : res.winner === "A" ? aArm : res.winner === "B" ? bArm : "tie");
   const w1 = toArm(order1, "baseline", "background");
@@ -424,7 +446,7 @@ const pairResults = SKIP_LLM ? [] : await pool(pairs, PARALLEL, async (p) => {
 
 const output = {
   gradedAt: new Date().toISOString(),
-  grader: SKIP_LLM ? null : { model: MODEL, effort: EFFORT, provider: PROVIDER },
+  grader: SKIP_LLM ? null : { ...ASSESS, pairs: PAIR },
   runConfig: batch.config,
   assignments: Object.fromEntries(Object.entries(assignments).map(([k, v]) => [k, v.meta])),
   runs: graded.map(({ _text, ...g }) => g),

@@ -73,6 +73,16 @@ Setup: GLM-5.3-flash agents with medium reasoning, 3 repeats of 4 assignments, 2
 
 GLM 5.3 is good enough for the per-run checklist (found or not found per planted flaw), but not for the pairwise verdict. It changes its mind on order in 5 of 12 pairs, so its pairwise result is mostly noise.
 
+Follow-up: a third grading kept GLM 5.3's checklists and made the pairwise comparisons with Sonnet 5.5 (`report-glm53-sonnet55.md`).
+
+| Pairwise judge | Cost of the 24 pair calls | Pair verdicts matching Opus | Single judgements matching Opus | Verdict changes when A and B are swapped |
+|---|---|---|---|---|
+| Opus 5.5 | $2.49 | – | – | 1 / 12 |
+| GLM 5.3 | $0.41 | 7 / 12 | 16 / 24 | 5 / 12 |
+| Sonnet 5.5 | $1.09 | 10 / 12 | 22 / 24 | 1 / 12 |
+
+Sonnet differs from Opus only on the two closest pairs: a1 r3 (Opus: background, Sonnet: tie) and a2 r3 (Opus: tie, Sonnet: baseline). The default grader is now GLM 5.3 for checklists and Sonnet 5.5 for pairs, about $1.46 for a batch this size against $4.46 for Opus alone.
+
 ## Measurement fixes made after this run
 
 - "Background files opened" missed every `skill_view` call, so it reported 0–2 files for 11 of the 12 background runs (all a1 runs at 0). It now reads the tool calls from the exported session. `grades.json` and `report.md` were recomputed without new grader calls; verdicts are unchanged.
