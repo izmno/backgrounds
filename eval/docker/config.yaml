@@ -1,0 +1,17 @@
+# Minimal Hermes config for eval runs. Model and provider are overridden per
+# run with --model / --provider; everything that could leak state between runs
+# or arms is off.
+model:
+  default: "claude-sonnet-5-5"
+  provider: "anthropic"
+
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+  nudge_interval: 0
+
+skills:
+  creation_nudge_interval: 0
+
+agent:
+  max_turns: 60

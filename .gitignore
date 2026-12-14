@@ -11,3 +11,8 @@
 
 # Dependencies
 node_modules/
+
+# Eval: generated skills and raw run output (reports are committed)
+eval/.build/
+runs/*/*/
+runs/*/.skills/
