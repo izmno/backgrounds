@@ -2,11 +2,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Grades a batch from eval/run.mjs, blind to which arm produced what.
 //
-//   node eval/grade.mjs runs/<timestamp> [--model anthropic/claude-opus-5.5]
+//   node eval/grade.mjs runs/<timestamp> [--model z-ai/glm-5.3]
 //                       [--effort medium] [--parallel 4] [--skip-llm] [--retry-errors]
+//                       [--provider z-ai] [--name <label>]
 //
+// --provider pins the OpenRouter provider (slug, e.g. z-ai, wafer, anthropic),
+// so every call is served by the same deployment and quantization; it
+// defaults to the model's own lab for z-ai/ models. "any" lets OpenRouter route.
 // --retry-errors keeps every grader result in an existing grades.json that
 // succeeded with the same model and effort, and redoes only the failed calls.
+// --name writes grades-<label>.json and grading-<label>/ instead, so a second
+// grader can grade the same batch without overwriting the first.
 //
 // Per run:  hard checks (deliverables, contrast, network, ADR sections),
 //           transcript stats (background files opened, tokens), and an LLM
@@ -43,14 +49,23 @@ const flag = (name, dflt) => {
   return v === undefined || v.startsWith("--") ? true : v;
 };
 if (!runDir || !existsSync(join(runDir, "runs.json"))) {
-  console.error("Usage: node eval/grade.mjs runs/<timestamp> [--model m] [--effort e] [--parallel n] [--skip-llm]");
+  console.error("Usage: node eval/grade.mjs runs/<timestamp> [--model m] [--effort e] [--parallel n] [--skip-llm] [--retry-errors] [--provider slug|any] [--name label]");
   process.exit(2);
 }
-const MODEL = flag("model", "anthropic/claude-opus-5.5");
+const MODEL = flag("model", "z-ai/glm-5.3");
 const EFFORT = flag("effort", "medium");
 const PARALLEL = Number(flag("parallel", 4));
 const SKIP_LLM = flag("skip-llm", false) === true;
 const RETRY_ERRORS = flag("retry-errors", false) === true;
+const providerFlag = flag("provider", MODEL.startsWith("z-ai/") ? "z-ai" : "any");
+const PROVIDER = providerFlag === "any" ? null : String(providerFlag);
+const NAME = flag("name", null);
+if (NAME !== null && !/^[a-z0-9][a-z0-9.-]*$/i.test(String(NAME))) {
+  console.error("--name takes a label of letters, digits, dots and dashes, e.g. --name opus");
+  process.exit(2);
+}
+const GRADES = NAME ? `grades-${NAME}.json` : "grades.json";
+const GRADING_DIR = NAME ? `grading-${NAME}` : "grading";
 if (!SKIP_LLM && !process.env.OPENROUTER_API_KEY) {
   console.error("OPENROUTER_API_KEY is not set (environment or .env). Use --skip-llm for hard checks only.");
   process.exit(2);
@@ -277,15 +292,16 @@ async function openrouter(body) {
 }
 
 async function callGrader(user, schema, label, file) {
-  const dir = join(runDir, "grading");
+  const dir = join(runDir, GRADING_DIR);
   mkdirSync(dir, { recursive: true });
   const body = {
     model: MODEL,
     max_tokens: 16000,
     reasoning: { effort: EFFORT },
     response_format: { type: "json_schema", json_schema: { name: "grade", strict: true, schema: jsonSchema(schema) } },
-    // Only providers that support every parameter above; no silent fallback to a different model.
-    provider: { require_parameters: true },
+    // Only providers that support every parameter above; no silent fallback to a different model,
+    // and with --provider, only that one provider.
+    provider: PROVIDER ? { only: [PROVIDER], allow_fallbacks: false, require_parameters: true } : { require_parameters: true },
     messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }],
   };
   const save = (response, error) => writeFileSync(join(dir, `${file}.json`), JSON.stringify({ label, request: body, response, error }, null, 2));
@@ -295,9 +311,11 @@ async function callGrader(user, schema, label, file) {
     const choice = res.choices?.[0];
     const usage = {
       input: res.usage?.prompt_tokens, output: res.usage?.completion_tokens,
-      reasoning: res.usage?.completion_tokens_details?.reasoning_tokens, cost: res.usage?.cost,
+      reasoning: res.usage?.completion_tokens_details?.reasoning_tokens, cost: res.usage?.cost, provider: res.provider,
     };
-    if (res.model && !res.model.startsWith(MODEL)) return { error: `routed to ${res.model}, not ${MODEL}`, usage };
+    // OpenRouter may append a dated version (model-20261101); anything else is a different model.
+    const servedAs = (m) => m === MODEL || (m.startsWith(MODEL) && /^-\d/.test(m.slice(MODEL.length)));
+    if (res.model && !servedAs(res.model)) return { error: `routed to ${res.model}, not ${MODEL}`, usage };
     if (choice?.message?.refusal) return { error: `refusal: ${choice.message.refusal}`, usage };
     if (!choice?.message?.content) return { error: `empty output (finish_reason ${choice?.finish_reason ?? choice?.native_finish_reason})`, usage };
     const parsed = schema.safeParse(JSON.parse(choice.message.content));
@@ -333,11 +351,11 @@ for (const id of new Set(runs.map((r) => r.assignment))) {
   assignments[id] = { id, background: id.split("/")[0], meta, notes: body, prompt: read(join(dir, "assignment.md")) };
 }
 
-console.log(`Grading ${runs.length} runs in ${runDir}${SKIP_LLM ? " (hard checks only)" : ` with ${MODEL} (effort ${EFFORT})`}`);
+console.log(`Grading ${runs.length} runs in ${runDir}${SKIP_LLM ? " (hard checks only)" : ` with ${MODEL} (effort ${EFFORT}, provider ${PROVIDER ?? "any"})`}`);
 
 // With --retry-errors, successful grader results from the last grading are kept.
-const previous = RETRY_ERRORS && existsSync(join(runDir, "grades.json")) ? JSON.parse(read(join(runDir, "grades.json"))) : null;
-const sameGrader = previous?.grader?.model === MODEL && previous?.grader?.effort === EFFORT;
+const previous = RETRY_ERRORS && existsSync(join(runDir, GRADES)) ? JSON.parse(read(join(runDir, GRADES))) : null;
+const sameGrader = previous?.grader?.model === MODEL && previous?.grader?.effort === EFFORT && (previous?.grader?.provider ?? null) === PROVIDER;
 const keep = (res) => (sameGrader && res && !res.error ? res : null);
 if (RETRY_ERRORS && !sameGrader) console.log("--retry-errors: no earlier grading with this model and effort; grading everything.");
 
@@ -387,11 +405,11 @@ const pairResults = SKIP_LLM ? [] : await pool(pairs, PARALLEL, async (p) => {
 
 const output = {
   gradedAt: new Date().toISOString(),
-  grader: SKIP_LLM ? null : { model: MODEL, effort: EFFORT },
+  grader: SKIP_LLM ? null : { model: MODEL, effort: EFFORT, provider: PROVIDER },
   runConfig: batch.config,
   assignments: Object.fromEntries(Object.entries(assignments).map(([k, v]) => [k, v.meta])),
   runs: graded.map(({ _text, ...g }) => g),
   pairs: pairResults,
 };
-writeFileSync(join(runDir, "grades.json"), JSON.stringify(output, null, 2));
-console.log(`Wrote ${join(runDir, "grades.json")}. Report with: node eval/report.mjs ${runDir}; then pack with: node eval/archive.mjs ${runDir}`);
+writeFileSync(join(runDir, GRADES), JSON.stringify(output, null, 2));
+console.log(`Wrote ${join(runDir, GRADES)}. Report with: node eval/report.mjs ${runDir}${NAME ? ` --name ${NAME}` : ""}; then pack with: node eval/archive.mjs ${runDir}`);

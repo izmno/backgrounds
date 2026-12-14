@@ -24,7 +24,7 @@ node eval/report.mjs runs/<timestamp>    # runs/<timestamp>/report.md
 node eval/archive.mjs runs/<timestamp>   # everything in runs/<timestamp>.tar.gz
 ```
 
-`run` options: `--assignments designer/d1-review-form,...`, `--model` (default `z-ai/glm-5.3-flash`), `--reasoning` (default `medium`), `--parallel` (default 4), `--max-turns`, `--run-budget` (seconds). `grade` options: `--model` (default `anthropic/claude-opus-5.5`), `--effort` (reasoning, default `medium`), `--skip-llm` (hard checks only, no API calls), `--retry-errors` (keep the successful grader results in an existing `grades.json` and redo only the failed calls).
+`run` options: `--assignments designer/d1-review-form,...`, `--model` (default `z-ai/glm-5.3-flash`), `--reasoning` (default `medium`), `--parallel` (default 4), `--max-turns`, `--run-budget` (seconds). `grade` options: `--model` (default `z-ai/glm-5.3`), `--effort` (reasoning, default `medium`), `--skip-llm` (hard checks only, no API calls), `--retry-errors` (keep the successful grader results in an existing `grades.json` and redo only the failed calls), `--provider` (OpenRouter provider to pin, default `z-ai` for `z-ai/` models, `any` to let OpenRouter route), `--name <label>` (write `grades-<label>.json` and `grading-<label>/`, so a second grader can grade the same batch; `report.mjs` takes the same `--name`).
 
 ## How isolation works
 
@@ -43,7 +43,7 @@ The grader is a plain OpenRouter chat completion with no tools, reasoning on and
 - **Blind pairwise per repeat:** baseline and background outputs of the same repeat, judged twice with the order swapped. A pair that flips counts as a tie.
 - **Transcript stats:** which background files the agent opened, tokens, time.
 
-The grader never falls back to another model or to a provider that ignores the schema or the reasoning setting (`provider.require_parameters`), since that would change some judgements. A refused or misrouted grading call is recorded as an error.
+The grader never falls back to another model or to a provider that ignores the schema or the reasoning setting (`provider.require_parameters`), since that would change some judgements. It is also pinned to one provider: an open-weights model like GLM 5.3 is served by dozens of providers at different quantizations (some 4-bit), and in testing one of them returned invalid JSON with no reasoning despite `require_parameters`. A refused or misrouted grading call is recorded as an error.
 
 ## What's committed
 

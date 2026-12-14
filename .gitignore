@@ -17,5 +17,6 @@ eval/.build/
 runs/*/*/
 runs/*/.skills/
 runs/*/grading/
+runs/*/grading-*/
 runs/*/LAYOUT.md
 runs/*.tar.gz

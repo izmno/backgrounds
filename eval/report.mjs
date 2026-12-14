@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Renders runs/<timestamp>/grades.json as runs/<timestamp>/report.md.
+// Renders runs/<timestamp>/grades.json as runs/<timestamp>/report.md, or with
+// --name <label> grades-<label>.json as report-<label>.md.
 //
-//   node eval/report.mjs runs/<timestamp>
+//   node eval/report.mjs runs/<timestamp> [--name <label>]
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const runDir = process.argv[2];
-if (!runDir || !existsSync(join(runDir, "grades.json"))) {
-  console.error("Usage: node eval/report.mjs runs/<timestamp>");
+const nameAt = process.argv.indexOf("--name");
+const NAME = nameAt === -1 ? null : process.argv[nameAt + 1];
+const suffix = NAME ? `-${NAME}` : "";
+if (!runDir || !existsSync(join(runDir, `grades${suffix}.json`))) {
+  console.error("Usage: node eval/report.mjs runs/<timestamp> [--name label]");
   process.exit(2);
 }
-const g = JSON.parse(readFileSync(join(runDir, "grades.json"), "utf8"));
+const g = JSON.parse(readFileSync(join(runDir, `grades${suffix}.json`), "utf8"));
 const notesKind = (assignment) => {
   // Map item ids to covered/general from the grading notes table.
   const md = readFileSync(join(new URL("..", import.meta.url).pathname, "assignments", assignment, "grading.md"), "utf8");
@@ -29,7 +33,7 @@ const lines = [];
 lines.push(`# Eval report`, "");
 const graderCost = [...g.runs.map((r) => r.assessment?.usage?.cost), ...(g.pairs ?? []).flatMap((p) => p.judgements.map((j) => j.usage?.cost))]
   .filter((x) => typeof x === "number").reduce((a, b) => a + b, 0);
-lines.push(`Graded ${g.gradedAt} · agent model ${g.runConfig?.model} (reasoning ${g.runConfig?.reasoning ?? "default"}) · ${g.runConfig?.repeats} repeats · grader ${g.grader ? `${g.grader.model} (reasoning ${g.grader.effort}, $${graderCost.toFixed(2)})` : "none (hard checks only)"}`, "");
+lines.push(`Graded ${g.gradedAt} · agent model ${g.runConfig?.model} (reasoning ${g.runConfig?.reasoning ?? "default"}) · ${g.runConfig?.repeats} repeats · grader ${g.grader ? `${g.grader.model}${g.grader.provider ? ` via ${g.grader.provider}` : ""} (reasoning ${g.grader.effort}, $${graderCost.toFixed(2)})` : "none (hard checks only)"}`, "");
 
 const summary = [];
 for (const assignment of Object.keys(g.assignments)) {
@@ -89,5 +93,5 @@ lines.splice(3, 0,
   `Across ${total.n} pairs: background wins ${total.bg}, baseline wins ${total.base}, ties ${total.tie}. The background arm clearly won ${verdict} of ${summary.length} assignments (won more pairs than it lost, and at least half).`, "",
   "Read the transcripts of any assignment where the background didn't win: did the agent open the background files listed, and did it follow them?", "");
 
-writeFileSync(join(runDir, "report.md"), lines.join("\n"));
+writeFileSync(join(runDir, `report${suffix}.md`), lines.join("\n"));
 console.log(lines.join("\n"));
