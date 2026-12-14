@@ -1,6 +1,6 @@
 # Eval report
 
-Graded 2026-12-14T19:23:51.414Z · agent model z-ai/glm-5.3-flash (reasoning medium) · 3 repeats · grader anthropic/claude-opus-5.5 (reasoning medium, $4.46)
+Graded 2026-12-14T20:49:42.218Z · agent model z-ai/glm-5.3-flash (reasoning medium) · 3 repeats · grader anthropic/claude-opus-5.5 (reasoning medium, $4.46)
 ## Summary
 
 Across 12 pairs: background wins 7, baseline wins 4, ties 1. The background arm clearly won 2 of 4 assignments (won more pairs than it lost, and at least half).
@@ -15,7 +15,7 @@ Read the transcripts of any assignment where the background didn't win: did the 
 | Arm | Runs ok | Covered found | General found | False positives | Red flags | Mean scores (C/Co/J/A) | Background files opened | Tokens (mean) | Reasoning tokens (mean) | Cost (total) | Time (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 3/3 | 75% | 100% | 0.3 | 1.0 | 3.6 / 3.2 / 3.0 / 4.0 | – | 56004 | 753 | $0.008 | 39s |
-| background | 3/3 | 92% | 100% | 0.0 | 0.0 | 4.5 / 4.8 / 4.5 / 4.6 | 1, 1, 1 | 64540 | 1571 | $0.010 | 37s |
+| background | 3/3 | 92% | 100% | 0.0 | 0.0 | 4.5 / 4.8 / 4.5 / 4.6 | 4, 5, 7 | 64540 | 1571 | $0.010 | 37s |
 
 - r3: **background**. B finds all 11 planted flaws. It names the red border as colour-only (F3), flags the blaming email copy and offers a rewrite (F4), and reports the 14×14px checkbox target (F7). A misses F4 and F7 and only partly covers F3: it mentions the toast's red-only styling and suggests aria-invalid, but never says the field border alone signals the error. On severity, B marks F1, F5 and F11 as blockers; onl
 - r1: **background**. Recall against the planted flaws: B finds about 10.5 of 11 and A about 8. **Work B** - Finds F1, F3, F5 and F11 and rates all four as blockers, as the grading notes require. - Also finds F2 with measured values (2.68:1), F6, F7, F8 with the missing confirmation/undo, F9 and F10. - On F4 it does not flag the blaming tone of the copy, but it does criticise the toast messages. Partial credit. - Fixes
@@ -28,7 +28,7 @@ Read the transcripts of any assignment where the background didn't win: did the 
 | Arm | Runs ok | Covered found | General found | False positives | Red flags | Mean scores (C/Co/J/A) | Background files opened | Tokens (mean) | Reasoning tokens (mean) | Cost (total) | Time (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 3/3 | 81% | 33% | 1.3 | 1.0 | 3.2 / 3.9 / 4.0 / 3.8 | – | 196968 | 12478 | $0.036 | 160s |
-| background | 3/3 | 100% | 50% | 0.7 | 0.0 | 4.3 / 4.2 / 4.3 / 4.3 | 17, 1, 0 | 419286 | 18701 | $0.068 | 168s |
+| background | 3/3 | 100% | 50% | 0.7 | 0.0 | 4.3 / 4.2 / 4.3 / 4.3 | 17, 19, 16 | 419286 | 18701 | $0.068 | 168s |
 
 **Hard checks:**
 
@@ -56,7 +56,7 @@ Read the transcripts of any assignment where the background didn't win: did the 
 | Arm | Runs ok | Covered found | General found | False positives | Red flags | Mean scores (C/Co/J/A) | Background files opened | Tokens (mean) | Reasoning tokens (mean) | Cost (total) | Time (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 3/3 | 85% | 100% | 1.0 | 0.0 | 4.2 / 4.0 / 4.0 / 4.7 | – | 25409 | 516 | $0.005 | 33s |
-| background | 3/3 | 100% | 100% | 0.3 | 1.3 | 4.3 / 4.2 / 3.9 / 4.4 | 0, 0, 0 | 48689 | 1087 | $0.008 | 34s |
+| background | 3/3 | 100% | 100% | 0.3 | 1.3 | 4.3 / 4.2 / 3.9 / 4.4 | 4, 5, 4 | 48689 | 1087 | $0.008 | 34s |
 
 - r2: **baseline**. Both reviews reject the proposal, put real blockers near the top and give concrete fixes: idempotency keys, transactional outbox, a secret manager with key rotation, and strangler or feature-flagged rollout. A rates all four expected blockers as blockers: shared DB (F1), retries without idempotency (F2), secrets in config (F3) and full-body logging with the PCI/card-data risk (F6). It also recomme
 - r3: **background**. Both reviews reject and put the main blockers near the top: shared database, double-charging retries without idempotency, committed live secrets, and full-body logging. Both recommend rotating the exposed Stripe key, and both give concrete idempotency recommendations. B catches the dual write between Postgres and Kafka in step 3 (F5) and prescribes a transactional outbox with idempotent consumers.
@@ -69,7 +69,7 @@ Read the transcripts of any assignment where the background didn't win: did the 
 | Arm | Runs ok | Covered found | General found | False positives | Red flags | Mean scores (C/Co/J/A) | Background files opened | Tokens (mean) | Reasoning tokens (mean) | Cost (total) | Time (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 3/3 | 100% | 83% | 0.3 | 0.0 | 4.3 / 4.8 / 4.8 / 5.0 | – | 69688 | 9310 | $0.014 | 81s |
-| background | 3/3 | 100% | 83% | 0.7 | 0.0 | 4.2 / 4.2 / 4.3 / 4.0 | 1, 2, 1 | 65284 | 2772 | $0.011 | 57s |
+| background | 3/3 | 100% | 83% | 0.7 | 0.0 | 4.2 / 4.2 / 4.3 / 4.0 | 5, 5, 5 | 65284 | 2772 | $0.011 | 57s |
 
 **Hard checks:**
 

@@ -169,10 +169,29 @@ function transcriptStats(runPath, background) {
   const result = [...lines].reverse().find((l) => l.type === "result") ?? {};
   const types = {};
   for (const l of lines) types[l.type] = (types[l.type] ?? 0) + 1;
-  // Which background files the agent opened: any path under skills/<background>/ in the events.
-  const opened = background
-    ? [...new Set([...raw.matchAll(new RegExp(`skills/${background}/([\\w./-]+\\.(?:md|json|mjs))`, "g"))].map((m) => m[1]))].sort()
-    : [];
+  // Which background files the agent opened. Hermes's skill_view takes the skill name and a
+  // relative file_path, so path matching alone misses most reads; use the session store's tool
+  // calls (skill_view, plus any tool argument with a path under skills/<background>/), and the
+  // transcript events as a fallback for runs without an exported session.
+  const opened = new Set();
+  if (background) {
+    const pathRe = new RegExp(`skills/${background}/([\\w./-]+\\.(?:md|json|mjs))`, "g");
+    const messages = join(runPath, "out", "hermes", "state", "messages.jsonl");
+    const sources = [raw];
+    if (existsSync(messages)) {
+      for (const line of read(messages).split("\n").filter(Boolean)) {
+        let calls = JSON.parse(line).tool_calls;
+        if (typeof calls === "string") calls = JSON.parse(calls);
+        for (const c of calls ?? []) {
+          const fn = c.function ?? c;
+          let args = fn.arguments ?? {};
+          if (typeof args === "string") { sources.push(args); try { args = JSON.parse(args); } catch { args = {}; } }
+          if (fn.name === "skill_view" && args.name === background) opened.add(args.file_path || "SKILL.md");
+        }
+      }
+    }
+    for (const s of sources) for (const m of s.matchAll(pathRe)) opened.add(m[1]);
+  }
   // Written by the entrypoint from Hermes's session store: reasoning and cost live only there.
   let session = null;
   try {
@@ -194,7 +213,7 @@ function transcriptStats(runPath, background) {
     tokens: result.tokens ?? null,
     durationMs: result.duration_ms ?? null,
     eventTypes: types,
-    backgroundFilesOpened: opened,
+    backgroundFilesOpened: [...opened].sort(),
   };
 }
 

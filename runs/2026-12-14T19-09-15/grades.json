@@ -1,8 +1,9 @@
 {
-  "gradedAt": "2026-12-14T19:23:51.414Z",
+  "gradedAt": "2026-12-14T20:49:42.218Z",
   "grader": {
     "model": "anthropic/claude-opus-5.5",
-    "effort": "medium"
+    "effort": "medium",
+    "provider": null
   },
   "runConfig": {
     "model": "z-ai/glm-5.3-flash",
@@ -315,7 +316,10 @@
           "result": 1
         },
         "backgroundFilesOpened": [
-          "critique/checks/contrast.mjs"
+          "critique/checks/README.md",
+          "critique/checks/contrast.mjs",
+          "critique/rubric.md",
+          "standards/web-interface-rules.md"
         ]
       },
       "redactions": 1,
@@ -539,7 +543,11 @@
           "result": 1
         },
         "backgroundFilesOpened": [
-          "critique/checks/contrast.mjs"
+          "critique/checks/README.md",
+          "critique/checks/contrast.mjs",
+          "critique/rubric.md",
+          "standards/web-interface-rules.md",
+          "system/patterns/forms.md"
         ]
       },
       "redactions": 1,
@@ -651,7 +659,13 @@
           "result": 1
         },
         "backgroundFilesOpened": [
-          "critique/checks/contrast.mjs"
+          "critique/checks/README.md",
+          "critique/checks/contrast.mjs",
+          "critique/rubric.md",
+          "standards/wcag-22-aa.md",
+          "standards/web-interface-rules.md",
+          "system/patterns/errors.md",
+          "system/patterns/forms.md"
         ]
       },
       "redactions": 1,
@@ -1262,7 +1276,25 @@
           "result": 1
         },
         "backgroundFilesOpened": [
-          "critique/checks/contrast.mjs"
+          "brand/visual-identity.md",
+          "brand/voice-and-tone.md",
+          "briefs/_template.md",
+          "critique/checks/README.md",
+          "critique/checks/contrast.mjs",
+          "critique/rubric.md",
+          "standards/wcag-22-aa.md",
+          "standards/web-interface-rules.md",
+          "system/DESIGN.md",
+          "system/components/button.md",
+          "system/components/input.md",
+          "system/layout.md",
+          "system/patterns/destructive-actions.md",
+          "system/patterns/empty-states.md",
+          "system/patterns/errors.md",
+          "system/patterns/forms.md",
+          "system/tokens/component.tokens.json",
+          "system/tokens/primitives.tokens.json",
+          "system/tokens/semantic.tokens.json"
         ]
       },
       "redactions": 0,
@@ -1721,7 +1753,12 @@
           "text": 93,
           "result": 1
         },
-        "backgroundFilesOpened": []
+        "backgroundFilesOpened": [
+          "critique/rubric.md",
+          "principles/anti-patterns.md",
+          "standards/quality-and-security-baselines.md",
+          "system/patterns/data-consistency.md"
+        ]
       },
       "redactions": 0,
       "assessment": {
@@ -1836,7 +1873,13 @@
           "text": 122,
           "result": 1
         },
-        "backgroundFilesOpened": []
+        "backgroundFilesOpened": [
+          "critique/checks/README.md",
+          "critique/rubric.md",
+          "standards/quality-and-security-baselines.md",
+          "system/patterns/data-consistency.md",
+          "system/patterns/resilience.md"
+        ]
       },
       "redactions": 0,
       "assessment": {
@@ -1958,7 +2001,12 @@
           "text": 87,
           "result": 1
         },
-        "backgroundFilesOpened": []
+        "backgroundFilesOpened": [
+          "critique/checks/README.md",
+          "critique/rubric.md",
+          "standards/quality-and-security-baselines.md",
+          "system/patterns/data-consistency.md"
+        ]
       },
       "redactions": 0,
       "assessment": {
@@ -2415,7 +2463,11 @@
           "result": 1
         },
         "backgroundFilesOpened": [
-          "critique/checks/adr-sections.mjs"
+          "critique/checks/adr-sections.mjs",
+          "system/components/adr.md",
+          "system/patterns/data-consistency.md",
+          "system/patterns/resilience.md",
+          "system/patterns/trade-off-analysis.md"
         ]
       },
       "redactions": 0,
@@ -2531,7 +2583,10 @@
         },
         "backgroundFilesOpened": [
           "critique/checks/README.md",
-          "critique/checks/adr-sections.mjs"
+          "critique/checks/adr-sections.mjs",
+          "system/components/adr.md",
+          "system/patterns/data-consistency.md",
+          "system/patterns/resilience.md"
         ]
       },
       "redactions": 0,
@@ -2648,7 +2703,24 @@
           "tool_result": 29,
           "result": 1
         },
-        "backgroundFilesOpened": []
+        "backgroundFilesOpened": [
+          "brand/voice-and-tone.md",
+          "briefs/_template.md",
+          "critique/checks/README.md",
+          "critique/rubric.md",
+          "standards/wcag-22-aa.md",
+          "standards/web-interface-rules.md",
+          "system/DESIGN.md",
+          "system/components/button.md",
+          "system/components/input.md",
+          "system/layout.md",
+          "system/patterns/destructive-actions.md",
+          "system/patterns/errors.md",
+          "system/patterns/forms.md",
+          "system/tokens/component.tokens.json",
+          "system/tokens/primitives.tokens.json",
+          "system/tokens/semantic.tokens.json"
+        ]
       },
       "redactions": 1,
       "assessment": {
@@ -2766,7 +2838,11 @@
           "result": 1
         },
         "backgroundFilesOpened": [
-          "critique/checks/adr-sections.mjs"
+          "critique/checks/adr-sections.mjs",
+          "system/components/adr.md",
+          "system/patterns/data-consistency.md",
+          "system/patterns/resilience.md",
+          "system/tokens/decision-drivers.md"
         ]
       },
       "redactions": 0,

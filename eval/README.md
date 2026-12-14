@@ -47,7 +47,7 @@ The grader never falls back to another model or to a provider that ignores the s
 
 ## What's committed
 
-`runs/<timestamp>/runs.json`, `grades.json` and `report.md` are committed. The per-run working directories, transcripts, grader calls and archives are not.
+`runs/<timestamp>/runs.json`, `grades.json` and `report.md` are committed, as are any second grading (`grades-<label>.json`, `report-<label>.md`) and written-up findings (`findings.md`). The per-run working directories, transcripts, grader calls and archives are not.
 
 ## What's kept for inspection
 
