@@ -17,6 +17,10 @@ cp /opt/eval/config.yaml "$HERMES_HOME/config.yaml"
 if [ -n "${RUN_BUDGET_SECONDS:-}" ]; then
   sed -i "s/^  run_budget_seconds: .*/  run_budget_seconds: ${RUN_BUDGET_SECONDS}/" "$HERMES_HOME/config.yaml"
 fi
+# Pin one OpenRouter provider, so every call is served by the same deployment.
+if [ -n "${OPENROUTER_PROVIDER:-}" ]; then
+  printf 'provider_routing:\n  only: ["%s"]\n  require_parameters: true\n' "$OPENROUTER_PROVIDER" >> "$HERMES_HOME/config.yaml"
+fi
 
 SKILL_ARGS=""
 if [ -f /skill/SKILL.md ]; then
@@ -32,6 +36,7 @@ if [ "${1:-}" = "--probe" ]; then
   echo "work: $(ls -A /work | tr '\n' ' ')"
   echo "can see repo: $(ls /repo 2>/dev/null && echo yes || echo no)"
   echo "OPENROUTER_API_KEY set: $([ -n "${OPENROUTER_API_KEY:-}" ] && echo yes || echo no)"
+  echo "openrouter provider: ${OPENROUTER_PROVIDER:-any}"
   for url in https://openrouter.ai/api/v1/models https://api.anthropic.com https://github.com https://example.com; do
     code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$url" || true)
     case "$code" in 000|403) echo "$url: blocked ($code)";; *) echo "$url: reachable (HTTP $code)";; esac

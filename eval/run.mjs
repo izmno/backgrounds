@@ -10,6 +10,8 @@
 //     --assignments designer/d1-review-form,...  default: every assignment
 //     --repeats 3  --model z-ai/glm-5.3-flash  --reasoning medium  --parallel 4
 //     --max-turns 60  --run-budget 900  --out runs/<timestamp>
+//     --provider z-ai   OpenRouter provider every model call must use ("any" to
+//                       let OpenRouter route); default z-ai for z-ai/ models
 //   node eval/run.mjs teardown                   stop the proxy, remove the network
 //
 // Needs OPENROUTER_API_KEY for `run`, from the environment or the repo's .env.
@@ -68,7 +70,7 @@ function buildSkill(background) {
   return join(evalDir, ".build", "skills", background);
 }
 
-function containerArgs({ work, out, skill, name, runBudget }) {
+function containerArgs({ work, out, skill, name, runBudget, orProvider }) {
   const args = [
     "run", "--rm", "--init", "--name", name,
     "--network", NET,
@@ -77,6 +79,7 @@ function containerArgs({ work, out, skill, name, runBudget }) {
     // By name only: docker copies the value from this process, so the key never appears in argv.
     "-e", "OPENROUTER_API_KEY",
     ...(runBudget ? ["-e", `RUN_BUDGET_SECONDS=${runBudget}`] : []),
+    ...(orProvider ? ["-e", `OPENROUTER_PROVIDER=${orProvider}`] : []),
     "--memory", "4g", "--cpus", "2", "--pids-limit", "512",
     "-v", `${work}:/work`, "-v", `${out}:/out`,
   ];
@@ -134,7 +137,7 @@ function runOne(job) {
     const skill = arm === "background" ? join(outRoot, ".skills", background) : null;
     const name = `bg-eval-${process.pid}-${assignment.replace(/[^a-z0-9]/g, "-")}-${arm}-${rep}`;
     const args = [
-      ...containerArgs({ work, out, skill, name, runBudget: opts.runBudget }),
+      ...containerArgs({ work, out, skill, name, runBudget: opts.runBudget, orProvider: opts.orProvider }),
       "--provider", "openrouter", "--model", opts.model, "--reasoning", opts.reasoning,
       "--max-turns", String(opts.maxTurns),
     ];
@@ -146,7 +149,8 @@ function runOne(job) {
     child.stderr.on("data", (d) => { stderr += d; });
     child.on("close", (code) => {
       const meta = {
-        assignment, arm, rep, provider: "openrouter", model: opts.model, reasoning: opts.reasoning, exitCode: code,
+        assignment, arm, rep, provider: "openrouter", openrouterProvider: opts.orProvider ?? "any",
+        model: opts.model, reasoning: opts.reasoning, exitCode: code,
         durationSec: Math.round((Date.now() - started) / 1000),
         background: arm === "background" ? { name: background, ...gitInfo(background) } : null,
         assignmentGit: gitInfo(`assignments/${assignment}`),
@@ -181,6 +185,11 @@ async function run(opts) {
     maxTurns: Number(opts["max-turns"] ?? 60),
     runBudget: Number(opts["run-budget"] ?? 900),
   };
+  // Open-weights models are served by many OpenRouter providers at different
+  // quantizations; pin one so every call in the batch hits the same deployment.
+  const orProvider = String(opts.provider ?? (cfg.model.startsWith("z-ai/") ? "z-ai" : "any"));
+  if (!/^[a-z0-9][a-z0-9/._-]*$/i.test(orProvider)) { console.error(`Bad --provider ${orProvider}`); process.exit(2); }
+  cfg.orProvider = orProvider === "any" ? null : orProvider;
   const repeats = Number(opts.repeats ?? 3);
   const parallel = Number(opts.parallel ?? 4);
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
@@ -194,7 +203,7 @@ async function run(opts) {
   const jobs = assignments.flatMap((assignment) =>
     ["baseline", "background"].flatMap((arm) =>
       Array.from({ length: repeats }, (_, i) => ({ assignment, arm, rep: i + 1, outRoot, opts: cfg }))));
-  console.log(`${jobs.length} runs -> ${relative(repoRoot, outRoot)} (model ${cfg.model}, reasoning ${cfg.reasoning}, ${parallel} in parallel)`);
+  console.log(`${jobs.length} runs -> ${relative(repoRoot, outRoot)} (model ${cfg.model} via ${cfg.orProvider ?? "any provider"}, reasoning ${cfg.reasoning}, ${parallel} in parallel)`);
 
   const results = [];
   const queue = [...jobs];
