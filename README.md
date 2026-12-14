@@ -67,12 +67,13 @@ Every background uses the same structure. It started as a "design brain" for a d
   product/                  who the work is for, their jobs, the domain model and vocabulary
   standards/                external standards and platform rules followed or deliberately broken
   briefs/                   per-task intent brief (template)
-  assignments/              test assignments used to train and grade the background (planned, M1)
   critique/
     rubric.md               criteria, weights, pass bars, calibration examples
     checks/                 automatable hard checks
     log/                    every critique, the fix, and the human verdict (taste data)
 ```
+
+Test assignments and their grading notes live outside the backgrounds, in a top-level `assignments/` folder, so an agent loaded with a background can never see how it will be graded.
 
 Core ideas behind the structure:
 
