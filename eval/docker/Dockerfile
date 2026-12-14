@@ -16,10 +16,12 @@ RUN ln -sf "$(ls -d /opt/hermes/tools/node-*/bin | head -1)/node" /usr/local/bin
 
 COPY config.yaml /opt/eval/config.yaml
 COPY entrypoint.sh /opt/eval/entrypoint.sh
+COPY export_session.py /opt/eval/export_session.py
 RUN chmod 0755 /opt/eval/entrypoint.sh
 
 # No bundled or optional skills get synced into the fresh Hermes home.
-ENV HERMES_BUNDLED_SKILLS=/opt/eval/empty-skills \
+ENV HERMES_WRITE_SAFE_ROOT=/work \
+    HERMES_BUNDLED_SKILLS=/opt/eval/empty-skills \
     HERMES_OPTIONAL_SKILLS=/opt/eval/empty-skills \
     HERMES_HOME=/tmp/hermes-home
 

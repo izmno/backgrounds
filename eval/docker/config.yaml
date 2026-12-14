@@ -1,9 +1,9 @@
-# Minimal Hermes config for eval runs. Model and provider are overridden per
-# run with --model / --provider; everything that could leak state between runs
-# or arms is off.
+# Minimal Hermes config for eval runs. Model, provider and reasoning effort are
+# also passed per run (--model / --provider / --reasoning) so meta.json records
+# them; everything that could leak state between runs or arms is off.
 model:
-  default: "claude-sonnet-5-5"
-  provider: "anthropic"
+  default: "z-ai/glm-5.3-flash"
+  provider: "openrouter"
 
 memory:
   memory_enabled: false
@@ -15,3 +15,5 @@ skills:
 
 agent:
   max_turns: 60
+  run_budget_seconds: 900   # replaced per run from $RUN_BUDGET_SECONDS
+  reasoning_effort: "medium"

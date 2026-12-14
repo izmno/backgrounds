@@ -2,17 +2,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Runs test assignments in a plain agent and in an agent with a background,
 // each run in its own throwaway container whose only way out is an egress
-// proxy that allows the model provider's API.
+// proxy that allows OpenRouter's API only.
 //
 //   node eval/run.mjs setup                      build images, network and proxy
 //   node eval/run.mjs probe [background]         print what a run container can see
 //   node eval/run.mjs run [options]              run the matrix
 //     --assignments designer/d1-review-form,...  default: every assignment
-//     --repeats 3  --model claude-sonnet-5-5  --parallel 4
+//     --repeats 3  --model z-ai/glm-5.3-flash  --reasoning medium  --parallel 4
 //     --max-turns 60  --run-budget 900  --out runs/<timestamp>
 //   node eval/run.mjs teardown                   stop the proxy, remove the network
 //
-// Needs ANTHROPIC_API_KEY in the environment for `run`.
+// Needs OPENROUTER_API_KEY for `run`, from the environment or the repo's .env.
 
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -20,6 +20,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+if (existsSync(join(repoRoot, ".env"))) process.loadEnvFile(join(repoRoot, ".env"));
 const evalDir = join(repoRoot, "eval");
 const IMAGE = "bg-eval-hermes";
 const PROXY_IMAGE = "bg-eval-proxy";
@@ -47,12 +48,10 @@ function setup() {
   console.log("Building egress proxy image...");
   docker("build", "-t", PROXY_IMAGE, join(evalDir, "docker", "proxy"));
   if (!tryDocker("network", "inspect", NET)) docker("network", "create", "--internal", NET);
-  if (!tryDocker("container", "inspect", PROXY)) {
-    docker("run", "-d", "--name", PROXY, "--restart", "unless-stopped", "--network", "bridge", PROXY_IMAGE);
-    docker("network", "connect", NET, PROXY);
-  } else {
-    tryDocker("start", PROXY);
-  }
+  // Recreate the proxy so it always runs the allowlist just built into its image.
+  tryDocker("rm", "-f", PROXY);
+  docker("run", "-d", "--name", PROXY, "--restart", "unless-stopped", "--network", "bridge", PROXY_IMAGE);
+  docker("network", "connect", NET, PROXY);
   console.log(`Ready: network ${NET} (internal), proxy ${PROXY} allows ${readFileSync(join(evalDir, "docker/proxy/allowlist"), "utf8").trim()}`);
 }
 
@@ -69,13 +68,15 @@ function buildSkill(background) {
   return join(evalDir, ".build", "skills", background);
 }
 
-function containerArgs({ work, out, skill, name }) {
+function containerArgs({ work, out, skill, name, runBudget }) {
   const args = [
-    "run", "--rm", "--name", name,
+    "run", "--rm", "--init", "--name", name,
     "--network", NET,
     "-e", `HTTPS_PROXY=http://${PROXY}:8888`, "-e", `HTTP_PROXY=http://${PROXY}:8888`,
     "-e", `https_proxy=http://${PROXY}:8888`, "-e", `http_proxy=http://${PROXY}:8888`,
-    "-e", "ANTHROPIC_API_KEY",
+    // By name only: docker copies the value from this process, so the key never appears in argv.
+    "-e", "OPENROUTER_API_KEY",
+    ...(runBudget ? ["-e", `RUN_BUDGET_SECONDS=${runBudget}`] : []),
     "--memory", "4g", "--cpus", "2", "--pids-limit", "512",
     "-v", `${work}:/work`, "-v", `${out}:/out`,
   ];
@@ -133,16 +134,19 @@ function runOne(job) {
     const skill = arm === "background" ? join(outRoot, ".skills", background) : null;
     const name = `bg-eval-${process.pid}-${assignment.replace(/[^a-z0-9]/g, "-")}-${arm}-${rep}`;
     const args = [
-      ...containerArgs({ work, out, skill, name }),
-      "--model", opts.model, "--max-turns", String(opts.maxTurns), "--run-budget", String(opts.runBudget),
+      ...containerArgs({ work, out, skill, name, runBudget: opts.runBudget }),
+      "--provider", "openrouter", "--model", opts.model, "--reasoning", opts.reasoning,
+      "--max-turns", String(opts.maxTurns),
     ];
     const started = Date.now();
-    const child = spawn("docker", args, { stdio: ["ignore", "ignore", "pipe"] });
+    const child = spawn("docker", args, { stdio: ["ignore", "pipe", "pipe"] });
     let stderr = "";
+    let stdout = "";
+    child.stdout.on("data", (d) => { stdout += d; });
     child.stderr.on("data", (d) => { stderr += d; });
     child.on("close", (code) => {
       const meta = {
-        assignment, arm, rep, model: opts.model, exitCode: code,
+        assignment, arm, rep, provider: "openrouter", model: opts.model, reasoning: opts.reasoning, exitCode: code,
         durationSec: Math.round((Date.now() - started) / 1000),
         background: arm === "background" ? { name: background, ...gitInfo(background) } : null,
         assignmentGit: gitInfo(`assignments/${assignment}`),
@@ -150,6 +154,7 @@ function runOne(job) {
       };
       writeFileSync(join(dir, "meta.json"), JSON.stringify(meta, null, 2));
       if (stderr) writeFileSync(join(dir, "stderr.log"), stderr);
+      if (stdout) writeFileSync(join(dir, "stdout.log"), stdout);
       console.log(`${code === 0 ? "ok  " : "FAIL"} ${assignment} ${arm} r${rep} (${meta.durationSec}s)`);
       resolveJob(meta);
     });
@@ -157,8 +162,8 @@ function runOne(job) {
 }
 
 async function run(opts) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    console.error("ANTHROPIC_API_KEY is not set.");
+  if (!process.env.OPENROUTER_API_KEY) {
+    console.error("OPENROUTER_API_KEY is not set (environment or .env).");
     process.exit(2);
   }
   if (!tryDocker("container", "inspect", "--format", "{{.State.Running}}", PROXY)?.includes("true")) {
@@ -171,7 +176,8 @@ async function run(opts) {
     process.exit(2);
   }
   const cfg = {
-    model: opts.model ?? "claude-sonnet-5-5",
+    model: opts.model ?? "z-ai/glm-5.3-flash",
+    reasoning: opts.reasoning ?? "medium",
     maxTurns: Number(opts["max-turns"] ?? 60),
     runBudget: Number(opts["run-budget"] ?? 900),
   };
@@ -188,7 +194,7 @@ async function run(opts) {
   const jobs = assignments.flatMap((assignment) =>
     ["baseline", "background"].flatMap((arm) =>
       Array.from({ length: repeats }, (_, i) => ({ assignment, arm, rep: i + 1, outRoot, opts: cfg }))));
-  console.log(`${jobs.length} runs -> ${relative(repoRoot, outRoot)} (model ${cfg.model}, ${parallel} in parallel)`);
+  console.log(`${jobs.length} runs -> ${relative(repoRoot, outRoot)} (model ${cfg.model}, reasoning ${cfg.reasoning}, ${parallel} in parallel)`);
 
   const results = [];
   const queue = [...jobs];

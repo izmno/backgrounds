@@ -27,7 +27,9 @@ const num = (x, d = 1) => (Number.isNaN(x) ? "–" : x.toFixed(d));
 
 const lines = [];
 lines.push(`# Eval report`, "");
-lines.push(`Graded ${g.gradedAt} · agent model ${g.runConfig?.model} · ${g.runConfig?.repeats} repeats · grader ${g.grader ? `${g.grader.model} (effort ${g.grader.effort})` : "none (hard checks only)"}`, "");
+const graderCost = [...g.runs.map((r) => r.assessment?.usage?.cost), ...(g.pairs ?? []).flatMap((p) => p.judgements.map((j) => j.usage?.cost))]
+  .filter((x) => typeof x === "number").reduce((a, b) => a + b, 0);
+lines.push(`Graded ${g.gradedAt} · agent model ${g.runConfig?.model} (reasoning ${g.runConfig?.reasoning ?? "default"}) · ${g.runConfig?.repeats} repeats · grader ${g.grader ? `${g.grader.model} (reasoning ${g.grader.effort}, $${graderCost.toFixed(2)})` : "none (hard checks only)"}`, "");
 
 const summary = [];
 for (const assignment of Object.keys(g.assignments)) {
@@ -43,8 +45,8 @@ for (const assignment of Object.keys(g.assignments)) {
     lines.push(`**Blind pairwise:** background wins ${wins.background}, baseline wins ${wins.baseline}, ties ${wins.tie}${wins.error ? `, errors ${wins.error}` : ""} (of ${pairs.length}; each pair judged in both orders, a flip is a tie).`, "");
   }
 
-  lines.push("| Arm | Runs ok | Covered found | General found | False positives | Red flags | Mean scores (C/Co/J/A) | Background files opened | Tokens (mean) | Time (mean) |");
-  lines.push("|---|---|---|---|---|---|---|---|---|---|");
+  lines.push("| Arm | Runs ok | Covered found | General found | False positives | Red flags | Mean scores (C/Co/J/A) | Background files opened | Tokens (mean) | Reasoning tokens (mean) | Cost (total) | Time (mean) |");
+  lines.push("|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const arm of ["baseline", "background"]) {
     const rs = runs.filter((r) => r.arm === arm);
     const assessed = rs.filter((r) => r.assessment && !r.assessment.error);
@@ -58,7 +60,9 @@ for (const assignment of Object.keys(g.assignments)) {
     const opened = rs.map((r) => r.transcript?.backgroundFilesOpened?.length ?? 0);
     const tokens = mean(rs.map((r) => r.transcript?.tokens?.total).filter((x) => typeof x === "number"));
     const time = mean(rs.map((r) => r.durationSec).filter((x) => typeof x === "number"));
-    lines.push(`| ${arm} | ${rs.filter((r) => r.exitCode === 0).length}/${rs.length} | ${pct(share("covered"))} | ${pct(share("general"))} | ${num(fp)} | ${num(rf)} | ${["correctness", "completeness", "judgement", "actionability"].map((k) => num(sc(k))).join(" / ")} | ${arm === "background" ? opened.join(", ") : "–"} | ${Number.isNaN(tokens) ? "–" : Math.round(tokens)} | ${Number.isNaN(time) ? "–" : `${Math.round(time)}s`} |`);
+    const reasoning = mean(rs.map((r) => r.transcript?.session?.reasoningTokens).filter((x) => typeof x === "number"));
+    const cost = rs.map((r) => r.transcript?.session?.costUsd).filter((x) => typeof x === "number");
+    lines.push(`| ${arm} | ${rs.filter((r) => r.exitCode === 0).length}/${rs.length} | ${pct(share("covered"))} | ${pct(share("general"))} | ${num(fp)} | ${num(rf)} | ${["correctness", "completeness", "judgement", "actionability"].map((k) => num(sc(k))).join(" / ")} | ${arm === "background" ? opened.join(", ") : "–"} | ${Number.isNaN(tokens) ? "–" : Math.round(tokens)} | ${Number.isNaN(reasoning) ? "–" : Math.round(reasoning)} | ${cost.length ? `$${cost.reduce((a, b) => a + b, 0).toFixed(3)}` : "–"} | ${Number.isNaN(time) ? "–" : `${Math.round(time)}s`} |`);
   }
   lines.push("");
 
