@@ -17,7 +17,7 @@ Runs every test assignment in `assignments/` twice: in a plain Hermes agent (**b
 
 ```sh
 node eval/run.mjs setup                  # eval image, internal network, egress proxy
-node eval/run.mjs probe designer         # check what a run container can see and reach
+node eval/run.mjs probe designer         # background slug from backgrounds/; check what a run container can see and reach
 node eval/run.mjs run --repeats 3        # all assignments x 2 arms x 3 repeats
 node eval/grade.mjs runs/<timestamp>     # hard checks, assessments, blind pairwise
 node eval/report.mjs runs/<timestamp>    # runs/<timestamp>/report.md

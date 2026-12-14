@@ -22,7 +22,7 @@ if (!name || !/^[a-z0-9-]+$/.test(name)) {
   console.error("Usage: node eval/build-skill.mjs <background> [outDir]");
   process.exit(2);
 }
-const src = join(repoRoot, name);
+const src = join(repoRoot, "backgrounds", name);
 if (!existsSync(join(src, "README.md"))) {
   console.error(`Not a background: ${src} has no README.md`);
   process.exit(2);

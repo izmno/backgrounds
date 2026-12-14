@@ -152,7 +152,7 @@ function runOne(job) {
         assignment, arm, rep, provider: "openrouter", openrouterProvider: opts.orProvider ?? "any",
         model: opts.model, reasoning: opts.reasoning, exitCode: code,
         durationSec: Math.round((Date.now() - started) / 1000),
-        background: arm === "background" ? { name: background, ...gitInfo(background) } : null,
+        background: arm === "background" ? { name: background, ...gitInfo(`backgrounds/${background}`) } : null,
         assignmentGit: gitInfo(`assignments/${assignment}`),
         hermesImage: tryDocker("image", "inspect", "--format", "{{.Id}}", IMAGE),
       };
