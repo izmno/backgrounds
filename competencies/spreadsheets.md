@@ -2,20 +2,24 @@
 
 What the [`spreadsheets`](../proficiencies/spreadsheets/README.md) proficiency must be able to do. Format and levels: see [README](README.md).
 
-**Status: stub.** Drafted from the research anchors when this proficiency is built (wave 1), then approved by the maintainer. Until then the training loop has nothing to grade against.
-
 ## Model company
 
-Not needed: proficiency assignments are light on discipline. Background assignments whose deliverable is in this medium also feed this map.
+Not needed: proficiency assignments are light on discipline.
 
 ## Goals
 
-None yet.
+- **G1. The workbook is right:** it calculates without errors and its outputs follow its inputs.
+- **G2. Others can check and change it.**
 
 ## Competencies
 
 | # | Competency | Wt | Goals | What good looks like | Maps to |
 |---|---|---|---|---|---|
+| SP1 | Valid, recalculating workbooks | 25 | G1 | No error values; recalculated before hand-in; consistent formulas per row | ICAEW Financial Modelling Code |
+| SP2 | Structure | 25 | G2 | Inputs, calculations and outputs separated; no typed constants in calculations; units and sources labelled | FAST Standard |
+| SP3 | Self-checking | 25 | G1 | Built-in check rows; sensitivity test of key inputs; totals cross-check | Proficiency level L2; Panko |
+| SP4 | Tool fluency | 15 | G1 | Knows what each library can and can't do (openpyxl doesn't calculate); exact lookups; real dates | Tool documentation |
+| SP5 | Documentation | 10 | G2 | Readme sheet with purpose, owner, version and limits | FAST Standard |
 
 ## Levels
 
@@ -26,4 +30,4 @@ The proficiency levels in the [README](README.md#levels-for-proficiencies): prod
 | Assignment | Archetype | Competencies | Level | Split |
 |---|---|---|---|---|
 
-None yet.
+None yet: the eval image needs openpyxl and LibreOffice first (see the proficiency README). Planned first assignment: fix a VAT and deferred-income schedule with typed numbers and a broken range (SP1, SP2, SP3, train).

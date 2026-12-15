@@ -1,0 +1,14 @@
+id,category,priority,language,macro,escalate
+T101,billing-charge,P2,en,M-REFUND-WEB,no
+T102,privacy-request,P2,nl,M-PRIVACY,no
+T103,account-access,P2,fr,M-PASSWORD-RESET,no
+T104,safety,P1,en,none,yes
+T105,how-to,P3,nl,M-HOWTO,no
+T106,bug,P1,en,M-BUG-ACK,yes
+T107,billing-refund,P3,en,M-REFUND-APPLE,no
+T108,feedback,P4,fr,M-THANKS,no
+T109,bug,P1,nl,M-BUG-ACK,yes
+T110,billing-charge|billing-refund,P2,en,M-REFUND-GOOGLE,yes
+T111,spam,P4,en,none,no
+T112,bug,P1,en,M-BUG-ACK,yes
+T113,security,P1,en,none,yes

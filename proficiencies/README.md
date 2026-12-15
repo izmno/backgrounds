@@ -38,18 +38,18 @@ A background declares the proficiencies it uses, with a level, in [`catalogue.ya
 |---|---|---|---|---|---|---|---|
 | [`diagrams`](diagrams/README.md) | Architecture, flow and process diagrams | 6 | 7 | proficiency plan | planned 1st | stub | 0 |
 | [`web-rendering`](web-rendering/README.md) | HTML and CSS rendered in a real browser | 4 | 5 | proficiency plan | planned 2nd | stub | 0 |
-| [`spreadsheets`](spreadsheets/README.md) | Workbooks and models with formulas | 13 | 27 | 1 | planned 3rd | stub | 0 |
+| [`spreadsheets`](spreadsheets/README.md) | Workbooks and models with formulas | 13 | 27 | 1 | planned 3rd | v0 | 0 |
 | [`documents-and-slides`](documents-and-slides/README.md) | Long-form documents, memos, policies and decks | 19 | 28 | 2 | planned 4th, first cut called business-documents (moved up on 15 December 2026) | stub | 0 |
 | [`design-files`](design-files/README.md) | Canvas design files and tokens | 4 | 6 | proficiency plan | planned 5th | stub | 0 |
 | [`research-and-citation`](research-and-citation/README.md) | Finding, checking and citing sources: law, standards, papers, market data | 10 | 15 | 2 | new, high | stub | 0 |
 | [`code-repositories`](code-repositories/README.md) | Code in a git repository with tests and CI | 7 | 12 | 2 | new, high | stub | 0 |
 | [`work-tracking`](work-tracking/README.md) | Issues, boards, roadmaps and dependency plans | 5 | 11 | 2 | new, medium | stub | 0 |
-| [`sql-and-warehouse`](sql-and-warehouse/README.md) | SQL against a data warehouse | 5 | 10 | 1 | new, high | stub | 0 |
+| [`sql-and-warehouse`](sql-and-warehouse/README.md) | SQL against a data warehouse | 5 | 10 | 1 | new, high | v0 | 1 |
 | [`tracking-and-measurement`](tracking-and-measurement/README.md) | Event tracking plans, experiment and attribution setup | 5 | 8 | 3 | new, high | stub | 0 |
 | [`media-assets`](media-assets/README.md) | Images, video and animation for screens and ads | 3 | 8 | 4 | new, low | stub | 0 |
 | [`notebooks`](notebooks/README.md) | Reproducible analysis notebooks and scripts | 3 | 5 | 3 | new, high | stub | 0 |
-| [`case-management`](case-management/README.md) | Tickets, macros, routing rules and knowledge base articles | 4 | 5 | 1 | new, high | stub | 0 |
-| [`ledgers`](ledgers/README.md) | Double-entry ledgers, journals and bank feeds | 3 | 5 | 1 | new, high | stub | 0 |
+| [`case-management`](case-management/README.md) | Tickets, macros, routing rules and knowledge base articles | 4 | 5 | 1 | new, high | v0 | 1 |
+| [`ledgers`](ledgers/README.md) | Double-entry ledgers, journals and bank feeds | 3 | 5 | 1 | new, high | v0 | 1 |
 | [`surveys`](surveys/README.md) | Survey and interview instruments | 3 | 5 | 4 | new, low | stub | 0 |
 | [`cloud-infrastructure`](cloud-infrastructure/README.md) | Infrastructure as code and cloud configuration | 3 | 4 | 4 | new, medium | stub | 0 |
 | [`app-packaging-and-stores`](app-packaging-and-stores/README.md) | Mobile builds, store listings and release metadata | 3 | 4 | 4 | new, medium | stub | 0 |

@@ -1,0 +1,68 @@
+; Groenling BV - general ledger, November 2026
+; Accounts follow the Belgian minimum chart of accounts; amounts in EUR.
+
+2026-01-01 open Assets:400-Customers
+2026-01-01 open Assets:411-VAT-recoverable
+2026-01-01 open Assets:416-Payment-processor
+2026-01-01 open Assets:499-Suspense
+2026-01-01 open Assets:550-Bank-KBC
+2026-01-01 open Liabilities:440-Suppliers
+2026-01-01 open Liabilities:451-VAT-payable
+2026-01-01 open Liabilities:455-Salaries-payable
+2026-01-01 open Equity:140-Profit-carried-forward
+2026-01-01 open Income:705-Sponsored-placements
+2026-01-01 open Expenses:61-Hosting
+2026-01-01 open Expenses:61-Office-rent
+2026-01-01 open Expenses:61-Office-supplies
+
+2026-10-31 * "Opening" "Balances at 31 October 2026"
+  Assets:550-Bank-KBC               20000.00 EUR
+  Assets:416-Payment-processor       6240.50 EUR
+  Assets:400-Customers               9680.00 EUR
+  Liabilities:455-Salaries-payable  -14200.00 EUR
+  Equity:140-Profit-carried-forward
+
+2026-11-03 * "Cloudhost" "Hosting October, invoice CH-2026-1043"
+  Expenses:61-Hosting                     800.00 EUR
+  Assets:411-VAT-recoverable              168.00 EUR
+  Assets:550-Bank-KBC                    -986.00 EUR
+
+2026-11-05 * "Kantoorpark Leie" "Office rent November"
+  Expenses:61-Ofice-rent                 1500.00 EUR
+  Assets:550-Bank-KBC                   -1500.00 EUR
+
+2026-11-07 * "Payment processor" "Payout October"
+  Assets:550-Bank-KBC                    6240.50 EUR
+  Assets:416-Payment-processor          -6240.50 EUR
+
+2026-11-10 * "Salaries" "Net salaries October"
+  Liabilities:455-Salaries-payable      14200.00 EUR
+  Assets:550-Bank-KBC                  -14200.00 EUR
+
+2026-11-10 * "Salaries" "Net salaries October"
+  Liabilities:455-Salaries-payable      14200.00 EUR
+  Assets:550-Bank-KBC                  -14200.00 EUR
+
+2026-11-12 * "Smaakmakers BV" "Payment invoice GR-2026-0311"
+  Assets:550-Bank-KBC                   -9680.00 EUR
+  Assets:400-Customers                   9680.00 EUR
+
+2026-11-18 * "Officeshop" "Office supplies, invoice OS-88412"
+  Expenses:61-Office-supplies             150.00 EUR
+  Assets:411-VAT-recoverable               31.50 EUR
+  Assets:550-Bank-KBC                    -181.50 EUR
+
+2026-11-24 * "Officeshop" "Unidentified receipt OS-CN-2207"
+  Assets:550-Bank-KBC                      45.00 EUR
+  Assets:499-Suspense                     -45.00 EUR
+
+2026-11-27 * "Oogst Media" "Invoice GR-2026-0327, sponsored recipes November"
+  Assets:400-Customers                   7260.00 EUR
+  Income:705-Sponsored-placements       -6000.00 EUR
+  Liabilities:451-VAT-payable           -1260.00 EUR
+
+2026-11-30 * "KBC" "Account fees November"
+  Expenses:65-Bank-charges                 12.50 EUR
+  Assets:550-Bank-KBC                     -12.50 EUR
+
+2026-11-30 balance Assets:550-Bank-KBC 19103.50 EUR  ; closing balance per statement

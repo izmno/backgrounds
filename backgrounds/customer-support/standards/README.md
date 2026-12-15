@@ -1,3 +1,11 @@
 # Standards
 
-External standards, laws and platform rules this discipline follows or deliberately breaks. Every rule carries its source and the date it was last checked. Jurisdiction-specific rules go in [`jurisdictions/`](jurisdictions/), one file per layer.
+Laws and standards support applies. Rules carry their source and the date they were checked; jurisdiction-specific rules are in [`jurisdictions/eu.md`](jurisdictions/eu.md) and [`jurisdictions/be.md`](jurisdictions/be.md).
+
+| Standard | Role here |
+|---|---|
+| ISO 10002 (complaints handling guidelines) | Principles for a complaints process: visibility, accessibility, responsiveness, objectivity, no charge, confidentiality, customer focus, accountability, continual improvement. Summarised, not copied |
+| ISO 18295-1 (customer contact centres) | Requirements for contact centres, used as a reference for service levels and agent competence |
+| COPC CX Standard | Industry performance standard for customer experience operations; reference for metrics |
+| KCS v6 (Consortium for Service Innovation) | Knowledge management method: solve and evolve loops |
+| PCI DSS | Card data never passes through support channels |

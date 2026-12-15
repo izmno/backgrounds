@@ -42,7 +42,7 @@ The human stays in the loop for taste and for approving changes to a background;
 | M3 | Critic grading | A critic agent grades a run against the rubric and writes a scorecard to the critique log | Not started |
 | M4 | Improvement loop | Critic findings become proposed background changes (PRs) that the human approves or rejects | Not started |
 | M5 | Measured improvement | Grades per background are tracked across versions, and an agent with a background beats the same agent without one | Not started |
-| M6 | More backgrounds | New disciplines are added using the same structure and loop | Started: the full catalogue (39 backgrounds, 19 proficiencies, 56 roles) exists as stubs with training loops; wave 1 is next |
+| M6 | More backgrounds | New disciplines are added using the same structure and loop | Started: the full catalogue (39 backgrounds, 19 proficiencies, 56 roles) exists as stubs with training loops; wave 1 is at v0 (financial-accounting, customer-support, analytics; proficiencies ledgers, case-management, sql-and-warehouse, spreadsheets), not yet trained |
 
 ## Catalogue
 

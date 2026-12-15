@@ -22,7 +22,7 @@
 // --name writes grades-<label>.json and grading-<label>/ instead, so a second
 // grader can grade the same batch without overwriting the first.
 //
-// Per run:  hard checks (deliverables, contrast, network, ADR sections),
+// Per run:  hard checks (deliverables, contrast, network, ADR sections, ledger balance, CSV answer key),
 //           transcript stats (background files opened, tokens), and an LLM
 //           assessment against grading.md (planted flaws / expectations found).
 // Per pair: the baseline and background outputs of the same repeat, compared
@@ -170,6 +170,45 @@ function hardChecks(assignment, workDir) {
       catch (e) { out = (e.stdout || e.message).toString().trim(); }
     }
     result.checks["adr-sections"] = { pass, formatSignalOnly: true, details: [out] };
+  }
+  if (checks.includes("ledger")) {
+    // The ledger files listed in the grading notes' `ledger:` (inputs plus the agent's
+    // corrections), concatenated in order and checked with the ledgers proficiency's script.
+    // Accounts 499 (suspense) and 580 (internal transfers) must end at zero.
+    const files = assignment.meta.ledger ?? deliverables.filter((d) => d.endsWith(".beancount"));
+    const script = join(repoRoot, "proficiencies/ledgers/checks/ledger-check.mjs");
+    const missing = files.filter((f) => !existsSync(join(workDir, f)));
+    let out = missing.length ? `missing: ${missing.join(", ")}` : "";
+    let pass = false;
+    if (!missing.length) {
+      const combined = join(workDir, ".ledger-check.beancount");
+      // `ledger_assert:` items ("2026-12-01 Assets:550-Bank 123.45 EUR") are appended as balance
+      // assertions the agent can't edit, so a ledger can't pass by changing its own assertions.
+      const asserts = (assignment.meta.ledger_assert ?? []).map((a) => {
+        const [date, ...rest] = a.split(/\s+/);
+        return `${date} balance ${rest.join(" ")}`;
+      });
+      writeFileSync(combined, [...files.map((f) => read(join(workDir, f))), asserts.join("\n")].join("\n\n"));
+      try { out = execFileSync("node", [script, combined, "--zero", "499,580"], { encoding: "utf8" }).trim(); pass = true; }
+      catch (e) { out = (e.stdout || e.message).toString().trim(); }
+    }
+    result.checks.ledger = { pass, details: out.split("\n").slice(0, 20) };
+  }
+  if (checks.includes("csv-key")) {
+    // Compares the first .csv deliverable with the answer key in the grading notes' `key:`
+    // (a path inside the assignment folder, never copied to the agent), row by `key_id` (default id), on the
+    // columns in `key_columns:`. Passes when every column is at least `key_pass` (default 0.75) right.
+    const script = join(repoRoot, "proficiencies/case-management/checks/csv-key.mjs");
+    const csv = deliverables.find((d) => d.endsWith(".csv"));
+    const key = join(assignment.dir, assignment.meta.key ?? "reference/key.csv");
+    const cols = (assignment.meta.key_columns ?? []).join(",");
+    let out, pass = false;
+    if (!csv || !existsSync(join(workDir, csv))) out = `missing: ${csv ?? "a .csv deliverable"}`;
+    else {
+      try { out = execFileSync("node", [script, join(workDir, csv), key, "--columns", cols, "--pass", assignment.meta.key_pass ?? "0.75", "--id", assignment.meta.key_id ?? "id"], { encoding: "utf8" }).trim(); pass = true; }
+      catch (e) { out = (e.stdout || e.message).toString().trim(); }
+    }
+    result.checks["csv-key"] = { pass, details: out.split("\n").slice(0, 30) };
   }
   return result;
 }
@@ -386,7 +425,7 @@ const assignments = {};
 for (const id of new Set(runs.map((r) => r.assignment))) {
   const dir = join(repoRoot, "assignments", id);
   const { meta, body } = frontMatter(read(join(dir, "grading.md")));
-  assignments[id] = { id, background: id.split("/")[0], meta, notes: body, prompt: read(join(dir, "assignment.md")) };
+  assignments[id] = { id, dir, background: id.split("/")[0], meta, notes: body, prompt: read(join(dir, "assignment.md")) };
 }
 
 const describe = (g) => `${g.model} (effort ${g.effort}, provider ${g.provider ?? "any"})`;

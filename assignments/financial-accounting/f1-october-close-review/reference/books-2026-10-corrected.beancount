@@ -1,0 +1,158 @@
+; Groenling BV - general ledger, October 2026: REFERENCE corrected version (grader-side only)
+; Accounts follow the Belgian minimum chart of accounts; amounts in EUR.
+
+2026-01-01 open Assets:400-Customers
+2026-01-01 open Assets:411-VAT-recoverable
+2026-01-01 open Assets:416-Payment-processor
+2026-01-01 open Assets:2400-Office-equipment
+2026-01-01 open Assets:499-Suspense
+2026-01-01 open Assets:550-Bank-KBC
+2026-01-01 open Liabilities:440-Suppliers
+2026-01-01 open Liabilities:451-VAT-payable
+2026-01-01 open Liabilities:453-Withholding-tax
+2026-01-01 open Liabilities:454-Social-security
+2026-01-01 open Liabilities:455-Salaries-payable
+2026-01-01 open Liabilities:492-Accrued-charges
+2026-01-01 open Liabilities:493-Deferred-income
+2026-01-01 open Equity:140-Profit-carried-forward
+2026-01-01 open Income:700-Subscriptions-web
+2026-01-01 open Income:701-Subscriptions-app-stores
+2026-01-01 open Income:705-Sponsored-placements
+2026-01-01 open Expenses:61-Hosting
+2026-01-01 open Expenses:61-Office-rent
+2026-01-01 open Expenses:61-Payment-processor-fees
+2026-01-01 open Expenses:61-Representation
+2026-01-01 open Expenses:61-Software-and-small-equipment
+2026-01-01 open Expenses:62-Salaries
+2026-01-01 open Expenses:62-Employer-social-security
+2026-01-01 open Expenses:65-Bank-charges
+
+2026-09-30 * "Opening" "Balances at 30 September 2026"
+  Assets:550-Bank-KBC                             84200.00 EUR
+  Liabilities:493-Deferred-income                -18400.00 EUR
+  Equity:140-Profit-carried-forward              -65800.00 EUR
+
+2026-10-01 * "Immo Dampoort BV" "Office rent October (no VAT, lease without VAT option)"
+  Expenses:61-Office-rent                          2500.00 EUR
+  Assets:550-Bank-KBC                             -2500.00 EUR
+
+2026-10-04 * "Cloudhost SA" "Invoice CH-2026-0917 hosting September (Peppol)"
+  Expenses:61-Hosting                              3200.00 EUR
+  Assets:411-VAT-recoverable                        672.00 EUR
+  Liabilities:440-Suppliers                       -3872.00 EUR
+
+2026-10-09 * "Cloudhost SA" "Invoice CH-2026-0917 hosting September (email)"
+  Expenses:61-Hosting                              3200.00 EUR
+  Assets:411-VAT-recoverable                        672.00 EUR
+  Liabilities:440-Suppliers                       -3872.00 EUR
+
+2026-10-12 * "Bureaumarkt NV" "Laptop for new developer (invoice BM-77812)"
+  Expenses:61-Software-and-small-equipment         2600.00 EUR
+  Assets:411-VAT-recoverable                        546.00 EUR
+  Assets:550-Bank-KBC                             -3146.00 EUR
+
+2026-10-15 * "Versmarkt NV" "Invoice 2026-118 sponsored placements 15 Oct - 14 Nov"
+  Assets:400-Customers                            12100.00 EUR
+  Income:705-Sponsored-placements                -10000.00 EUR
+  Liabilities:451-VAT-payable                     -2100.00 EUR
+
+2026-10-20 * "Cloudhost SA" "Payment CH-2026-0917"
+  Liabilities:440-Suppliers                        3827.00 EUR
+  Assets:550-Bank-KBC                             -3827.00 EUR
+
+2026-10-22 * "Restaurant De Gouden Lepel" "Team dinner after release"
+  Expenses:61-Representation                        480.00 EUR
+  Assets:411-VAT-recoverable                         57.60 EUR
+  Assets:550-Bank-KBC                              -537.60 EUR
+
+2026-10-25 * "Web customer #48213" "Refund annual plan bought 21 Oct (within 14 days)"
+  Expenses:61-Software-and-small-equipment           44.99 EUR
+  Assets:416-Payment-processor                      -44.99 EUR
+
+2026-10-28 * "Payment processor" "Payout of October web sales"
+  Assets:550-Bank-KBC                             17879.71 EUR
+  Expenses:61-Payment-processor-fees                412.30 EUR
+  Assets:416-Payment-processor                   -18292.01 EUR
+
+2026-10-30 * "Apple Distribution International Ltd (Ireland)" "App Store proceeds October (payout)"
+  Assets:550-Bank-KBC                              3120.40 EUR
+  Income:701-Subscriptions-app-stores             -2578.84 EUR
+  Liabilities:451-VAT-payable                      -541.56 EUR
+
+2026-10-31 * "Payment processor" "October web sales: monthly plans"
+  Assets:416-Payment-processor                     4840.00 EUR
+  Income:700-Subscriptions-web                    -4000.00 EUR
+  Liabilities:451-VAT-payable                      -840.00 EUR
+
+2026-10-31 * "Payment processor" "October web sales: 300 annual plans at 44.99"
+  Assets:416-Payment-processor                    13497.00 EUR
+  Income:700-Subscriptions-web                   -11154.55 EUR
+  Liabilities:451-VAT-payable                     -2342.45 EUR
+
+2026-10-31 * "Social secretariat" "Payroll October"
+  Expenses:62-Salaries                            48000.00 EUR
+  Expenses:62-Employer-social-security            12000.00 EUR
+  Liabilities:454-Social-security                -18273.60 EUR
+  Liabilities:453-Withholding-tax                 -9800.00 EUR
+  Liabilities:455-Salaries-payable               -31926.40 EUR
+
+2026-10-31 * "Staff" "Net salaries October"
+  Liabilities:455-Salaries-payable                31926.40 EUR
+  Assets:550-Bank-KBC                            -31926.40 EUR
+
+2026-10-31 * "Deferred income" "Release of deferred income from earlier annual plans"
+  Liabilities:493-Deferred-income                  1533.33 EUR
+  Income:700-Subscriptions-web                    -1533.33 EUR
+
+2026-01-01 open Liabilities:444-Invoices-to-receive
+2026-01-01 open Assets:2409-Depreciation-office-equipment
+2026-01-01 open Expenses:630-Depreciation
+
+2026-10-31 * "Correction F1" "Defer 11/12 of the 300 annual plans"
+  Income:700-Subscriptions-web                 10225.00 EUR
+  Liabilities:493-Deferred-income             -10225.00 EUR
+
+2026-10-31 * "Correction F2" "App Store proceeds: B2B service to Ireland, no Belgian VAT (reverse charge)"
+  Liabilities:451-VAT-payable                    541.56 EUR
+  Income:701-Subscriptions-app-stores           -541.56 EUR
+
+2026-10-31 * "Correction F4" "Defer Versmarkt campaign, 14 of 31 days"
+  Income:705-Sponsored-placements               4516.13 EUR
+  Liabilities:493-Deferred-income              -4516.13 EUR
+
+2026-10-31 * "Correction F6" "Reverse duplicate Cloudhost CH-2026-0917 (email copy)"
+  Liabilities:440-Suppliers                     3872.00 EUR
+  Expenses:61-Hosting                          -3200.00 EUR
+  Assets:411-VAT-recoverable                    -672.00 EUR
+
+2026-10-31 * "Correction F7" "Accrue Cloudhost October hosting"
+  Expenses:61-Hosting                           3350.00 EUR
+  Liabilities:444-Invoices-to-receive          -3350.00 EUR
+
+2026-10-31 * "Correction F8" "Refund #48213 reverses income and VAT, not an expense"
+  Liabilities:493-Deferred-income                 37.18 EUR
+  Liabilities:451-VAT-payable                      7.81 EUR
+  Expenses:61-Software-and-small-equipment       -44.99 EUR
+
+2026-10-31 * "Correction F9a" "KBC fees Q3 per statement"
+  Expenses:65-Bank-charges                        38.50 EUR
+  Assets:550-Bank-KBC                            -38.50 EUR
+
+2026-10-31 * "Correction F9b" "Cloudhost payment was 3,872.00, not 3,827.00"
+  Liabilities:440-Suppliers                       45.00 EUR
+  Assets:550-Bank-KBC                            -45.00 EUR
+
+2026-10-31 * "Correction F10" "Restaurant VAT is not deductible"
+  Expenses:61-Representation                      57.60 EUR
+  Assets:411-VAT-recoverable                     -57.60 EUR
+
+2026-10-31 * "Correction F11" "Capitalise laptop BM-77812 and depreciate October"
+  Assets:2400-Office-equipment                  2600.00 EUR
+  Expenses:61-Software-and-small-equipment     -2600.00 EUR
+
+2026-10-31 * "Correction F11" "Depreciation October, 2,600 over 36 months"
+  Expenses:630-Depreciation                       72.22 EUR
+  Assets:2409-Depreciation-office-equipment      -72.22 EUR
+
+2026-11-01 balance Assets:550-Bank-KBC 63179.61 EUR
+2026-11-01 balance Liabilities:440-Suppliers 0.00 EUR
