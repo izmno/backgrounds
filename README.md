@@ -58,6 +58,7 @@ All backgrounds live in [`backgrounds/`](backgrounds/README.md), one folder per 
 ```
 backgrounds/<slug>/         one folder per background (what the agent loads)
 assignments/<slug>/<id>/    test assignments and grading notes per background (never loaded by the agent)
+competencies/<slug>.md      what each background must be able to do: goals, weighted competencies, levels
 eval/                       runner, grader and reports
 runs/<timestamp>/           committed eval summaries
 ```
