@@ -1,0 +1,501 @@
+# Catalogue of backgrounds and proficiencies.
+#
+# The single source for what exists. eval/catalogue.mjs checks it against the
+# role profiles in roles/*.yaml and the folders on disk, scaffolds missing
+# folders, and regenerates the catalogue tables in backgrounds/README.md,
+# proficiencies/README.md and roles/README.md. Edit this file, then run:
+#
+#   node eval/catalogue.mjs scaffold   # create missing folders and files (never overwrites)
+#   node eval/catalogue.mjs tables     # regenerate the catalogue tables
+#   node eval/catalogue.mjs check      # fail if anything is missing or inconsistent
+#
+# status: stub (folders and training loop exist, no knowledge yet) | v0 (first
+# researched content) | v1+ (trained through the loop).
+# wave: the build order. Wave 1 is built first; see backgrounds/README.md.
+# proficiencies: what the background declares by default, with the level it needs.
+# jurisdictions: rule layers this background must write in their own files under
+# standards/jurisdictions/ (eu, be, be-flanders), so another jurisdiction can be added later.
+# anchors: the canon the background starts from. Summarise and link; never copy.
+
+backgrounds:
+  # ---------------------------------------------------------- Leadership and operations
+  - slug: general-management
+    family: Leadership and operations
+    summary: Strategy, fundraising, board governance, org design and trade-offs across functions
+    anchors: [Greiner growth model, Stanford Project on Emerging Companies, NVCA model financing documents]
+    gradeability: low
+    wave: 4
+    status: stub
+    jurisdictions: [be-flanders]
+    proficiencies: {documents-and-slides: L3, spreadsheets: L2, research-and-citation: L2}
+  - slug: program-management
+    family: Leadership and operations
+    summary: Planning, dependencies, risk, cadence and delivery across teams
+    anchors: [PMI PMBOK Guide, SFIA Project management]
+    gradeability: medium
+    wave: 4
+    status: stub
+    proficiencies: {work-tracking: L3, documents-and-slides: L3, diagrams: L2}
+  - slug: business-operations
+    family: Leadership and operations
+    summary: Running the company's processes, vendors, purchasing and admin
+    anchors: [O*NET 11-1021, CIPS procurement body of knowledge, SFIA Sourcing]
+    gradeability: medium
+    wave: 4
+    status: stub
+    proficiencies: {spreadsheets: L3, documents-and-slides: L3, work-tracking: L2}
+
+  # ---------------------------------------------------------- Product and design
+  - slug: product-management
+    family: Product and design
+    summary: "What to build and why: problem framing, prioritization, success metrics, launch"
+    anchors: [AIPMM ProdBOK, SFIA Product management]
+    gradeability: medium
+    wave: 2
+    status: stub
+    proficiencies: {documents-and-slides: L3, work-tracking: L3, tracking-and-measurement: L2}
+  - slug: user-research
+    family: Product and design
+    summary: Study design, interviewing, usability testing, synthesis and research ethics
+    anchors: [ISO 9241-210 human-centred design, SFIA User research, SFIA User experience evaluation]
+    gradeability: medium
+    wave: 4
+    status: stub
+    proficiencies: {surveys: L3, documents-and-slides: L3}
+  - slug: design
+    family: Product and design
+    summary: "Shared visual and interaction craft (hierarchy, typography, colour, layout, critique), with modules for interaction and UI, brand and visual identity, and motion and illustration"
+    anchors: [WCAG 2.2, Nielsen's usability heuristics, DTCG design tokens, ISO 9241-210, O*NET 15-1255, O*NET 27-1024]
+    gradeability: medium to high for interaction and UI, low to medium for brand
+    wave: 0
+    status: v0
+    modules: [brand-and-visual, motion-and-illustration]
+    proficiencies: {design-files: L3, web-rendering: L3, diagrams: L2, media-assets: L2}
+  - slug: content-design
+    family: Product and design
+    summary: "Words in the product: clarity, voice, terminology, error and empty states"
+    anchors: [ISO 24495-1 plain language, SFIA Content authoring]
+    gradeability: medium to high
+    wave: 4
+    status: stub
+    proficiencies: {design-files: L2, string-resources: L3}
+
+  # ---------------------------------------------------------- Engineering
+  - slug: software-architecture
+    family: Engineering
+    summary: "How components fit together: system structure, quality attributes, trade-offs, decision records"
+    anchors: [SWEBOK v4 Software Architecture, ISO/IEC/IEEE 42010, ISO/IEC 25010, C4 model]
+    gradeability: medium
+    wave: 0
+    status: v0
+    proficiencies: {diagrams: L3, documents-and-slides: L3}
+  - slug: software-engineering
+    family: Engineering
+    summary: Construction, testing, maintenance and code review, with modules for mobile, web and backend
+    anchors: [SWEBOK v4 (construction, testing, maintenance, configuration management), SFIA Programming/software development, Apple Human Interface Guidelines, Material Design, Core Web Vitals]
+    gradeability: high
+    wave: 2
+    status: stub
+    modules: [mobile, web, backend]
+    proficiencies: {code-repositories: L3, app-packaging-and-stores: L2, web-rendering: L2}
+  - slug: reliability-engineering
+    family: Engineering
+    summary: Deployment, observability, SLOs, incident response, capacity and cost
+    anchors: [SWEBOK v4 Software Engineering Operations, Google SRE books, DORA metrics]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {cloud-infrastructure: L3, code-repositories: L3, diagrams: L2}
+  - slug: quality-engineering
+    family: Engineering
+    summary: Test strategy, risk-based testing, test design techniques and defect reporting
+    anchors: [ISTQB syllabi, ISO/IEC/IEEE 29119, SWEBOK v4 Software Testing]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {code-repositories: L3, work-tracking: L2}
+  - slug: machine-learning-engineering
+    family: Engineering
+    summary: Model choice, evals, training data, monitoring and responsible AI
+    anchors: [SFIA Machine learning, NIST AI Risk Management Framework, EU AI Act]
+    gradeability: high
+    wave: 4
+    status: stub
+    jurisdictions: [eu]
+    proficiencies: {notebooks: L3, code-repositories: L3, sql-and-warehouse: L2}
+  - slug: technical-communication
+    family: Engineering
+    summary: Documentation types, information architecture, accuracy and task-based writing
+    anchors: [O*NET 27-3042, Diátaxis documentation framework]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {documents-and-slides: L3, code-repositories: L2, case-management: L2}
+
+  # ---------------------------------------------------------- Data
+  - slug: data-engineering
+    family: Data
+    summary: Data modelling, pipelines, data quality, governance and lineage
+    anchors: [DAMA-DMBOK 2, SFIA Data engineering]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {sql-and-warehouse: L3, code-repositories: L3, tracking-and-measurement: L2}
+  - slug: analytics
+    family: Data
+    summary: Metric definitions, funnels, cohorts, retention and dashboards that tell the truth
+    anchors: [SFIA Business intelligence, O*NET 15-2051.01]
+    gradeability: high
+    wave: 1
+    status: stub
+    proficiencies: {sql-and-warehouse: L3, spreadsheets: L2, tracking-and-measurement: L2}
+  - slug: statistics-and-experimentation
+    family: Data
+    summary: Experiment design, power, causal inference, forecasting and avoiding false wins
+    anchors: [Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, SFIA Data science]
+    gradeability: high
+    wave: 3
+    status: stub
+    proficiencies: {notebooks: L3, sql-and-warehouse: L3}
+
+  # ---------------------------------------------------------- Security and IT
+  - slug: security-engineering
+    family: Security and IT
+    summary: Threat modelling, secure design and code, vulnerability management and incident response
+    anchors: [(ISC)2 CISSP Common Body of Knowledge, OWASP ASVS, OWASP MASVS, ISO/IEC 27001]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {code-repositories: L3, cloud-infrastructure: L3, diagrams: L2}
+  - slug: it-and-business-systems
+    family: Security and IT
+    summary: Identity and access, devices, SaaS administration and integrations between business tools
+    anchors: [ITIL 4, CIS Controls]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {cloud-infrastructure: L3, spreadsheets: L2, work-tracking: L2}
+
+  # ---------------------------------------------------------- Growth and marketing
+  - slug: marketing-strategy
+    family: Growth and marketing
+    summary: Segmentation, positioning, brand building, launch and messaging, budget allocation
+    anchors: [SFIA Marketing, O*NET 11-2021, "Ehrenberg-Bass research (Sharp, How Brands Grow)"]
+    gradeability: low to medium
+    wave: 4
+    status: stub
+    proficiencies: {documents-and-slides: L3, research-and-citation: L2, surveys: L2}
+  - slug: growth-marketing
+    family: Growth and marketing
+    summary: Paid acquisition, lifecycle and retention marketing, attribution under privacy limits, CAC, LTV and funnels
+    anchors: [O*NET 13-1161, Apple ATT and AdAttributionKit, Google Privacy Sandbox]
+    gradeability: medium
+    wave: 3
+    status: stub
+    proficiencies: {tracking-and-measurement: L3, email-and-messaging: L3, spreadsheets: L2}
+  - slug: search-and-store-optimization
+    family: Growth and marketing
+    summary: "App store and web search discovery: keywords, listings, technical SEO, store policies"
+    anchors: [Google Search Essentials, App Store Review Guidelines, Google Play policies, O*NET 13-1161.01]
+    gradeability: medium to high
+    wave: 4
+    status: stub
+    proficiencies: {app-packaging-and-stores: L3, web-rendering: L2, research-and-citation: L2}
+  - slug: copywriting-and-content
+    family: Growth and marketing
+    summary: Persuasive and editorial writing, briefs, voice and claims substantiation
+    anchors: [O*NET 27-3043, ICC Advertising and Marketing Communications Code]
+    gradeability: medium
+    wave: 4
+    status: stub
+    proficiencies: {documents-and-slides: L3, email-and-messaging: L2, research-and-citation: L2}
+  - slug: communications-and-community
+    family: Growth and marketing
+    summary: Press relations, crisis communication, social media, community building and moderation norms
+    anchors: [O*NET 27-3031, O*NET 11-2032, PRSA Code of Ethics]
+    gradeability: low to medium
+    wave: 4
+    status: stub
+    proficiencies: {documents-and-slides: L3, media-assets: L2}
+  - slug: creative-production
+    family: Growth and marketing
+    summary: Concepts, scripts, storyboards, editing and ad creative that performs on each platform
+    anchors: [O*NET 27-2012, O*NET 27-4032, platform ad specifications]
+    gradeability: low to medium
+    wave: 4
+    status: stub
+    proficiencies: {media-assets: L3, design-files: L2}
+  - slug: partnerships-and-deals
+    family: Growth and marketing
+    summary: Prospecting, value propositions for partners, negotiation and deal structure
+    anchors: [SFIA Selling, "Fisher and Ury, principled negotiation"]
+    gradeability: low
+    wave: 4
+    status: stub
+    proficiencies: {documents-and-slides: L3, spreadsheets: L2}
+  - slug: pricing-and-monetization
+    family: Growth and marketing
+    summary: Pricing research, packaging, paywalls, subscriptions and ads economics
+    anchors: [Van Westendorp price sensitivity meter, conjoint analysis, app store billing rules]
+    gradeability: medium to high
+    wave: 4
+    status: stub
+    proficiencies: {spreadsheets: L3, notebooks: L2, tracking-and-measurement: L2}
+
+  # ---------------------------------------------------------- Customer and trust
+  - slug: customer-support
+    family: Customer and trust
+    summary: Resolving issues, de-escalation, policy application, feedback loops and support operations
+    anchors: [COPC standard, O*NET 43-4051, SFIA Customer service support, Knowledge-Centered Service (KCS), ISO 10002]
+    gradeability: high
+    wave: 1
+    status: stub
+    jurisdictions: [eu, be]
+    proficiencies: {case-management: L3, documents-and-slides: L2}
+  - slug: trust-and-safety
+    family: Customer and trust
+    summary: Content and conduct policy, moderation, fraud and abuse, transparency reporting
+    anchors: [TSPA Trust and Safety Curriculum, EU Digital Services Act]
+    gradeability: medium to high
+    wave: 3
+    status: stub
+    jurisdictions: [eu]
+    proficiencies: {case-management: L3, research-and-citation: L2, sql-and-warehouse: L2}
+  - slug: localization
+    family: Customer and trust
+    summary: Translation quality, cultural adaptation and internationalization rules
+    anchors: [ISO 17100, Unicode CLDR, O*NET 27-3091]
+    gradeability: high
+    wave: 4
+    status: stub
+    proficiencies: {string-resources: L3, case-management: L2}
+  - slug: accessibility
+    family: Customer and trust
+    summary: Disability and assistive technology, conformance testing and remediation
+    anchors: [WCAG 2.2, EN 301 549, European Accessibility Act]
+    gradeability: high
+    wave: 4
+    status: stub
+    jurisdictions: [eu]
+    proficiencies: {web-rendering: L3, app-packaging-and-stores: L2, design-files: L2}
+
+  # ---------------------------------------------------------- Finance
+  - slug: financial-accounting
+    family: Finance
+    summary: Bookkeeping, close, revenue recognition, financial statements and internal controls, Belgian GAAP first
+    anchors: [Belgian Code of Companies and Associations, Royal Decree of 29 April 2019 (accounting), Belgian minimum standard chart of accounts, IFRS 15 (reference for subscription revenue), O*NET 13-2011]
+    gradeability: high
+    wave: 1
+    status: stub
+    jurisdictions: [eu, be]
+    proficiencies: {ledgers: L3, spreadsheets: L3}
+  - slug: financial-planning-and-analysis
+    family: Finance
+    summary: Budgets, forecasts, runway, unit economics and scenario modelling
+    anchors: [AFP FP&A body of knowledge, O*NET 13-2051]
+    gradeability: high
+    wave: 3
+    status: stub
+    proficiencies: {spreadsheets: L3, ledgers: L2, documents-and-slides: L2}
+  - slug: tax
+    family: Finance
+    summary: Indirect tax on digital sales, corporate tax, payroll tax and credits
+    anchors: [Belgian VAT Code, Peppol e-invoicing, EU VAT One-Stop Shop, OECD International VAT/GST Guidelines]
+    gradeability: medium to high
+    wave: 4
+    status: stub
+    jurisdictions: [eu, be]
+    proficiencies: {ledgers: L3, spreadsheets: L3, research-and-citation: L3}
+
+  # ---------------------------------------------------------- Legal and compliance
+  - slug: commercial-law
+    family: Legal and compliance
+    summary: Contracts, corporate housekeeping, IP, terms of service and employment contracts
+    anchors: [O*NET 23-1011, O*NET 23-2011, Belgian Code of Companies and Associations, Belgian Code of Economic Law]
+    gradeability: medium
+    wave: 4
+    status: stub
+    jurisdictions: [eu, be, be-flanders]
+    proficiencies: {documents-and-slides: L3, research-and-citation: L3}
+  - slug: privacy-and-data-protection
+    family: Legal and compliance
+    summary: Lawful basis, consent, data subject rights, DPIAs, vendor agreements and privacy by design
+    anchors: [GDPR, CCPA/CPRA, IAPP CIPP and CIPT, ISO/IEC 27701, SFIA Personal data protection]
+    gradeability: medium to high
+    wave: 2
+    status: stub
+    jurisdictions: [eu, be]
+    proficiencies: {research-and-citation: L3, documents-and-slides: L3, diagrams: L2}
+  - slug: regulatory-compliance
+    family: Legal and compliance
+    summary: Compliance management, consumer protection, online and child safety rules, app store rules
+    anchors: [ISO 37301, EU Digital Services Act, Belgian Code of Economic Law, SFIA Governance, SFIA Risk management]
+    gradeability: medium to high
+    wave: 4
+    status: stub
+    jurisdictions: [eu, be]
+    proficiencies: {research-and-citation: L3, spreadsheets: L2, documents-and-slides: L2}
+
+  # ---------------------------------------------------------- People
+  - slug: talent-acquisition
+    family: People
+    summary: Workforce planning, job design, sourcing, structured interviewing and fair selection
+    anchors: [SHRM BASK, "Schmidt and Hunter, selection-validity research", SFIA Resourcing]
+    gradeability: medium
+    wave: 4
+    status: stub
+    jurisdictions: [be, be-flanders]
+    proficiencies: {documents-and-slides: L3, spreadsheets: L2}
+  - slug: people-operations
+    family: People
+    summary: Employee lifecycle, policies, payroll and benefits, compensation and leveling, employment law practice
+    anchors: [SHRM BASK, CIPD Profession Map, WorldatWork total rewards model]
+    gradeability: medium to high
+    wave: 4
+    status: stub
+    jurisdictions: [eu, be, be-flanders]
+    proficiencies: {spreadsheets: L3, documents-and-slides: L3, research-and-citation: L2}
+  - slug: people-management
+    family: People
+    summary: Feedback, coaching, performance, career growth and team health
+    anchors: [Google Project Oxygen, SFIA Learning design and development]
+    gradeability: low to medium
+    wave: 4
+    status: stub
+    proficiencies: {documents-and-slides: L3, surveys: L2}
+
+proficiencies:
+  # order: the proficiency plan's build order (planned ones first), then new candidates.
+  - slug: diagrams
+    medium: Architecture, flow and process diagrams
+    adapters: [Mermaid, Structurizr DSL or D2, PlantUML]
+    checks: Renders with a pinned CLI; node and edge sets match the spec; no overlaps; text alternative
+    status: stub
+    wave: "proficiency plan"
+    plan: planned 1st
+  - slug: web-rendering
+    medium: HTML and CSS rendered in a real browser
+    adapters: [Playwright with Chromium, axe-core, Lighthouse]
+    checks: Renders; axe rules; contrast; target sizes; Core Web Vitals budgets
+    status: stub
+    wave: "proficiency plan"
+    plan: planned 2nd
+  - slug: spreadsheets
+    medium: Workbooks and models with formulas
+    adapters: [openpyxl, LibreOffice headless]
+    checks: Recalculates without errors; outputs move with inputs; no typed numbers in calculation cells
+    status: stub
+    wave: 1
+    plan: planned 3rd
+  - slug: documents-and-slides
+    medium: Long-form documents, memos, policies and decks
+    adapters: [Markdown, pandoc, python-docx, python-pptx]
+    checks: Required sections present; links resolve; readability; tracked changes intact; slides within text limits
+    status: stub
+    wave: 2
+    plan: "planned 4th, first cut called business-documents (moved up on 15 December 2026)"
+  - slug: design-files
+    medium: Canvas design files and tokens
+    adapters: [Penpot MCP, DTCG token JSON, Figma later]
+    checks: Layer naming, token use, exported renders match
+    status: stub
+    wave: "proficiency plan"
+    plan: planned 5th
+  - slug: research-and-citation
+    medium: "Finding, checking and citing sources: law, standards, papers, market data"
+    adapters: [Web search and fetch, legal and standards databases, citation formats]
+    checks: Every claim cited; sources current and primary where possible; quotes match source
+    status: stub
+    wave: 2
+    plan: new, high
+  - slug: code-repositories
+    medium: Code in a git repository with tests and CI
+    adapters: [git, language toolchains, linters, test runners]
+    checks: Builds; tests pass; lint clean; diff touches only what it should
+    status: stub
+    wave: 2
+    plan: new, high
+  - slug: work-tracking
+    medium: Issues, boards, roadmaps and dependency plans
+    adapters: [Issue-tracker export formats, Markdown or YAML plans]
+    checks: Every item has owner, date and acceptance criteria; dependency graph has no cycles; dates consistent
+    status: stub
+    wave: 2
+    plan: new, medium
+  - slug: sql-and-warehouse
+    medium: SQL against a data warehouse
+    adapters: [DuckDB, Postgres, dbt]
+    checks: Query runs; result matches the key; row counts and joins sane; no fan-out duplicates
+    status: stub
+    wave: 1
+    plan: new, high
+  - slug: tracking-and-measurement
+    medium: Event tracking plans, experiment and attribution setup
+    adapters: [Tracking-plan YAML or JSON schema, UTM conventions, experiment config files]
+    checks: Events validate against schema; every metric traces to events; experiment config matches design
+    status: stub
+    wave: 3
+    plan: new, high
+  - slug: media-assets
+    medium: Images, video and animation for screens and ads
+    adapters: [ImageMagick, ffmpeg, SVG tools, Lottie]
+    checks: Correct sizes, formats, durations and file-size limits per platform; safe areas; captions present
+    status: stub
+    wave: 4
+    plan: new, low
+  - slug: notebooks
+    medium: Reproducible analysis notebooks and scripts
+    adapters: [Jupyter, Python (pandas, statsmodels), R]
+    checks: Runs top to bottom from clean state; seeds fixed; numbers match the key
+    status: stub
+    wave: 3
+    plan: new, high
+  - slug: case-management
+    medium: Tickets, macros, routing rules and knowledge base articles
+    adapters: [Help desk export formats, Markdown knowledge base]
+    checks: Reply follows policy; correct macro and tags; routing rules cover all categories; article accuracy
+    status: stub
+    wave: 1
+    plan: new, high
+  - slug: ledgers
+    medium: Double-entry ledgers, journals and bank feeds
+    adapters: [Plain-text accounting (Beancount or hledger), CSV bank exports, Peppol UBL invoices]
+    checks: Debits equal credits; reconciles to bank; entries match chart of accounts; period cut-off right
+    status: stub
+    wave: 1
+    plan: new, high
+  - slug: surveys
+    medium: Survey and interview instruments
+    adapters: [Survey JSON or YAML formats, interview guide templates]
+    checks: Questions neutral and single-barrelled; logic paths reachable; scales consistent
+    status: stub
+    wave: 4
+    plan: new, low
+  - slug: cloud-infrastructure
+    medium: Infrastructure as code and cloud configuration
+    adapters: [Terraform or OpenTofu, Kubernetes manifests, policy-as-code (OPA)]
+    checks: Validates and plans cleanly; policy checks pass; cost estimate within budget
+    status: stub
+    wave: 4
+    plan: new, medium
+  - slug: app-packaging-and-stores
+    medium: Mobile builds, store listings and release metadata
+    adapters: [Gradle, Xcode build tools, fastlane, store metadata files]
+    checks: Build succeeds; metadata within store limits; screenshots at required sizes; guideline checklist
+    status: stub
+    wave: 4
+    plan: new, medium
+  - slug: email-and-messaging
+    medium: Email, push and in-app messages
+    adapters: [MJML or HTML email, push payload JSON, Liquid templating]
+    checks: Renders across clients; links and personalization tokens resolve; length and frequency rules
+    status: stub
+    wave: 4
+    plan: new, medium
+  - slug: string-resources
+    medium: Translatable strings and locale files
+    adapters: [ICU MessageFormat, XLIFF, iOS string catalogs, Android strings.xml, Unicode CLDR]
+    checks: Placeholders intact; plural forms complete; length limits; glossary terms used
+    status: stub
+    wave: 4
+    plan: new, medium

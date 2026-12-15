@@ -1,0 +1,13 @@
+# Role profile: Machine learning / AI engineer. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Machine learning / AI engineer"
+function: Engineering
+stage: "Seed (AI-first) or Series A"
+core: machine-learning-engineering
+supporting:      # principles and standards only, unless a task needs more
+  statistics-and-experimentation: [principles, standards]
+  software-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  code-repositories: L3
+  notebooks: L3
+  sql-and-warehouse: L2

@@ -1,0 +1,14 @@
+# Role profile: Accessibility specialist. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Accessibility specialist"
+function: Customer experience and trust
+stage: "Series B"
+core: accessibility
+supporting:      # principles and standards only, unless a task needs more
+  design: [principles, standards]
+  quality-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  app-packaging-and-stores: L2
+  code-repositories: L2
+  design-files: L2
+  web-rendering: L3

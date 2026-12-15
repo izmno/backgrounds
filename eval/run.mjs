@@ -7,7 +7,7 @@
 //   node eval/run.mjs setup                      build images, network and proxy
 //   node eval/run.mjs probe [background]         print what a run container can see
 //   node eval/run.mjs run [options]              run the matrix
-//     --assignments designer/d1-review-form,...  default: every assignment
+//     --assignments design/d1-review-form,...  default: every assignment
 //     --repeats 3  --model z-ai/glm-5.3-flash  --reasoning medium  --parallel 4
 //     --max-turns 60  --run-budget 900  --out runs/<timestamp>
 //     --provider z-ai   OpenRouter provider every model call must use ("any" to

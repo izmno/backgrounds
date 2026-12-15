@@ -1,0 +1,14 @@
+# Role profile: Lifecycle / CRM marketer. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Lifecycle / CRM marketer"
+function: Growth and marketing
+stage: "Series A"
+core: growth-marketing
+supporting:      # principles and standards only, unless a task needs more
+  copywriting-and-content: [principles, standards]
+  statistics-and-experimentation: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  email-and-messaging: L3
+  spreadsheets: L2
+  sql-and-warehouse: L2
+  tracking-and-measurement: L3

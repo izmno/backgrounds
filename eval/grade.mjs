@@ -151,7 +151,7 @@ function hardChecks(assignment, workDir) {
     result.checks["no-network"] = { pass: hits.length === 0, details: hits.slice(0, 10) };
   }
   if (checks.includes("contrast")) {
-    const script = join(repoRoot, "backgrounds/designer/critique/checks/contrast.mjs");
+    const script = join(repoRoot, "backgrounds/design/critique/checks/contrast.mjs");
     const failures = [];
     const pairs = contrastPairs(html);
     for (const p of pairs) {
@@ -162,7 +162,7 @@ function hardChecks(assignment, workDir) {
   }
   if (checks.includes("adr-sections")) {
     const file = deliverables.find((d) => d.endsWith(".md")) ?? "ADR.md";
-    const script = join(repoRoot, "backgrounds/software-architect/critique/checks/adr-sections.mjs");
+    const script = join(repoRoot, "backgrounds/software-architecture/critique/checks/adr-sections.mjs");
     let out = "missing";
     let pass = false;
     if (existsSync(join(workDir, file))) {
@@ -235,7 +235,10 @@ function transcriptStats(runPath, background) {
 // ---------------------------------------------------------------- redaction
 
 function redactor(background) {
-  const bgDir = background ? join(repoRoot, "backgrounds", background) : null;
+  // The unit under test: a background, or a proficiency trained on its own assignments.
+  const bgDir = background
+    ? [join(repoRoot, "backgrounds", background), join(repoRoot, "proficiencies", background)].find((d) => existsSync(d)) ?? null
+    : null;
   if (!bgDir || !existsSync(bgDir)) return (t) => ({ text: t, count: 0 });
   const paths = walk(bgDir).map((p) => relative(bgDir, p));
   const escaped = paths.sort((a, b) => b.length - a.length).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));

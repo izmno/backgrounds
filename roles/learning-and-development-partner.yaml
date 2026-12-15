@@ -1,0 +1,11 @@
+# Role profile: Learning and development / people partner. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Learning and development / people partner"
+function: People
+stage: "Growth"
+core: people-management
+supporting:      # principles and standards only, unless a task needs more
+  people-operations: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L3
+  surveys: L2

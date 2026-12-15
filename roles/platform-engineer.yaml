@@ -1,0 +1,12 @@
+# Role profile: Platform / DevOps / site reliability engineer. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Platform / DevOps / site reliability engineer"
+function: Engineering
+stage: "Seed (part time), Series A"
+core: reliability-engineering
+supporting:      # principles and standards only, unless a task needs more
+  security-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  cloud-infrastructure: L3
+  code-repositories: L3
+  diagrams: L2

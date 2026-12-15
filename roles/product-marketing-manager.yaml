@@ -1,0 +1,13 @@
+# Role profile: Product marketing manager. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Product marketing manager"
+function: Growth and marketing
+stage: "Series A"
+core: marketing-strategy
+supporting:      # principles and standards only, unless a task needs more
+  product-management: [principles, standards]
+  copywriting-and-content: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L3
+  research-and-citation: L2
+  surveys: L2

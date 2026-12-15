@@ -36,34 +36,44 @@ The human stays in the loop for taste and for approving changes to a background;
 
 | # | Milestone | Done when | Status |
 |---|---|---|---|
-| M0 | Background structure | A shared folder structure exists and two backgrounds (`backgrounds/designer/`, `backgrounds/software-architect/`) have v0 foundations | Done |
+| M0 | Background structure | A shared folder structure exists and two backgrounds (`backgrounds/design/`, `backgrounds/software-architecture/`) have v0 foundations | Done |
 | M1 | Test assignments | Each background has a set of test assignments with brief, expected decisions and grading notes | Not started |
 | M2 | Agent runner | One command starts an agent with a background on an assignment and captures the work and transcript | Not started |
 | M3 | Critic grading | A critic agent grades a run against the rubric and writes a scorecard to the critique log | Not started |
 | M4 | Improvement loop | Critic findings become proposed background changes (PRs) that the human approves or rejects | Not started |
 | M5 | Measured improvement | Grades per background are tracked across versions, and an agent with a background beats the same agent without one | Not started |
-| M6 | More backgrounds | New disciplines are added using the same structure and loop | Not started |
+| M6 | More backgrounds | New disciplines are added using the same structure and loop | Started: the full catalogue (39 backgrounds, 19 proficiencies, 56 roles) exists as stubs with training loops; wave 1 is next |
 
-## Backgrounds
+## Catalogue
 
-All backgrounds live in [`backgrounds/`](backgrounds/README.md), one folder per discipline. The catalogue there lists every background, its family and its status.
+The catalogue covers what a consumer app company needs, in three kinds of unit:
 
-| Folder | Background | Status |
-|---|---|---|
-| [`backgrounds/designer/`](backgrounds/designer/README.md) | All-round designer: brand, intent, UX, UI, systems, accessibility | v0, obvious foundations filled in |
-| [`backgrounds/software-architect/`](backgrounds/software-architect/README.md) | Software architect: boundaries, trade-offs, data, reliability, security, evolution | v0, obvious foundations filled in |
+| Unit | What it is | Count | Trained? |
+|---|---|---|---|
+| [**Background**](backgrounds/README.md) | A discipline's knowledge, principles, standards and judgement: what to make and why (`financial-accounting`, `design`, `analytics`) | 39 | Yes |
+| [**Proficiency**](proficiencies/README.md) | How to work well in one medium and check your own output (`ledgers`, `spreadsheets`, `diagrams`) | 19 | Yes, mostly graded by scripts |
+| [**Role profile**](roles/README.md) | A job as a mix of disciplines: one core background, up to two supporting backgrounds, proficiencies with levels (`controller`, `product-designer`) | 56 | No: findings go back to a background or proficiency |
+
+[`catalogue.yaml`](catalogue.yaml) lists every background and proficiency; `roles/*.yaml` hold the role profiles. `node eval/catalogue.mjs check` verifies that they fit together and that every background and proficiency has its training loop. Most units are stubs: their folders, competency maps and assignment banks exist, their knowledge does not yet. They are filled in waves; see the [build order](backgrounds/README.md#build-order).
 
 ## Repository layout
 
 ```
+catalogue.yaml              every background and proficiency: family, anchors, wave, status, declared proficiencies
 backgrounds/<slug>/         one folder per background (what the agent loads)
-assignments/<slug>/<id>/    test assignments and grading notes per background (never loaded by the agent)
-competencies/<slug>.md      what each background must be able to do: goals, weighted competencies, levels
-eval/                       runner, grader and reports
-runs/<timestamp>/           committed eval summaries
+proficiencies/<slug>/       one folder per proficiency (what the agent loads)
+roles/<slug>.yaml           role profiles: manifests that combine backgrounds and proficiencies
+assignments/<slug>/<id>/    test assignments and grading notes per background or proficiency (never loaded by the agent)
+competencies/<slug>.md      what each background or proficiency must be able to do: goals, weighted competencies, levels
+eval/                       catalogue checks, skill builder, runner, grader, reports and the training loop
+runs/<timestamp>/           committed eval summaries; runs/scoreboard.jsonl logs every training iteration
 ```
 
-A background's slug is the same in `backgrounds/` and `assignments/`.
+A unit's slug is the same in `backgrounds/` or `proficiencies/`, `assignments/` and `competencies/`.
+
+## Training loop
+
+Every background and proficiency has the same loop, and `node eval/loop.mjs <slug>` runs one iteration of it: run the unit's assignments with and without the unit, grade blind, report, draft the findings, and log the score and its cost to `runs/scoreboard.jsonl`. `node eval/loop.mjs status` shows every unit's assignments and last score. Turning findings into changes to the unit is a pull request, reviewed by the maintainer; see [`eval/README.md`](eval/README.md).
 
 ## Structure
 

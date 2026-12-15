@@ -1,0 +1,13 @@
+# Role profile: Compliance officer. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Compliance officer"
+function: Legal and compliance
+stage: "Series B"
+core: regulatory-compliance
+supporting:      # principles and standards only, unless a task needs more
+  privacy-and-data-protection: [principles, standards]
+  trust-and-safety: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L2
+  research-and-citation: L3
+  spreadsheets: L2

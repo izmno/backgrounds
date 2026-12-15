@@ -1,0 +1,11 @@
+# Role profile: Creative producer (video and UGC ads). A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Creative producer (video and UGC ads)"
+function: Growth and marketing
+stage: "Series A"
+core: creative-production
+supporting:      # principles and standards only, unless a task needs more
+  growth-marketing: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  design-files: L2
+  media-assets: L3

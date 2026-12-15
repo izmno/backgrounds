@@ -1,0 +1,13 @@
+# Role profile: Advertising sales / ad operations manager. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Advertising sales / ad operations manager"
+function: Partnerships, sales and monetization
+stage: "Series B (ad-funded apps only)"
+core: pricing-and-monetization
+supporting:      # principles and standards only, unless a task needs more
+  partnerships-and-deals: [principles, standards]
+  privacy-and-data-protection: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  notebooks: L2
+  spreadsheets: L3
+  tracking-and-measurement: L2

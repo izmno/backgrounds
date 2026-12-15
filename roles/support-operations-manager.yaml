@@ -1,0 +1,13 @@
+# Role profile: Support operations and knowledge base manager. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Support operations and knowledge base manager"
+function: Customer experience and trust
+stage: "Series A"
+core: customer-support
+supporting:      # principles and standards only, unless a task needs more
+  technical-communication: [principles, standards]
+  analytics: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  case-management: L3
+  documents-and-slides: L2
+  spreadsheets: L2

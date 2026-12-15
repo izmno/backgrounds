@@ -1,0 +1,11 @@
+# Role profile: Brand and visual designer. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Brand and visual designer"
+function: Product
+stage: "Seed"
+core: design
+supporting:      # principles and standards only, unless a task needs more
+  marketing-strategy: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  design-files: L3
+  media-assets: L2

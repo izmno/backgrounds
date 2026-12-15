@@ -1,0 +1,14 @@
+# Role profile: Procurement and vendor manager. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Procurement and vendor manager"
+function: Operations and vendors
+stage: "Series B"
+core: business-operations
+supporting:      # principles and standards only, unless a task needs more
+  commercial-law: [principles, standards]
+  security-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L3
+  research-and-citation: L2
+  spreadsheets: L3
+  work-tracking: L2

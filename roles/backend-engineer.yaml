@@ -1,0 +1,13 @@
+# Role profile: Backend engineer. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Backend engineer"
+function: Engineering
+stage: "Founding"
+core: software-engineering
+supporting:      # principles and standards only, unless a task needs more
+  software-architecture: [principles, standards]
+  data-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  code-repositories: L3
+  diagrams: L2
+  sql-and-warehouse: L2
