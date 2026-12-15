@@ -1,12 +1,19 @@
 # Eval report
 
 Graded 2026-12-14T21:21:17.495Z · agent model z-ai/glm-5.3-flash (reasoning medium) · 3 repeats · checklists graded by z-ai/glm-5.3 via z-ai (reasoning medium), pairs by anthropic/claude-sonnet-5.5 (reasoning medium), $1.46
+
 ## Summary
 
 Across 12 pairs: background wins 6, baseline wins 5, ties 1. The background arm clearly won 2 of 4 assignments (won more pairs than it lost, and at least half).
 
-Read the transcripts of any assignment where the background didn't win: did the agent open the background files listed, and did it follow them?
+| Assignment | Split | Background | Baseline | Tie |
+|---|---|---|---|---|
+| designer/d1-review-form | train | 3 | 0 | 0 |
+| designer/d2-delete-account | train | 3 | 0 | 0 |
+| software-architect/a1-review-proposal | train | 0 | 2 | 1 |
+| software-architect/a2-adr-payment-events | train | 0 | 3 | 0 |
 
+Read the transcripts of any assignment where the background didn't win: did the agent open the background files listed, and did it follow them?
 
 ## designer/d1-review-form
 

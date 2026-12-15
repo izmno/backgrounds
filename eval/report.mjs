@@ -25,6 +25,12 @@ const notesKind = (assignment) => {
   return kinds;
 };
 
+// The assignment's split (train | validation | test) from its meta.yaml, if any.
+const splitOf = (assignment) => {
+  const f = join(new URL("..", import.meta.url).pathname, "assignments", assignment, "meta.yaml");
+  return existsSync(f) ? (readFileSync(f, "utf8").match(/^split:\s*(\w+)/m)?.[1] ?? "unknown") : "unknown";
+};
+
 const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : NaN);
 const pct = (x) => (Number.isNaN(x) ? "–" : `${Math.round(x * 100)}%`);
 const num = (x, d = 1) => (Number.isNaN(x) ? "–" : x.toFixed(d));
@@ -48,9 +54,10 @@ for (const assignment of Object.keys(g.assignments)) {
   const pairs = g.pairs.filter((p) => p.assignment === assignment);
   const wins = { background: 0, baseline: 0, tie: 0, error: 0 };
   for (const p of pairs) wins[p.winner]++;
-  summary.push({ assignment, wins, n: pairs.length });
+  const split = splitOf(assignment);
+  summary.push({ assignment, split, wins, n: pairs.length });
 
-  lines.push(`## ${assignment}`, "");
+  lines.push(`## ${assignment}${split !== "train" ? ` (${split})` : ""}`, "");
   if (pairs.length) {
     lines.push(`**Blind pairwise:** background wins ${wins.background}, baseline wins ${wins.baseline}, ties ${wins.tie}${wins.error ? `, errors ${wins.error}` : ""} (of ${pairs.length}; each pair judged in both orders, a flip is a tie).`, "");
   }
@@ -92,11 +99,17 @@ for (const assignment of Object.keys(g.assignments)) {
   lines.push("");
 }
 
-const total = summary.reduce((s, x) => ({ bg: s.bg + x.wins.background, base: s.base + x.wins.baseline, tie: s.tie + x.wins.tie, n: s.n + x.n }), { bg: 0, base: 0, tie: 0, n: 0 });
-const verdict = summary.filter((s) => s.n && s.wins.background > s.wins.baseline && s.wins.background >= s.n / 2).length;
-lines.splice(3, 0,
+const tally = (xs) => xs.reduce((s, x) => ({ bg: s.bg + x.wins.background, base: s.base + x.wins.baseline, tie: s.tie + x.wins.tie, n: s.n + x.n }), { bg: 0, base: 0, tie: 0, n: 0 });
+const total = tally(summary);
+const bySplit = [...new Set(summary.map((x) => x.split))].sort().map((sp) => ({ sp, t: tally(summary.filter((x) => x.split === sp)) }));
+const won = (s) => s.n && s.wins.background > s.wins.baseline && s.wins.background >= s.n / 2;
+const verdict = summary.filter(won).length;
+lines.splice(4, 0,
   "## Summary", "",
   `Across ${total.n} pairs: background wins ${total.bg}, baseline wins ${total.base}, ties ${total.tie}. The background arm clearly won ${verdict} of ${summary.length} assignments (won more pairs than it lost, and at least half).`, "",
+  ...(bySplit.length > 1 ? [bySplit.map(({ sp, t }) => `${sp}: background ${t.bg}, baseline ${t.base}, ties ${t.tie} (of ${t.n})`).join(" · ") + ". Validation assignments were not used to tune the backgrounds.", ""] : []),
+  "| Assignment | Split | Background | Baseline | Tie |", "|---|---|---|---|---|",
+  ...summary.map((x) => `| ${x.assignment} | ${x.split} | ${x.wins.background} | ${x.wins.baseline} | ${x.wins.tie}${x.wins.error ? ` (+${x.wins.error} error)` : ""} |`), "",
   "Read the transcripts of any assignment where the background didn't win: did the agent open the background files listed, and did it follow them?", "");
 
 writeFileSync(join(runDir, `report${suffix}.md`), lines.join("\n"));
