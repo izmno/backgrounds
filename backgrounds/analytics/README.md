@@ -1,40 +1,41 @@
 # Analytics background
 
-Metric definitions, funnels, cohorts, retention and dashboards that tell the truth.
+Turning product data into numbers people can trust and act on: metric definitions, funnels, cohorts and retention, dashboards and weekly reports. The job is deciding what a number means before computing it, then making sure it still means that when someone reads it: who is counted, over what window, with what caveats, and whether the comparison being drawn is fair.
 
-**Status: stub.** The folders and the training loop exist; the knowledge does not yet. Build order: wave 1. Do not rely on this background for real work until it reaches v0.
+**Status: v0.** First researched content, written for the shared model company (a consumer meal-planning app on iOS, Android and the web, with a freemium subscription). Product analytics and BI, not causal inference: experiment design and forecasting belong to `statistics-and-experimentation`.
 
 ## Scope
 
 - **Core background for:** [Product / data analyst](../../roles/data-analyst.yaml).
-- **Supporting background for:** [Chief of staff / business operations](../../roles/chief-of-staff.yaml), [Data scientist](../../roles/data-scientist.yaml), [Growth marketer / paid acquisition](../../roles/growth-marketer.yaml), [Product manager](../../roles/product-manager.yaml), [Support operations and knowledge base manager](../../roles/support-operations-manager.yaml). Those roles load only `principles/` and `standards/` by default.
-- **Proficiencies it declares:** `sql-and-warehouse` (L3), `spreadsheets` (L2), `tracking-and-measurement` (L2). See [`proficiencies/`](../../proficiencies/README.md).
-- **Gradeability:** high.
+- **Supporting background for:** chief of staff, product manager, data scientist, growth marketer, support operations manager: they load `principles/` and `standards/`.
+- **Proficiencies it declares:** `sql-and-warehouse` (L3), `spreadsheets` (L2), `tracking-and-measurement` (L2). The proficiencies own query mechanics and tracking plans; this background owns what to measure and how to read it.
 
-## Research anchors
+## What is where
 
-The canon this background starts from. Summarise and link; never copy.
-
-- SFIA Business intelligence
-- O*NET 15-2051.01
+| Need | File |
+|---|---|
+| Defining a metric | [`system/metric-definitions.md`](system/metric-definitions.md) |
+| Funnels, cohorts, retention | [`system/funnels-and-retention.md`](system/funnels-and-retention.md) |
+| Charts, dashboards, reports | [`system/charts-and-reports.md`](system/charts-and-reports.md) |
+| When a "why" question needs more than analytics | [`system/comparisons-and-causes.md`](system/comparisons-and-causes.md) |
+| The model company's metrics and events | [`product/metrics-and-events.md`](product/metrics-and-events.md) |
+| Consent, tracking limits | [`standards/README.md`](standards/README.md) |
 
 ## How agents load this
 
 | Role | Reads | Produces | Must not |
 |---|---|---|---|
-| Strategist | `product/`, `brand/`, `principles/`, `references/` | The brief in `briefs/` | Produce the deliverable before the brief is clear |
-| Builder | The brief, `system/`, `standards/`, `principles/anti-patterns.md` | The deliverable, with a decision note | Skip the rationale |
-| Critic | The brief, `critique/rubric.md`, `principles/`, `standards/`, check output | Check failures, scores with evidence, at most 5 fixes | Edit the work or invent rules |
-| Human (maintainer) | Critic summaries | Choices, rejections with reasons, new rules | Fix what the builder should fix |
+| Strategist | The question, `product/`, `principles/` | The decision the number serves; metric definition; comparison | Start querying before the question is a decision |
+| Builder | `system/`, `standards/`, `principles/anti-patterns.md` | Queries, numbers, charts, a short write-up with caveats | Report a number without its definition and population |
+| Critic | `critique/rubric.md`, `principles/`, check output | Reproduction of key numbers, scores with evidence, at most 5 fixes | Recompute everything from scratch instead of checking |
+| Human | Critic summaries | Metric definitions approved, decisions | Fix queries the builder should fix |
 
 ## Which file wins in a conflict
 
-1. `standards/` hard requirements (law, mandatory standards) are gates: never overridden.
-2. `principles/anti-patterns.md`: explicit rejections.
-3. The brief's constraints for this task.
-4. `brand/`: how this discipline's work should feel and sound here.
-5. `principles/principles.md`: general trade-off rules.
-6. `system/`: reusable building blocks, reused unless the brief justifies otherwise.
+1. `standards/` (consent and privacy law) are gates.
+2. `principles/anti-patterns.md`.
+3. Approved metric definitions in `product/metrics-and-events.md`.
+4. The brief.
+5. `principles/principles.md`.
+6. `system/` patterns.
 7. `references/` and general knowledge.
-
-If a conflict cannot be resolved with these files, ask the human; do not invent a rule.

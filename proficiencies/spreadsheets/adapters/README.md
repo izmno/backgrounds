@@ -1,3 +1,5 @@
 # Adapters
 
-One file per tool: syntax notes, the version it was tested on, and known quirks. Candidates: openpyxl, LibreOffice headless. None written yet.
+| Adapter | Status |
+|---|---|
+| [openpyxl and LibreOffice headless](openpyxl-and-libreoffice.md) | written; not yet in the eval image |

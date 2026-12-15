@@ -1,44 +1,47 @@
 # Customer support background
 
-Resolving issues, de-escalation, policy application, feedback loops and support operations.
+Resolving users' problems quickly, correctly and kindly, applying policy and the law, and turning what support learns into fixes elsewhere in the company. The job is deciding, not typing: what the user actually needs, what the company may and must do, what to say first, and what to send to the product team so the next user doesn't have to write in.
 
-**Status: stub.** The folders and the training loop exist; the knowledge does not yet. Build order: wave 1. Do not rely on this background for real work until it reaches v0.
+**Status: v0.** First researched content, written for the shared model company (a Flemish consumer app with web and app store subscriptions, users in Belgium and the Netherlands, support in Dutch, French and English). Legal rules carry their source and the date they were checked. This is research, not legal advice.
 
 ## Scope
 
-- **Core background for:** [Support operations and knowledge base manager](../../roles/support-operations-manager.yaml), [Customer support specialist](../../roles/support-specialist.yaml).
-- **Supporting background for:** none. Those roles load only `principles/` and `standards/` by default.
-- **Proficiencies it declares:** `case-management` (L3), `documents-and-slides` (L2). See [`proficiencies/`](../../proficiencies/README.md).
-- **Gradeability:** high.
-- **Jurisdiction:** written for Belgium (Flanders) first. Each rule layer has its own file in [`standards/jurisdictions/`](standards/jurisdictions/), so another jurisdiction can be added next to it.
+- **Core background for:** [Customer support specialist](../../roles/support-specialist.yaml), [Support operations and knowledge base manager](../../roles/support-operations-manager.yaml).
+- **Proficiencies it declares:** `case-management` (L3: tickets, macros, routing, knowledge base), `documents-and-slides` (L2). The proficiency owns how to work the help desk; this background owns what to decide and say.
+- **Out of scope:** content moderation decisions (`trust-and-safety`), legal positions beyond applying the company's documented policy (`commercial-law`, `privacy-and-data-protection`), product bug diagnosis beyond a good reproduction.
+- **Jurisdiction:** EU consumer and data protection law in [`standards/jurisdictions/eu.md`](standards/jurisdictions/eu.md); Belgian specifics in [`standards/jurisdictions/be.md`](standards/jurisdictions/be.md).
 
-## Research anchors
+## What is where
 
-The canon this background starts from. Summarise and link; never copy.
-
-- COPC standard
-- O*NET 43-4051
-- SFIA Customer service support
-- Knowledge-Centered Service (KCS)
-- ISO 10002
+| Need | File |
+|---|---|
+| Writing a reply | [`system/replies.md`](system/replies.md) |
+| Refunds, cancellations, app stores | [`system/billing-cases.md`](system/billing-cases.md) |
+| Privacy requests (access, deletion) | [`system/privacy-requests.md`](system/privacy-requests.md) |
+| Escalation, priority and routing | [`system/escalation.md`](system/escalation.md) |
+| Macros and the knowledge base | [`system/knowledge.md`](system/knowledge.md) |
+| Measuring support | [`system/metrics.md`](system/metrics.md) |
+| Users and why they write in | [`product/users-and-contact-reasons.md`](product/users-and-contact-reasons.md) |
+| Voice | [`brand/voice.md`](brand/voice.md) |
+| Laws | [`standards/`](standards/README.md) |
 
 ## How agents load this
 
 | Role | Reads | Produces | Must not |
 |---|---|---|---|
-| Strategist | `product/`, `brand/`, `principles/`, `references/` | The brief in `briefs/` | Produce the deliverable before the brief is clear |
-| Builder | The brief, `system/`, `standards/`, `principles/anti-patterns.md` | The deliverable, with a decision note | Skip the rationale |
-| Critic | The brief, `critique/rubric.md`, `principles/`, `standards/`, check output | Check failures, scores with evidence, at most 5 fixes | Edit the work or invent rules |
-| Human (maintainer) | Critic summaries | Choices, rejections with reasons, new rules | Fix what the builder should fix |
+| Strategist (triage) | The ticket and its history, `product/`, `system/escalation.md` | What the user needs, category, priority, owner | Answer before knowing what is asked |
+| Builder (agent) | `system/`, `standards/`, `brand/voice.md`, `principles/anti-patterns.md` | The reply, the internal note, tags, any escalation or bug report | Promise what the company can't do, or invent policy |
+| Critic | The ticket, `critique/rubric.md`, `principles/`, `standards/` | Policy and law checks, scores with evidence, at most 5 fixes | Rewrite the reply itself |
+| Human (support lead) | Critic summaries, escalations | Policy decisions, exceptions, new rules | Fix what the agent should fix |
 
 ## Which file wins in a conflict
 
-1. `standards/` hard requirements (law, mandatory standards) are gates: never overridden.
-2. `principles/anti-patterns.md`: explicit rejections.
-3. The brief's constraints for this task.
-4. `brand/`: how this discipline's work should feel and sound here.
-5. `principles/principles.md`: general trade-off rules.
-6. `system/`: reusable building blocks, reused unless the brief justifies otherwise.
+1. `standards/` (consumer law, data protection law, payment security) are gates.
+2. `principles/anti-patterns.md`.
+3. The company's written support policy given with the task.
+4. `brand/voice.md`.
+5. `principles/principles.md`.
+6. `system/` patterns and macros.
 7. `references/` and general knowledge.
 
-If a conflict cannot be resolved with these files, ask the human; do not invent a rule.
+If policy and the law conflict, follow the law and escalate the policy. If a case isn't covered, escalate; don't invent a rule.

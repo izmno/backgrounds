@@ -83,7 +83,7 @@ Legal, tax, finance and people backgrounds are written for **Belgium (Flanders)*
 | Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
 |---|---|---|---|---|---|---|---|
 | [`data-engineering`](data-engineering/README.md) | Data modelling, pipelines, data quality, governance and lineage | 1 | 2 | high | 4 | stub | 0 |
-| [`analytics`](analytics/README.md) | Metric definitions, funnels, cohorts, retention and dashboards that tell the truth | 1 | 5 | high | 1 | stub | 0 |
+| [`analytics`](analytics/README.md) | Metric definitions, funnels, cohorts, retention and dashboards that tell the truth | 1 | 5 | high | 1 | v0 | 3 |
 | [`statistics-and-experimentation`](statistics-and-experimentation/README.md) | Experiment design, power, causal inference, forecasting and avoiding false wins | 1 | 5 | high | 3 | stub | 0 |
 
 ### Security and IT
@@ -110,7 +110,7 @@ Legal, tax, finance and people backgrounds are written for **Belgium (Flanders)*
 
 | Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
 |---|---|---|---|---|---|---|---|
-| [`customer-support`](customer-support/README.md) | Resolving issues, de-escalation, policy application, feedback loops and support operations | 2 | 0 | high | 1 | stub | 0 |
+| [`customer-support`](customer-support/README.md) | Resolving issues, de-escalation, policy application, feedback loops and support operations | 2 | 0 | high | 1 | v0 | 3 |
 | [`trust-and-safety`](trust-and-safety/README.md) | Content and conduct policy, moderation, fraud and abuse, transparency reporting | 1 | 2 | medium to high | 3 | stub | 0 |
 | [`localization`](localization/README.md) | Translation quality, cultural adaptation and internationalization rules | 1 | 1 | high | 4 | stub | 0 |
 | [`accessibility`](accessibility/README.md) | Disability and assistive technology, conformance testing and remediation | 1 | 4 | high | 4 | stub | 0 |
@@ -119,7 +119,7 @@ Legal, tax, finance and people backgrounds are written for **Belgium (Flanders)*
 
 | Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
 |---|---|---|---|---|---|---|---|
-| [`financial-accounting`](financial-accounting/README.md) | Bookkeeping, close, revenue recognition, financial statements and internal controls, Belgian GAAP first | 2 | 3 | high | 1 | stub | 0 |
+| [`financial-accounting`](financial-accounting/README.md) | Bookkeeping, close, revenue recognition, financial statements and internal controls, Belgian GAAP first | 2 | 3 | high | 1 | v0 | 3 |
 | [`financial-planning-and-analysis`](financial-planning-and-analysis/README.md) | Budgets, forecasts, runway, unit economics and scenario modelling | 1 | 4 | high | 3 | stub | 0 |
 | [`tax`](tax/README.md) | Indirect tax on digital sales, corporate tax, payroll tax and credits | 1 | 1 | medium to high | 4 | stub | 0 |
 

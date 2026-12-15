@@ -147,7 +147,7 @@ backgrounds:
     anchors: [SFIA Business intelligence, O*NET 15-2051.01]
     gradeability: high
     wave: 1
-    status: stub
+    status: v0
     proficiencies: {sql-and-warehouse: L3, spreadsheets: L2, tracking-and-measurement: L2}
   - slug: statistics-and-experimentation
     family: Data
@@ -249,7 +249,7 @@ backgrounds:
     anchors: [COPC standard, O*NET 43-4051, SFIA Customer service support, Knowledge-Centered Service (KCS), ISO 10002]
     gradeability: high
     wave: 1
-    status: stub
+    status: v0
     jurisdictions: [eu, be]
     proficiencies: {case-management: L3, documents-and-slides: L2}
   - slug: trust-and-safety
@@ -286,7 +286,7 @@ backgrounds:
     anchors: [Belgian Code of Companies and Associations, Royal Decree of 29 April 2019 (accounting), Belgian minimum standard chart of accounts, IFRS 15 (reference for subscription revenue), O*NET 13-2011]
     gradeability: high
     wave: 1
-    status: stub
+    status: v0
     jurisdictions: [eu, be]
     proficiencies: {ledgers: L3, spreadsheets: L3}
   - slug: financial-planning-and-analysis
@@ -384,7 +384,7 @@ proficiencies:
     medium: Workbooks and models with formulas
     adapters: [openpyxl, LibreOffice headless]
     checks: Recalculates without errors; outputs move with inputs; no typed numbers in calculation cells
-    status: stub
+    status: v0
     wave: 1
     plan: planned 3rd
   - slug: documents-and-slides
@@ -426,7 +426,7 @@ proficiencies:
     medium: SQL against a data warehouse
     adapters: [DuckDB, Postgres, dbt]
     checks: Query runs; result matches the key; row counts and joins sane; no fan-out duplicates
-    status: stub
+    status: v0
     wave: 1
     plan: new, high
   - slug: tracking-and-measurement
@@ -454,14 +454,14 @@ proficiencies:
     medium: Tickets, macros, routing rules and knowledge base articles
     adapters: [Help desk export formats, Markdown knowledge base]
     checks: Reply follows policy; correct macro and tags; routing rules cover all categories; article accuracy
-    status: stub
+    status: v0
     wave: 1
     plan: new, high
   - slug: ledgers
     medium: Double-entry ledgers, journals and bank feeds
     adapters: [Plain-text accounting (Beancount or hledger), CSV bank exports, Peppol UBL invoices]
     checks: Debits equal credits; reconciles to bank; entries match chart of accounts; period cut-off right
-    status: stub
+    status: v0
     wave: 1
     plan: new, high
   - slug: surveys
