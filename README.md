@@ -36,7 +36,7 @@ The human stays in the loop for taste and for approving changes to a background;
 
 | # | Milestone | Done when | Status |
 |---|---|---|---|
-| M0 | Background structure | A shared folder structure exists and two backgrounds (`designer/`, `software-architect/`) have v0 foundations | Done |
+| M0 | Background structure | A shared folder structure exists and two backgrounds (`backgrounds/designer/`, `backgrounds/software-architect/`) have v0 foundations | Done |
 | M1 | Test assignments | Each background has a set of test assignments with brief, expected decisions and grading notes | Not started |
 | M2 | Agent runner | One command starts an agent with a background on an assignment and captures the work and transcript | Not started |
 | M3 | Critic grading | A critic agent grades a run against the rubric and writes a scorecard to the critique log | Not started |
@@ -46,17 +46,30 @@ The human stays in the loop for taste and for approving changes to a background;
 
 ## Backgrounds
 
+All backgrounds live in [`backgrounds/`](backgrounds/README.md), one folder per discipline. The catalogue there lists every background, its family and its status.
+
 | Folder | Background | Status |
 |---|---|---|
-| [`designer/`](designer/README.md) | All-round designer: brand, intent, UX, UI, systems, accessibility | v0, obvious foundations filled in |
-| [`software-architect/`](software-architect/README.md) | Software architect: boundaries, trade-offs, data, reliability, security, evolution | v0, obvious foundations filled in |
+| [`backgrounds/designer/`](backgrounds/designer/README.md) | All-round designer: brand, intent, UX, UI, systems, accessibility | v0, obvious foundations filled in |
+| [`backgrounds/software-architect/`](backgrounds/software-architect/README.md) | Software architect: boundaries, trade-offs, data, reliability, security, evolution | v0, obvious foundations filled in |
+
+## Repository layout
+
+```
+backgrounds/<slug>/         one folder per background (what the agent loads)
+assignments/<slug>/<id>/    test assignments and grading notes per background (never loaded by the agent)
+eval/                       runner, grader and reports
+runs/<timestamp>/           committed eval summaries
+```
+
+A background's slug is the same in `backgrounds/` and `assignments/`.
 
 ## Structure
 
 Every background uses the same structure. It started as a "design brain" for a designer agent and was generalised so it fits any discipline:
 
 ```
-<background>/
+backgrounds/<slug>/
   README.md                 how agents load this; roles; which file wins in a conflict
   brand/                    what this discipline's work should feel and sound like: positioning, voice, expression
   principles/

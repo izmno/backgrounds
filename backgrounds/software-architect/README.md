@@ -2,7 +2,7 @@
 
 The durable architecture decisions, principles, rules, system knowledge, standards and review criteria a software architect agent needs. Like design, architecture is deciding: which quality attributes matter most, where boundaries go, which trade-off to accept, what to defer, and why.
 
-This background uses the same structure as `designer/`, so the structure itself can be evaluated across disciplines. v0: obvious foundations are filled in. Organisation-specific files (`brand/`, `product/`) are generic defaults or TODO.
+This background uses the same structure as [`designer/`](../designer/README.md), so the structure itself can be evaluated across disciplines. v0: obvious foundations are filled in. Organisation-specific files (`brand/`, `product/`) are generic defaults or TODO.
 
 ## How agents load this
 
