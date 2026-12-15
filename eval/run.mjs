@@ -12,12 +12,16 @@
 //     --max-turns 60  --run-budget 900  --out runs/<timestamp>
 //     --provider z-ai   OpenRouter provider every model call must use ("any" to
 //                       let OpenRouter route); default z-ai for z-ai/ models
+//     --stale-timeout 300  seconds Hermes waits on a silent stream before it
+//                       kills the call (Hermes's own default is 60)
+//     --resume runs/<timestamp>  finish an interrupted or partly failed batch:
+//                       keep runs that exited 0, redo the rest, same settings
 //   node eval/run.mjs teardown                   stop the proxy, remove the network
 //
 // Needs OPENROUTER_API_KEY for `run`, from the environment or the repo's .env.
 
 import { execFileSync, spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -70,7 +74,7 @@ function buildSkill(background) {
   return join(evalDir, ".build", "skills", background);
 }
 
-function containerArgs({ work, out, skill, name, runBudget, orProvider }) {
+function containerArgs({ work, out, skill, name, runBudget, orProvider, staleTimeout }) {
   const args = [
     "run", "--rm", "--init", "--name", name,
     "--network", NET,
@@ -80,6 +84,9 @@ function containerArgs({ work, out, skill, name, runBudget, orProvider }) {
     "-e", "OPENROUTER_API_KEY",
     ...(runBudget ? ["-e", `RUN_BUDGET_SECONDS=${runBudget}`] : []),
     ...(orProvider ? ["-e", `OPENROUTER_PROVIDER=${orProvider}`] : []),
+    // Some providers send nothing while the model reasons at length; Hermes kills a stream
+    // that is silent for this long and gives up after a few such attempts.
+    ...(staleTimeout ? ["-e", `HERMES_STREAM_STALE_TIMEOUT=${staleTimeout}`] : []),
     "--memory", "4g", "--cpus", "2", "--pids-limit", "512",
     "-v", `${work}:/work`, "-v", `${out}:/out`,
   ];
@@ -137,7 +144,7 @@ function runOne(job) {
     const skill = arm === "background" ? join(outRoot, ".skills", background) : null;
     const name = `bg-eval-${process.pid}-${assignment.replace(/[^a-z0-9]/g, "-")}-${arm}-${rep}`;
     const args = [
-      ...containerArgs({ work, out, skill, name, runBudget: opts.runBudget, orProvider: opts.orProvider }),
+      ...containerArgs({ work, out, skill, name, runBudget: opts.runBudget, orProvider: opts.orProvider, staleTimeout: opts.staleTimeout }),
       "--provider", "openrouter", "--model", opts.model, "--reasoning", opts.reasoning,
       "--max-turns", String(opts.maxTurns),
     ];
@@ -149,7 +156,7 @@ function runOne(job) {
     child.stderr.on("data", (d) => { stderr += d; });
     child.on("close", (code) => {
       const meta = {
-        assignment, arm, rep, provider: "openrouter", openrouterProvider: opts.orProvider ?? "any",
+        assignment, arm, rep, provider: "openrouter", openrouterProvider: opts.orProvider ?? "any", staleTimeout: opts.staleTimeout,
         model: opts.model, reasoning: opts.reasoning, exitCode: code,
         durationSec: Math.round((Date.now() - started) / 1000),
         background: arm === "background" ? { name: background, ...gitInfo(`backgrounds/${background}`) } : null,
@@ -174,6 +181,11 @@ async function run(opts) {
     console.error(`Proxy ${PROXY} is not running: run \`node eval/run.mjs setup\` first.`);
     process.exit(2);
   }
+  // --resume reuses the batch's recorded settings and keeps every run that exited 0.
+  const resumeRoot = opts.resume ? resolve(String(opts.resume)) : null;
+  const saved = resumeRoot && existsSync(join(resumeRoot, "batch.json")) ? JSON.parse(readFileSync(join(resumeRoot, "batch.json"), "utf8")) : null;
+  if (resumeRoot && !existsSync(resumeRoot)) { console.error(`--resume: ${resumeRoot} not found`); process.exit(2); }
+  if (saved) opts = { ...opts, ...saved.opts };
   const assignments = opts.assignments ? String(opts.assignments).split(",") : listAssignments();
   if (!assignments.length) {
     console.error("No assignments found under assignments/<background>/<id>/assignment.md");
@@ -184,6 +196,7 @@ async function run(opts) {
     reasoning: opts.reasoning ?? "medium",
     maxTurns: Number(opts["max-turns"] ?? 60),
     runBudget: Number(opts["run-budget"] ?? 900),
+    staleTimeout: Number(opts["stale-timeout"] ?? 300),
   };
   // Open-weights models are served by many OpenRouter providers at different
   // quantizations; pin one so every call in the batch hits the same deployment.
@@ -193,19 +206,32 @@ async function run(opts) {
   const repeats = Number(opts.repeats ?? 3);
   const parallel = Number(opts.parallel ?? 4);
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-  const outRoot = resolve(opts.out ?? join(repoRoot, "runs", stamp));
+  const outRoot = resumeRoot ?? resolve(opts.out ?? join(repoRoot, "runs", stamp));
+  mkdirSync(outRoot, { recursive: true });
+  if (!saved) writeFileSync(join(outRoot, "batch.json"), JSON.stringify({ opts: { ...opts, resume: undefined, _: undefined } }, null, 2));
 
-  // Snapshot each background's skill once, so every run in this batch uses the same one.
+  // Snapshot each background's skill once, so every run in this batch uses the same one
+  // (a resumed batch keeps its snapshot).
   for (const bg of new Set(assignments.map((a) => a.split("/")[0]))) {
+    if (resumeRoot && existsSync(join(outRoot, ".skills", bg, "SKILL.md"))) continue;
     sh("node", [join(evalDir, "build-skill.mjs"), bg, join(outRoot, ".skills")]);
   }
 
-  const jobs = assignments.flatMap((assignment) =>
+  const all = assignments.flatMap((assignment) =>
     ["baseline", "background"].flatMap((arm) =>
       Array.from({ length: repeats }, (_, i) => ({ assignment, arm, rep: i + 1, outRoot, opts: cfg }))));
+  const dirOf = (j) => join(outRoot, j.assignment.replace("/", "__"), j.arm, `r${j.rep}`);
+  const metaOf = (j) => { try { return JSON.parse(readFileSync(join(dirOf(j), "meta.json"), "utf8")); } catch { return null; } };
+  const results = [];
+  const jobs = [];
+  for (const j of all) {
+    const m = resumeRoot ? metaOf(j) : null;
+    if (m?.exitCode === 0) results.push(m);
+    else { if (resumeRoot) rmSync(dirOf(j), { recursive: true, force: true }); jobs.push(j); }
+  }
+  if (resumeRoot) console.log(`Resuming ${relative(repoRoot, outRoot)}: keeping ${results.length} finished runs.`);
   console.log(`${jobs.length} runs -> ${relative(repoRoot, outRoot)} (model ${cfg.model} via ${cfg.orProvider ?? "any provider"}, reasoning ${cfg.reasoning}, ${parallel} in parallel)`);
 
-  const results = [];
   const queue = [...jobs];
   await Promise.all(Array.from({ length: parallel }, async () => {
     while (queue.length) results.push(await runOne(queue.shift()));
