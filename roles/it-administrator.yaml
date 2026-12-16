@@ -1,0 +1,12 @@
+# Role profile: IT and workplace systems administrator. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "IT and workplace systems administrator"
+function: Security and IT
+stage: "Series A"
+core: it-and-business-systems
+supporting:      # principles and standards only, unless a task needs more
+  security-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  cloud-infrastructure: L3
+  spreadsheets: L2
+  work-tracking: L2

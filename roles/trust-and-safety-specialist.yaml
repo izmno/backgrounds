@@ -1,0 +1,13 @@
+# Role profile: Trust and safety specialist. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Trust and safety specialist"
+function: Customer experience and trust
+stage: "Series A"
+core: trust-and-safety
+supporting:      # principles and standards only, unless a task needs more
+  regulatory-compliance: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  case-management: L3
+  research-and-citation: L2
+  spreadsheets: L2
+  sql-and-warehouse: L2

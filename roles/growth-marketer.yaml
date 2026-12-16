@@ -1,0 +1,15 @@
+# Role profile: Growth marketer / paid acquisition. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Growth marketer / paid acquisition"
+function: Growth and marketing
+stage: "Seed"
+core: growth-marketing
+supporting:      # principles and standards only, unless a task needs more
+  analytics: [principles, standards]
+  creative-production: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  email-and-messaging: L3
+  media-assets: L2
+  spreadsheets: L2
+  sql-and-warehouse: L2
+  tracking-and-measurement: L3

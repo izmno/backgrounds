@@ -1,5 +1,17 @@
 # Eval: does a background make a difference?
 
+Tooling for the catalogue and its training loop:
+
+| Script | What it does |
+|---|---|
+| `catalogue.mjs` | Checks `catalogue.yaml` and `roles/` against the folders, scaffolds missing units, regenerates the catalogue tables |
+| `build-skill.mjs` | Packages a background, a proficiency or a role as a skill |
+| `run.mjs` | Runs assignments in throwaway containers, with and without the unit |
+| `grade.mjs` | Grades a batch blind: hard checks, checklist per run, pairwise per repeat |
+| `report.mjs` | Renders a graded batch as `report.md` |
+| `loop.mjs` | One training iteration for one unit: run, grade, report, findings, scoreboard |
+| `archive.mjs` | Packs a batch for inspection |
+
 Runs every test assignment in `assignments/` twice: in a plain Hermes agent (**baseline**) and in the same agent with the background loaded as a skill (**background**). A grader then compares the two blind.
 
 ## Requirements
@@ -13,18 +25,34 @@ Runs every test assignment in `assignments/` twice: in a plain Hermes agent (**b
   ```
 - An OpenRouter key in `OPENROUTER_API_KEY`, in the environment or in the repo's `.env` (gitignored). The agents (inside the containers) and the grader both use it, and runs and grading bill to it. It reaches the containers by name, never on a command line.
 
+## The training loop
+
+```sh
+node eval/catalogue.mjs check                # everything resolves; every unit has its loop files
+node eval/loop.mjs status                    # assignments per split and last score, per unit
+node eval/loop.mjs financial-accounting --dry-run   # what an iteration would run, and its estimated cost
+node eval/loop.mjs financial-accounting      # run train items in both arms, grade, report, findings, scoreboard
+node eval/loop.mjs financial-accounting --split validation   # measure a change on items never used to write it
+```
+
+An iteration writes `runs/<timestamp>-<unit>/` with the usual `runs.json`, `grades.json` and `report.md`, plus `findings.md`: every planted flaw or expectation the unit's arm missed, grouped by competency, with the grader's evidence. It appends one line to `runs/scoreboard.jsonl` with the unit's git tree, the pairwise result, recall per arm and the cost of agents and grader. Comparing lines for the same unit and split over time is how improvement, and what it cost, is measured. `--model`, `--grader`, `--pair-model`, `--repeats` and `--parallel` pass through to `run.mjs` and `grade.mjs`.
+
+What is automated today: running, grading, reporting, drafting findings and logging scores. What is still a person's job: tracing each finding to its root cause and changing the unit in a pull request. A patch proposer, validation gate and assignment generator are the next steps of the [training plan](../README.md#vision).
+
+A unit with no assignments is wired but has nothing to run; the loop says so. Role profiles have no loop: `build-skill.mjs <role>` builds a role's skill for real work or for an assignment, and findings go to the role's backgrounds and proficiencies.
+
 ## Run it
 
 ```sh
 node eval/run.mjs setup                  # eval image, internal network, egress proxy
-node eval/run.mjs probe designer         # background slug from backgrounds/; check what a run container can see and reach
+node eval/run.mjs probe design           # a background or proficiency slug; check what a run container can see and reach
 node eval/run.mjs run --repeats 3        # all assignments x 2 arms x 3 repeats
 node eval/grade.mjs runs/<timestamp>     # hard checks, assessments, blind pairwise
 node eval/report.mjs runs/<timestamp>    # runs/<timestamp>/report.md
 node eval/archive.mjs runs/<timestamp>   # everything in runs/<timestamp>.tar.gz
 ```
 
-`run` options: `--assignments designer/d1-review-form,...`, `--model` (default `z-ai/glm-5.3-flash`), `--reasoning` (default `medium`), `--parallel` (default 4), `--max-turns`, `--run-budget` (seconds), `--provider` (OpenRouter provider every agent call must use, default `z-ai` for `z-ai/` models, `any` to let OpenRouter route; recorded in each run's `meta.json`), `--stale-timeout` (seconds Hermes waits on a silent stream before it kills the call, default 300; Hermes's own default of 60 killed long designer runs when the provider was slow), `--resume runs/<timestamp>` (finish an interrupted or partly failed batch with its recorded settings: runs that exited 0 are kept, the rest are redone). `grade` options: `--model` (checklist grader, default `z-ai/glm-5.3`), `--effort` (reasoning, default `medium`), `--skip-llm` (hard checks only, no API calls), `--retry-errors` (keep the successful grader results in an existing `grades.json` and redo only the failed calls), `--provider` (OpenRouter provider to pin, default `z-ai` for `z-ai/` models, `any` to let OpenRouter route), `--pair-model` (default `anthropic/claude-sonnet-5.5`) and `--pair-provider` (the grader for the pairwise comparisons), `--reuse-from grades-<label>.json` (keep that grading's successful results where it used the same grader for the role, e.g. its checklists), `--name <label>` (write `grades-<label>.json` and `grading-<label>/`, so a second grader can grade the same batch; `report.mjs` takes the same `--name`).
+`run` options: `--assignments design/d1-review-form,...`, `--model` (default `z-ai/glm-5.3-flash`), `--reasoning` (default `medium`), `--parallel` (default 4), `--max-turns`, `--run-budget` (seconds), `--provider` (OpenRouter provider every agent call must use, default `z-ai` for `z-ai/` models, `any` to let OpenRouter route; recorded in each run's `meta.json`), `--stale-timeout` (seconds Hermes waits on a silent stream before it kills the call, default 300; Hermes's own default of 60 killed long design runs when the provider was slow), `--resume runs/<timestamp>` (finish an interrupted or partly failed batch with its recorded settings: runs that exited 0 are kept, the rest are redone). `grade` options: `--model` (checklist grader, default `z-ai/glm-5.3`), `--effort` (reasoning, default `medium`), `--skip-llm` (hard checks only, no API calls), `--retry-errors` (keep the successful grader results in an existing `grades.json` and redo only the failed calls), `--provider` (OpenRouter provider to pin, default `z-ai` for `z-ai/` models, `any` to let OpenRouter route), `--pair-model` (default `anthropic/claude-sonnet-5.5`) and `--pair-provider` (the grader for the pairwise comparisons), `--reuse-from grades-<label>.json` (keep that grading's successful results where it used the same grader for the role, e.g. its checklists), `--name <label>` (write `grades-<label>.json` and `grading-<label>/`, so a second grader can grade the same batch; `report.mjs` takes the same `--name`).
 
 ## How isolation works
 

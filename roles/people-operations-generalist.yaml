@@ -1,0 +1,12 @@
+# Role profile: People operations / HR generalist. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "People operations / HR generalist"
+function: People
+stage: "Series A"
+core: people-operations
+supporting:      # principles and standards only, unless a task needs more
+  commercial-law: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L3
+  research-and-citation: L2
+  spreadsheets: L3

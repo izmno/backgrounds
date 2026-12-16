@@ -1,19 +1,152 @@
 # Backgrounds catalogue
 
-One folder per background. Every background follows the structure described in the [top-level README](../README.md#structure), and its test assignments live in `assignments/<slug>/`, outside this folder, so an agent loaded with a background never sees how it will be graded.
+A **background** is a discipline's knowledge, principles, standards and judgement: what to make and why. One folder per background. Every background follows the structure in the [top-level README](../README.md#structure); its competency map lives in [`competencies/`](../competencies/README.md) and its test assignments in [`assignments/`](../assignments/README.md), outside this folder, so an agent loaded with a background never sees how it will be graded.
 
-| Slug | Family | Background | Status |
+The catalogue has three kinds of unit. This folder holds the first.
+
+| Unit | What it holds | Where | Trained? |
 |---|---|---|---|
-| [`designer`](designer/README.md) | Design | All-round product designer: brand, intent, UX, UI, systems, accessibility | v0 |
-| [`software-architect`](software-architect/README.md) | Engineering | Software architect: boundaries, trade-offs, data, reliability, security, evolution | v0 |
+| **Background** | A discipline's knowledge and judgement | `backgrounds/<slug>/` | Yes, with the full worker and grader loop |
+| **Proficiency** | How to work well in one medium and check your own output | [`proficiencies/<slug>/`](../proficiencies/README.md) | Yes, mostly graded by scripts |
+| **Role profile** | A manifest: one core background, up to two supporting backgrounds, proficiencies with levels | [`roles/<slug>.yaml`](../roles/README.md) | No. A weakness seen while working in a role is fixed in its backgrounds or proficiencies |
+
+[`catalogue.yaml`](../catalogue.yaml) is the single source for what exists. `node eval/catalogue.mjs check` verifies that every role resolves, every background is the core of at least one role, every proficiency is used, and every background and proficiency has its training loop files.
+
+## When something is a background
+
+A discipline becomes its own background only if it passes all four tests:
+
+1. **It has its own canon:** a recognised body of knowledge, standard, certification or research literature.
+2. **Neighbours get it wrong in typical ways:** a capable person from the next discipline over makes predictable mistakes.
+3. **At least one role uses it as its core.**
+4. **It can have its own rubric:** a grader can tell good work from bad with criteria specific to the discipline.
+
+A candidate that fails test 2 or 3 becomes a module inside a bigger background. One that is really about a medium or tool becomes a proficiency.
+
+**Naming rule:** a background is named after the discipline, never after the person who practises it (`design`, not `designer`; `software-architecture`, not `software-architect`). Slugs are lowercase and hyphenated, never a seniority or a product.
+
+## Status
+
+- **stub:** the folder, competency map, assignment bank and training loop exist; the knowledge does not. Don't rely on it for real work.
+- **v0:** first researched content, with cited sources and a first set of assignments.
+- **v1 and up:** changed through the training loop, with measured results.
+
+## Build order
+
+| Wave | Backgrounds | Proficiencies | Why |
+|---|---|---|---|
+| Existing | `design`, `software-architecture` | — | The first two test cases for the structure |
+| 1 | `financial-accounting`, `customer-support`, `analytics` | `ledgers`, `case-management`, `sql-and-warehouse`, `spreadsheets` | Needed at founding or seed, objective checks, nothing like design or architecture |
+| 2 | `product-management`, `software-engineering`, `privacy-and-data-protection` | `documents-and-slides` (first cut: business documents), `code-repositories`, `work-tracking`, `research-and-citation` | Highest reach; privacy is legally required early for a consumer app |
+| 3 | `statistics-and-experimentation`, `growth-marketing`, `financial-planning-and-analysis`, `trust-and-safety` | `notebooks`, `tracking-and-measurement` | Each supports several other roles |
+| 4 | The rest | The rest, each through the proficiency evidence gate | Low-gradeability backgrounds come last: they need the most human calibration |
+
+## Home jurisdiction
+
+Legal, tax, finance and people backgrounds are written for **Belgium (Flanders)** first: EU rules, then Belgian federal rules, then Flemish rules, each in its own file under `standards/jurisdictions/` (`eu.md`, `be.md`, `be-flanders.md`), so another jurisdiction can be added beside them. Accounting starts from Belgian GAAP, employment and company documents are in Dutch, and a consumer app plans for Dutch and French from the start. Legal and tax content is research, not advice.
+
+## Catalogue
+
+"Core for" counts the roles that use the background as their main discipline; "Supports" counts roles that load its principles and standards.
+
+<!-- catalogue:backgrounds:start (generated by eval/catalogue.mjs tables; edit catalogue.yaml or roles/ instead) -->
+### Leadership and operations
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`general-management`](general-management/README.md) | Strategy, fundraising, board governance, org design and trade-offs across functions | 2 | 0 | low | 4 | stub | 0 |
+| [`program-management`](program-management/README.md) | Planning, dependencies, risk, cadence and delivery across teams | 1 | 2 | medium | 4 | stub | 0 |
+| [`business-operations`](business-operations/README.md) | Running the company's processes, vendors, purchasing and admin | 3 | 0 | medium | 4 | stub | 0 |
+
+### Product and design
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`product-management`](product-management/README.md) | What to build and why: problem framing, prioritization, success metrics, launch | 1 | 2 | medium | 2 | stub | 0 |
+| [`user-research`](user-research/README.md) | Study design, interviewing, usability testing, synthesis and research ethics | 1 | 1 | medium | 4 | stub | 0 |
+| [`design`](design/README.md) | Shared visual and interaction craft (hierarchy, typography, colour, layout, critique), with modules for interaction and UI, brand and visual identity, and motion and illustration | 3 | 3 | medium to high for interaction and UI, low to medium for brand | existing | v0 | 6 |
+| [`content-design`](content-design/README.md) | Words in the product: clarity, voice, terminology, error and empty states | 1 | 3 | medium to high | 4 | stub | 0 |
+
+### Engineering
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`software-architecture`](software-architecture/README.md) | How components fit together: system structure, quality attributes, trade-offs, decision records | 1 | 1 | medium | existing | v0 | 6 |
+| [`software-engineering`](software-engineering/README.md) | Construction, testing, maintenance and code review, with modules for mobile, web and backend | 3 | 5 | high | 2 | stub | 0 |
+| [`reliability-engineering`](reliability-engineering/README.md) | Deployment, observability, SLOs, incident response, capacity and cost | 1 | 1 | high | 4 | stub | 0 |
+| [`quality-engineering`](quality-engineering/README.md) | Test strategy, risk-based testing, test design techniques and defect reporting | 1 | 1 | high | 4 | stub | 0 |
+| [`machine-learning-engineering`](machine-learning-engineering/README.md) | Model choice, evals, training data, monitoring and responsible AI | 1 | 1 | high | 4 | stub | 0 |
+| [`technical-communication`](technical-communication/README.md) | Documentation types, information architecture, accuracy and task-based writing | 1 | 1 | high | 4 | stub | 0 |
+
+### Data
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`data-engineering`](data-engineering/README.md) | Data modelling, pipelines, data quality, governance and lineage | 1 | 2 | high | 4 | stub | 0 |
+| [`analytics`](analytics/README.md) | Metric definitions, funnels, cohorts, retention and dashboards that tell the truth | 1 | 5 | high | 1 | stub | 0 |
+| [`statistics-and-experimentation`](statistics-and-experimentation/README.md) | Experiment design, power, causal inference, forecasting and avoiding false wins | 1 | 5 | high | 3 | stub | 0 |
+
+### Security and IT
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`security-engineering`](security-engineering/README.md) | Threat modelling, secure design and code, vulnerability management and incident response | 1 | 5 | high | 4 | stub | 0 |
+| [`it-and-business-systems`](it-and-business-systems/README.md) | Identity and access, devices, SaaS administration and integrations between business tools | 2 | 0 | high | 4 | stub | 0 |
+
+### Growth and marketing
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`marketing-strategy`](marketing-strategy/README.md) | Segmentation, positioning, brand building, launch and messaging, budget allocation | 2 | 1 | low to medium | 4 | stub | 0 |
+| [`growth-marketing`](growth-marketing/README.md) | Paid acquisition, lifecycle and retention marketing, attribution under privacy limits, CAC, LTV and funnels | 2 | 1 | medium | 3 | stub | 0 |
+| [`search-and-store-optimization`](search-and-store-optimization/README.md) | App store and web search discovery: keywords, listings, technical SEO, store policies | 1 | 1 | medium to high | 4 | stub | 0 |
+| [`copywriting-and-content`](copywriting-and-content/README.md) | Persuasive and editorial writing, briefs, voice and claims substantiation | 1 | 5 | medium | 4 | stub | 0 |
+| [`communications-and-community`](communications-and-community/README.md) | Press relations, crisis communication, social media, community building and moderation norms | 2 | 1 | low to medium | 4 | stub | 0 |
+| [`creative-production`](creative-production/README.md) | Concepts, scripts, storyboards, editing and ad creative that performs on each platform | 1 | 2 | low to medium | 4 | stub | 0 |
+| [`partnerships-and-deals`](partnerships-and-deals/README.md) | Prospecting, value propositions for partners, negotiation and deal structure | 2 | 1 | low | 4 | stub | 0 |
+| [`pricing-and-monetization`](pricing-and-monetization/README.md) | Pricing research, packaging, paywalls, subscriptions and ads economics | 2 | 0 | medium to high | 4 | stub | 0 |
+
+### Customer and trust
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`customer-support`](customer-support/README.md) | Resolving issues, de-escalation, policy application, feedback loops and support operations | 2 | 0 | high | 1 | stub | 0 |
+| [`trust-and-safety`](trust-and-safety/README.md) | Content and conduct policy, moderation, fraud and abuse, transparency reporting | 1 | 2 | medium to high | 3 | stub | 0 |
+| [`localization`](localization/README.md) | Translation quality, cultural adaptation and internationalization rules | 1 | 1 | high | 4 | stub | 0 |
+| [`accessibility`](accessibility/README.md) | Disability and assistive technology, conformance testing and remediation | 1 | 4 | high | 4 | stub | 0 |
+
+### Finance
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`financial-accounting`](financial-accounting/README.md) | Bookkeeping, close, revenue recognition, financial statements and internal controls, Belgian GAAP first | 2 | 3 | high | 1 | stub | 0 |
+| [`financial-planning-and-analysis`](financial-planning-and-analysis/README.md) | Budgets, forecasts, runway, unit economics and scenario modelling | 1 | 4 | high | 3 | stub | 0 |
+| [`tax`](tax/README.md) | Indirect tax on digital sales, corporate tax, payroll tax and credits | 1 | 1 | medium to high | 4 | stub | 0 |
+
+### Legal and compliance
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`commercial-law`](commercial-law/README.md) | Contracts, corporate housekeeping, IP, terms of service and employment contracts | 1 | 3 | medium | 4 | stub | 0 |
+| [`privacy-and-data-protection`](privacy-and-data-protection/README.md) | Lawful basis, consent, data subject rights, DPIAs, vendor agreements and privacy by design | 1 | 4 | medium to high | 2 | stub | 0 |
+| [`regulatory-compliance`](regulatory-compliance/README.md) | Compliance management, consumer protection, online and child safety rules, app store rules | 1 | 2 | medium to high | 4 | stub | 0 |
+
+### People
+
+| Background | Judgement it holds | Core for | Supports | Gradeability | Wave | Status | Assignments |
+|---|---|---|---|---|---|---|---|
+| [`talent-acquisition`](talent-acquisition/README.md) | Workforce planning, job design, sourcing, structured interviewing and fair selection | 1 | 0 | medium | 4 | stub | 0 |
+| [`people-operations`](people-operations/README.md) | Employee lifecycle, policies, payroll and benefits, compensation and leveling, employment law practice | 2 | 1 | medium to high | 4 | stub | 0 |
+| [`people-management`](people-management/README.md) | Feedback, coaching, performance, career growth and team health | 2 | 0 | low to medium | 4 | stub | 0 |
+<!-- catalogue:backgrounds:end -->
 
 ## Adding a background
 
-1. Pick a slug: lowercase, hyphenated, the role a person would be hired as (`technical-writer`, `security-engineer`). Not a seniority (`senior-designer`) and not a product.
-2. Copy the folder structure of an existing background into `backgrounds/<slug>/` and replace the content. Keep the file names so the eval tooling and the loading table work unchanged.
-3. Add its assignments under `assignments/<slug>/`.
-4. Add a row to the table above, with its family.
+1. Check it against the four tests above.
+2. Add it to [`catalogue.yaml`](../catalogue.yaml) and make it the core of at least one role in [`roles/`](../roles/README.md).
+3. Run `node eval/catalogue.mjs scaffold` to create the folder, competency map and assignment bank, then `node eval/catalogue.mjs tables` and `check`.
+4. Fill it from its research anchors (v0), write its competency map and first assignments, and let the loop take over.
 
 ## Families
 
-Families group related backgrounds in this catalogue (for example Design, Engineering, Product, Data, Operations). They are a column here, not a folder level: slugs stay flat so paths, skill names and assignment folders never change when a background is regrouped. If the catalogue grows past what one table can show, split it into one table per family.
+Families group related backgrounds in this catalogue. They are a heading here, not a folder level: slugs stay flat so paths, skill names and assignment folders never change when a background is regrouped.

@@ -1,0 +1,13 @@
+# Role profile: Data scientist. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Data scientist"
+function: Data
+stage: "Series A"
+core: statistics-and-experimentation
+supporting:      # principles and standards only, unless a task needs more
+  analytics: [principles, standards]
+  machine-learning-engineering: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  notebooks: L3
+  spreadsheets: L2
+  sql-and-warehouse: L3

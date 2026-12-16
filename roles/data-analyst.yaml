@@ -1,0 +1,13 @@
+# Role profile: Product / data analyst. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Product / data analyst"
+function: Data
+stage: "Seed"
+core: analytics
+supporting:      # principles and standards only, unless a task needs more
+  statistics-and-experimentation: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  notebooks: L2
+  spreadsheets: L2
+  sql-and-warehouse: L3
+  tracking-and-measurement: L2

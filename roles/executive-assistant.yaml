@@ -1,0 +1,11 @@
+# Role profile: Executive assistant / office administrator. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Executive assistant / office administrator"
+function: Leadership and general management
+stage: "Series A"
+core: business-operations
+supporting: {}
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L3
+  spreadsheets: L3
+  work-tracking: L2

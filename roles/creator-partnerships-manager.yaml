@@ -1,0 +1,13 @@
+# Role profile: Creator and influencer partnerships manager. A manifest only: no knowledge and no training loop of its own.
+# Findings from work in this role go back to a background or a proficiency. See roles/README.md.
+name: "Creator and influencer partnerships manager"
+function: Growth and marketing
+stage: "Series A"
+core: partnerships-and-deals
+supporting:      # principles and standards only, unless a task needs more
+  communications-and-community: [principles, standards]
+  regulatory-compliance: [principles, standards]
+proficiencies:   # target level: the core background's default where it declares one, else L2
+  documents-and-slides: L3
+  media-assets: L2
+  spreadsheets: L2
