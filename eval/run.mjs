@@ -232,6 +232,12 @@ async function run(opts) {
   if (resumeRoot) console.log(`Resuming ${relative(repoRoot, outRoot)}: keeping ${results.length} finished runs.`);
   console.log(`${jobs.length} runs -> ${relative(repoRoot, outRoot)} (model ${cfg.model} via ${cfg.orProvider ?? "any provider"}, reasoning ${cfg.reasoning}, ${parallel} in parallel)`);
 
+  // A Mac that sleeps freezes the containers mid-request and every open run fails on wake:
+  // keep it awake (idle and system sleep) until this process exits. A closed lid on battery
+  // still sleeps.
+  if (process.platform === "darwin" && jobs.length) {
+    try { spawn("caffeinate", ["-i", "-s", "-w", String(process.pid)], { stdio: "ignore", detached: true }).unref(); } catch { /* not fatal */ }
+  }
   const queue = [...jobs];
   await Promise.all(Array.from({ length: parallel }, async () => {
     while (queue.length) results.push(await runOne(queue.shift()));
